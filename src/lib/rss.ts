@@ -1,6 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { buildCommonplaceText } from '@/lib/commonplace-preview';
 import { commonplaceTitle } from '@/lib/commonplace';
+import { mediaUrl } from '@/lib/media';
 
 export interface RssEnclosure {
   url: string;
@@ -90,7 +91,7 @@ function commonplaceDescription(entry: CollectionEntry<'commonplace'>, siteUrl: 
   const attribution = source ? plainSource(source) : '';
   if (attribution) parts.push(`via ${truncate(attribution, MAX_ATTRIBUTION_LENGTH)}`);
 
-  if (type === 'photo' && image) parts.push(absoluteUrl(image, siteUrl));
+  if (type === 'photo' && image) parts.push(absoluteUrl(mediaUrl(image), siteUrl));
 
   return parts.join('\n\n');
 }
