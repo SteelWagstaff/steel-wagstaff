@@ -229,8 +229,8 @@ Optional GitHub Discussions comments at bottom of posts:
 ## Development Workflow
 
 ### Prerequisites
-- Node.js 22.12.0+ (required for Astro 6)
-- pnpm 9.x (recommended) or npm/yarn
+- mise: `mise install` provides the Node and pnpm versions pinned in `mise.toml`
+- To change a version, edit `mise.toml` and run `mise install`; commit the synced `package.json` and `.node-version` with it
 
 ### Dependencies
 - **Build**: Astro 6, Vite

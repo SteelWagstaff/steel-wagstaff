@@ -42,19 +42,26 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 
 ### Prerequisites
 
-- **Node.js 22.12.0+**
-- **pnpm 9.x** (or npm/yarn)
+- **[mise](https://mise.jdx.dev/)**, which installs the exact Node and pnpm versions pinned in `mise.toml`
 
 ### Installation
 
 ```bash
-git clone https://github.com/hansmartens68/astro-rocket.git my-project
-cd my-project
+git clone https://github.com/SteelWagstaff/steel-wagstaff.git
+cd steel-wagstaff
+mise trust && mise install
 pnpm install
 pnpm dev
 ```
 
 Visit `https://localhost:4321` to see the site.
+
+### Changing the Node or pnpm version
+
+Edit the versions in `mise.toml` and run `mise install`. Its postinstall hook
+rewrites `packageManager` and `engines.node` in `package.json`, and
+`.node-version` (which Cloudflare and Netlify read), to match. Commit those
+files together with `mise.toml`.
 
 ---
 

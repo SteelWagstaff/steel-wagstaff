@@ -2,8 +2,6 @@
   command = "pnpm run build"
   publish = "dist"
 
-[build.environment]
-  NODE_VERSION = "26"
 
 [[headers]]
   for = "/*"
