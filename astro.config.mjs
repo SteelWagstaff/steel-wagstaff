@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkSpotifyEmbed } from './src/lib/remark-spotify-embed.ts';
 import { remarkCommonplaceBreaks } from './src/lib/remark-commonplace-breaks.ts';
+import { rehypeMedia } from './src/lib/rehype-media.ts';
 
 export default defineConfig({
   output: 'static',
@@ -72,6 +73,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkSpotifyEmbed, remarkCommonplaceBreaks],
+      rehypePlugins: [rehypeMedia],
     }),
     shikiConfig: {
       theme: 'github-dark',

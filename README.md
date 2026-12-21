@@ -32,12 +32,12 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 - **Playlist Template System**: Created reusable template for "What I've Been Listening To" monthly playlists
 - **Spotify Integration**: Each playlist includes Spotify embed URL and embed ID for direct player integration
 
-### Image Performance
+### Images and Media
 
-- **Pre-Deploy Optimization**: Homepage, shared profile, and Commonplace images are optimized with Sharp when image sources change
-- **Modern Formats**: Generates responsive AVIF and WebP variants at 640px and 1280px widths, with original images retained as fallbacks
-- **Responsive Delivery**: Images use `<picture>` sources, responsive `sizes`, lazy loading, and prioritized loading for the homepage profile image
-- **Tracked Output**: Generated files are committed in `public/_optimized-images/`, so deploys do not regenerate them
+- **Hosted in R2**: Commonplace and blog media (`/commonplace-media/…`, `/blog-media/…`) live in the R2 bucket served at `https://media.steelwagstaff.info`, not in the repo. Content keeps referring to them by those paths; `src/lib/media.ts` maps them to R2.
+- **Resized by Cloudflare**: Images are served through Cloudflare Image Transformations (`/cdn-cgi/image/…`) at 640px and 1280px, as AVIF or WebP depending on the browser. Nothing is generated at build time. GIFs are served as-is so animations survive.
+- **Markdown bodies too**: `src/lib/rehype-media.ts` rewrites images and media links in post bodies, including inline HTML.
+- **Adding media**: put new files in `public/commonplace-media/` or `public/blog-media/` (both git-ignored), refer to them as `/commonplace-media/<file>` or `/blog-media/<file>`, then run `pnpm images:upload`. It uploads only files the media domain doesn't already serve, and needs a Wrangler sign-in (`pnpm exec wrangler login`).
 
 ---
 
@@ -77,7 +77,7 @@ pnpm preview    # Preview production build
 pnpm check      # Run type checker
 pnpm lint       # Run ESLint
 pnpm format     # Format code with oxfmt
-pnpm images:optimize  # Regenerate optimized AVIF/WebP assets after image changes
+pnpm images:upload  # Upload new media in public/*-media/ to R2 (--dry-run to preview)
 ```
 
 ---
@@ -86,7 +86,7 @@ pnpm images:optimize  # Regenerate optimized AVIF/WebP assets after image change
 
 - **Responsive design** — mobile, tablet, and desktop
 - **Fast** — optimized for Core Web Vitals, zero JavaScript by default
-- **Optimized images** — responsive AVIF/WebP output for homepage and Commonplace media
+- **Optimized images** — media hosted in R2 and resized to AVIF/WebP by Cloudflare
 - **Animations** — smooth page transitions and scroll-triggered effects
 - **Built with Astro 6** — modern static site generator
 - **Tailwind CSS v4** — utility-first CSS with OKLCH colors
