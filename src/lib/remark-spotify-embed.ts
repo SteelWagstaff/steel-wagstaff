@@ -9,8 +9,6 @@ import { extractSpotifyId, detectSpotifyType } from './spotify';
 export function remarkSpotifyEmbed() {
   return (tree: Root) => {
     try {
-      let replacementCount = 0;
-
       // Visit all nodes to find Spotify URLs
       visit(tree, 'paragraph', (node, index, parent) => {
         try {
@@ -47,7 +45,6 @@ export function remarkSpotifyEmbed() {
                 };
 
                 parent.children[index] = embedNode;
-                replacementCount++;
                 return; // Stop checking other children
               }
             }
@@ -56,12 +53,6 @@ export function remarkSpotifyEmbed() {
           console.error('Error processing paragraph in remark-spotify-embed:', e);
         }
       });
-
-      if (replacementCount > 0) {
-        console.log(
-          `✅ Remark Spotify Embed: Replaced ${replacementCount} Spotify URL(s) with embeds`
-        );
-      }
     } catch (e) {
       console.error('Error in remark-spotify-embed plugin:', e);
     }
