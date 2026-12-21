@@ -22,8 +22,8 @@ const { playlist } = Astro.props;
 const { Content } = await render(playlist);
 
 // Determine the back link based on content type
-let backLink = '/music/';
-let backText = 'Music';
+let backLink: string;
+let backText: string;
 
 if (playlist.id.includes('show-')) {
   backLink = '/steels-magnolias';

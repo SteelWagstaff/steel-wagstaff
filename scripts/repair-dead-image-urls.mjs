@@ -62,7 +62,7 @@ function getBlogFiles() {
 }
 
 // Matches both `src="<dead-url>"` inside <img> tags and markdown `](<dead-url>)`
-const URL_PATTERN = /(src="|\]\()([^")]+)(["\)])/g;
+const URL_PATTERN = /(src="|\]\()([^")]+)([")])/g;
 
 function repairPost(postPath, localMedia, report) {
   const original = fs.readFileSync(postPath, 'utf8');
