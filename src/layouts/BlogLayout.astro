@@ -89,7 +89,12 @@ const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
       breadcrumbs={breadcrumbs}
     />
 
-    <article class="pt-8 pb-[var(--space-section-md)]">
+    <article
+      class="pt-8 pb-[var(--space-section-md)]"
+      data-pagefind-body
+      data-pagefind-meta={`title:${title}`}
+      data-pagefind-filter="type:Blog"
+    >
       <div class="mx-auto max-w-4xl px-6">
         <!-- Article Content -->
         <div class="prose prose-lg max-w-none">
@@ -97,7 +102,7 @@ const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
         </div>
 
         <!-- Article Footer -->
-        <footer class="border-border mt-12 border-t pt-8" data-reveal>
+        <footer class="border-border mt-12 border-t pt-8" data-reveal data-pagefind-ignore>
           <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <!-- Back link -->
             <a

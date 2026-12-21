@@ -49,7 +49,12 @@ const description = source || title || 'From The Commonplace.';
 ---
 
 <PageLayout title={displayTitle} description={description} image={imageSrc} imageAlt={imageAlt}>
-  <article class="mx-auto max-w-3xl px-6 py-12">
+  <article
+    class="mx-auto max-w-3xl px-6 py-12"
+    data-pagefind-body
+    data-pagefind-meta={`title:${displayTitle}`}
+    data-pagefind-filter="type:Commonplace"
+  >
     <a
       href="/commonplace"
       class="text-brand-500 mb-8 inline-block text-sm font-medium hover:underline"

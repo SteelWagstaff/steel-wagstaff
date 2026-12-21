@@ -36,4 +36,9 @@ export default [
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },
+  {
+    // Command-line scripts report progress on stdout
+    files: ['scripts/**'],
+    rules: { 'no-console': 'off' },
+  },
 ];

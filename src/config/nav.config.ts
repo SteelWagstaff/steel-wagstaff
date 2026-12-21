@@ -16,6 +16,7 @@ export const navItems: NavItem[] = [
   { label: 'Writing + Storytelling', href: '/writing-storytelling', order: 2 },
   { label: 'Radio + Podcasts', href: '/radio-podcasts', order: 3 },
   { label: 'The Commonplace', href: '/commonplace', order: 4 },
+  { label: 'Search', href: '/search', order: 5 },
 ];
 
 /**
