@@ -3,8 +3,9 @@ node_modules/
 
 # Build output
 dist/
-.vercel/
-.netlify/
+
+# Wrangler local state
+.wrangler/
 
 # Astro
 .astro/
@@ -39,8 +40,6 @@ pnpm-debug.log*
 
 # Testing
 coverage/
-playwright-report/
-test-results/
 
 # Misc
 *.local

@@ -13,9 +13,11 @@ import {
 } from '@/lib/commonplace';
 
 export async function getStaticPaths() {
-  const allItems = sortCommonplaceEntries(await getCollection('commonplace', ({ data }) => {
-    return !data.draft && data.locale === 'en';
-  }));
+  const allItems = sortCommonplaceEntries(
+    await getCollection('commonplace', ({ data }) => {
+      return !data.draft && data.locale === 'en';
+    })
+  );
   const counts = getCommonplaceCounts(allItems);
   // Only tags with two or more posts get a page, so every link in the archive resolves.
   const sharedTags = getCommonplaceSharedTags(allItems);
@@ -46,7 +48,8 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { items, totalItems, currentPage, totalPages, counts, sharedTags, tagFilter, tagLabel } = Astro.props;
+const { items, totalItems, currentPage, totalPages, counts, sharedTags, tagFilter, tagLabel } =
+  Astro.props;
 ---
 
 <PageLayout

@@ -15,7 +15,9 @@ const allMusic = await getCollection('music', ({ data }) => {
 
 // Filter to only playlists (exclude shows and mixtapes)
 const playlists = allMusic
-  .filter((m) => m.data.locale === 'en' && !m.id.includes('show-') && !m.data.tags?.includes('mixtape'))
+  .filter(
+    (m) => m.data.locale === 'en' && !m.id.includes('show-') && !m.data.tags?.includes('mixtape')
+  )
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 
 const getPlaylistUrl = (id: string) => {
@@ -24,7 +26,12 @@ const getPlaylistUrl = (id: string) => {
 };
 ---
 
-<PageLayout title="Playlists — Steel Wagstaff" description="Spotify playlists by Steel Wagstaff." showScrollProgress eagerReveal>
+<PageLayout
+  title="Playlists — Steel Wagstaff"
+  description="Spotify playlists by Steel Wagstaff."
+  showScrollProgress
+  eagerReveal
+>
   <Hero layout="centered" size="sm">
     <Badge slot="badge" variant="brand" pill>
       <Icon name="music" size="sm" />
@@ -37,71 +44,71 @@ const getPlaylistUrl = (id: string) => {
   </Hero>
 
   <!-- Playlists Grid -->
-  <section class="bg-background py-[var(--space-section-md)] border-t border-border">
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+  <section class="bg-background border-border border-t py-[var(--space-section-md)]">
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {playlists.map((playlist, idx) => (
-          <div data-reveal data-reveal-delay={idx % 3} class="h-full">
-            <a href={getPlaylistUrl(playlist.id)} class="block group">
-              <Card class="h-full hover:border-brand hover:shadow-lg transition-all duration-300">
-                {playlist.data.image && (
-                  <div class="aspect-video bg-muted overflow-hidden mb-3">
-                    {(() => {
-                      const resolvedImg = resolveMusicImage(playlist.data.image);
-                      return typeof resolvedImg === 'object' && resolvedImg ? (
-                        <Image 
-                          src={resolvedImg}
-                          alt={playlist.data.imageAlt || playlist.data.title}
-                          class="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                      ) : null;
-                    })()}
-                  </div>
-                )}
-                <div class="flex flex-col gap-3 h-full">
-                  <div class="flex items-start justify-between">
-                    <h3 class="font-display text-lg font-bold text-foreground group-hover:text-brand transition-colors">
-                      {playlist.data.title}
-                    </h3>
-                    <Icon name="external-link" size="sm" class="text-foreground-muted group-hover:text-brand" />
-                  </div>
-
-                  {playlist.data.description && (
-                    <p class="text-sm text-foreground-muted flex-grow line-clamp-2">
-                      {playlist.data.description}
-                    </p>
-                  )}
-
-                  <div class="flex items-center justify-between pt-2 border-t border-border">
-                    <time class="text-xs text-foreground-muted">
-                      {new Intl.DateTimeFormat('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      }).format(playlist.data.publishedAt)}
-                    </time>
-                    {playlist.data.tags?.length > 0 && (
-                      <div class="flex gap-1">
-                        {playlist.data.tags.slice(0, 2).map((tag) => (
-                          <Badge variant="subtle" size="sm">
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+        {playlists.map((playlist, idx) => <div
+          data-reveal
+          data-reveal-delay={idx % 3}
+          class="h-full"
+        >
+          <a href={getPlaylistUrl(playlist.id)} class="group block">
+            <Card class="hover:border-brand h-full transition-all duration-300 hover:shadow-lg">
+              {playlist.data.image && <div class="bg-muted mb-3 aspect-video overflow-hidden">
+                {(() => {
+                  const resolvedImg = resolveMusicImage(playlist.data.image);
+                  return typeof resolvedImg === 'object' && resolvedImg ? (
+                    <Image
+                      src={resolvedImg}
+                      alt={playlist.data.imageAlt || playlist.data.title}
+                      class="h-full w-full object-cover transition-transform group-hover:scale-105"
+                    />
+                  ) : null;
+                })()}
+              </div>}
+              <div class="flex h-full flex-col gap-3">
+                <div class="flex items-start justify-between">
+                  <h3
+                    class="font-display text-foreground group-hover:text-brand text-lg font-bold transition-colors"
+                  >
+                    {playlist.data.title}
+                  </h3>
+                  <Icon
+                    name="external-link"
+                    size="sm"
+                    class="text-foreground-muted group-hover:text-brand"
+                  />
                 </div>
-              </Card>
-            </a>
-          </div>
-        ))}
+
+                {playlist.data.description && <p
+                  class="text-foreground-muted line-clamp-2 flex-grow text-sm"
+                >
+                  {playlist.data.description}
+                </p>}
+
+                <div class="border-border flex items-center justify-between border-t pt-2">
+                  <time class="text-foreground-muted text-xs">
+                    {new Intl.DateTimeFormat('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    }).format(playlist.data.publishedAt)}
+                  </time>
+                  {playlist.data.tags?.length > 0 && <div class="flex gap-1">
+                    {playlist.data.tags.slice(0, 2).map((tag) => <Badge variant="subtle" size="sm">
+                      {tag}
+                    </Badge>)}
+                  </div>}
+                </div>
+              </div>
+            </Card>
+          </a>
+        </div>)}
       </div>
 
-      {playlists.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-foreground-muted">No playlists found.</p>
-        </div>
-      )}
+      {playlists.length === 0 && <div class="py-12 text-center">
+        <p class="text-foreground-muted">No playlists found.</p>
+      </div>}
     </div>
   </section>
 </PageLayout>

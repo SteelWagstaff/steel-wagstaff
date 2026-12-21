@@ -1,5 +1,9 @@
 ---
-const svgs = import.meta.glob<string>('/src/assets/blog/*.svg', { query: '?raw', import: 'default', eager: true });
+const svgs = import.meta.glob<string>('/src/assets/blog/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
 interface Props {
   slug: string;
@@ -10,9 +14,7 @@ const { slug, title } = Astro.props;
 const svgContent = svgs[`/src/assets/blog/${slug}.svg`] ?? '';
 ---
 
-{svgContent && (
-  <div class="svg-host" role="img" aria-label={title} set:html={svgContent} />
-)}
+{svgContent && <div class="svg-host" role="img" aria-label={title} set:html={svgContent} />}
 
 <style>
   .svg-host :global(svg) {
@@ -32,25 +34,68 @@ const svgContent = svgs[`/src/assets/blog/${slug}.svg`] ?? '';
      Brand-500 background — the saturated mid-tone brand colour. Light
      icons and text sit on top for vivid, colourful images in both modes.
   ── */
-  .svg-host :global(.bg)  { fill: var(--brand-500); }
-  .svg-host :global(.ico) { stroke: var(--brand-50); }
-  .svg-host :global(.txt) { fill: var(--brand-50); }
-  .svg-host :global(.ln)  { stroke: var(--brand-200); stroke-opacity: 0.5; }
-  .svg-host :global(.pil) { fill: var(--brand-300); fill-opacity: 0.35; stroke: var(--brand-100); stroke-opacity: 0.8; }
-  .svg-host :global(.ptx) { fill: var(--brand-50); }
-  .svg-host :global(.cor) { stroke: var(--brand-200); stroke-opacity: 0.7; }
-  .svg-host :global(.num) { fill: var(--brand-100); fill-opacity: 0.18; }
+  .svg-host :global(.bg) {
+    fill: var(--brand-500);
+  }
+  .svg-host :global(.ico) {
+    stroke: var(--brand-50);
+  }
+  .svg-host :global(.txt) {
+    fill: var(--brand-50);
+  }
+  .svg-host :global(.ln) {
+    stroke: var(--brand-200);
+    stroke-opacity: 0.5;
+  }
+  .svg-host :global(.pil) {
+    fill: var(--brand-300);
+    fill-opacity: 0.35;
+    stroke: var(--brand-100);
+    stroke-opacity: 0.8;
+  }
+  .svg-host :global(.ptx) {
+    fill: var(--brand-50);
+  }
+  .svg-host :global(.cor) {
+    stroke: var(--brand-200);
+    stroke-opacity: 0.7;
+  }
+  .svg-host :global(.num) {
+    fill: var(--brand-100);
+    fill-opacity: 0.18;
+  }
 
   /* ── Dark mode ───────────────────────────────────────────────────────────
      Deep background with all brand colors at full opacity — vivid, not faded.
   ── */
-  :global(html.dark) .svg-host :global(.bg)  { fill: var(--brand-600); }
-  :global(html.dark) .svg-host :global(.ico) { stroke: var(--brand-200); }
-  :global(html.dark) .svg-host :global(.txt) { fill: var(--brand-50); }
-  :global(html.dark) .svg-host :global(.ln)  { stroke: var(--brand-300); stroke-opacity: 0.5; }
-  :global(html.dark) .svg-host :global(.pil) { fill: var(--brand-600); fill-opacity: 0.4; stroke: var(--brand-300); stroke-opacity: 0.7; }
-  :global(html.dark) .svg-host :global(.ptx) { fill: var(--brand-100); }
-  :global(html.dark) .svg-host :global(.cor) { stroke: var(--brand-300); stroke-opacity: 0.6; }
-  :global(html.dark) .svg-host :global(.num) { fill: var(--brand-50); fill-opacity: 0.18; }
-
+  :global(html.dark) .svg-host :global(.bg) {
+    fill: var(--brand-600);
+  }
+  :global(html.dark) .svg-host :global(.ico) {
+    stroke: var(--brand-200);
+  }
+  :global(html.dark) .svg-host :global(.txt) {
+    fill: var(--brand-50);
+  }
+  :global(html.dark) .svg-host :global(.ln) {
+    stroke: var(--brand-300);
+    stroke-opacity: 0.5;
+  }
+  :global(html.dark) .svg-host :global(.pil) {
+    fill: var(--brand-600);
+    fill-opacity: 0.4;
+    stroke: var(--brand-300);
+    stroke-opacity: 0.7;
+  }
+  :global(html.dark) .svg-host :global(.ptx) {
+    fill: var(--brand-100);
+  }
+  :global(html.dark) .svg-host :global(.cor) {
+    stroke: var(--brand-300);
+    stroke-opacity: 0.6;
+  }
+  :global(html.dark) .svg-host :global(.num) {
+    fill: var(--brand-50);
+    fill-opacity: 0.18;
+  }
 </style>

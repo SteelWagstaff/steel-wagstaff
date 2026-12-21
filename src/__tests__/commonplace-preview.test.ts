@@ -83,7 +83,9 @@ describe('commonplace preview inline emphasis', () => {
   it('only ever emits strong and em', () => {
     for (const block of buildCommonplacePreview('**a** *b* ***c*** [x](y) <b>z</b>')) {
       if (block.type === 'text') {
-        expect(block.html.match(/<\/?([a-z]+)/g)?.join(' ')).not.toMatch(/<\/?(?!strong\b|em\b|\/em\b|\/strong\b)[a-z]/);
+        expect(block.html.match(/<\/?([a-z]+)/g)?.join(' ')).not.toMatch(
+          /<\/?(?!strong\b|em\b|\/em\b|\/strong\b)[a-z]/
+        );
       }
     }
   });
@@ -125,7 +127,7 @@ describe('commonplace preview line breaks', () => {
 
   it('keeps the lines of a poem together', () => {
     expect(text('stanza one\nstill stanza one\n\nstanza two')).toBe(
-      'stanza one\nstill stanza one\n\nstanza two',
+      'stanza one\nstill stanza one\n\nstanza two'
     );
   });
 

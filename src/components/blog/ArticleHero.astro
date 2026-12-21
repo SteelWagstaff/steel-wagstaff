@@ -39,112 +39,143 @@ const {
   breadcrumbs = [],
 } = Astro.props;
 
-const optimizedImage = typeof image === 'string' && image.startsWith('/blog-media/')
-  ? image.replace('/blog-media/', '/_optimized-images/blog-media/').replace(/\.[^.]+$/, '')
-  : undefined;
-
+const optimizedImage =
+  typeof image === 'string' && image.startsWith('/blog-media/')
+    ? image.replace('/blog-media/', '/_optimized-images/blog-media/').replace(/\.[^.]+$/, '')
+    : undefined;
 ---
 
 <header class="relative overflow-hidden pt-[var(--space-page-top-sm)] pb-[var(--space-stack-lg)]">
-<div class="relative mx-auto max-w-4xl px-6 animate-hero-slide-up">
+  <div class="animate-hero-slide-up relative mx-auto max-w-4xl px-6">
     <!-- Tags -->
-    {tags.length > 0 && (
-      <div class="mb-[var(--space-heading-gap)] flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <a href={`/blog?tag=${slugifyTaxonomyLabel(tag)}`} class="inline-flex items-center rounded-full bg-brand-100 dark:bg-brand-900/30 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300 ring-1 ring-inset ring-brand-200 dark:ring-brand-800 hover:bg-brand-200 dark:hover:bg-brand-800">
-            {tag}
-          </a>
-        ))}
-      </div>
-    )}
+    {tags.length > 0 && <div class="mb-[var(--space-heading-gap)] flex flex-wrap gap-2">
+      {tags.map((tag) => <a
+        href={`/blog?tag=${slugifyTaxonomyLabel(tag)}`}
+        class="bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 ring-brand-200 dark:ring-brand-800 hover:bg-brand-200 dark:hover:bg-brand-800 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset"
+      >
+        {tag}
+      </a>)}
+    </div>}
 
     <!-- Title -->
-    <h1 class="font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl mb-[var(--space-heading-gap)]">
+    <h1
+      class="font-display text-foreground mb-[var(--space-heading-gap)] text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl"
+    >
       {title}
     </h1>
 
     <!-- Description -->
-    <p class="text-xl text-foreground-muted leading-relaxed max-w-3xl mb-[var(--space-stack-lg)]">
+    <p class="text-foreground-muted mb-[var(--space-stack-lg)] max-w-3xl text-xl leading-relaxed">
       {description}
     </p>
 
     <!-- Meta info -->
-    <div class="flex flex-wrap items-center gap-[var(--space-stack-lg)] text-sm text-foreground-muted">
-      
+    <div
+      class="text-foreground-muted flex flex-wrap items-center gap-[var(--space-stack-lg)] text-sm"
+    >
       <!-- Published date -->
       <div class="flex items-center gap-2">
-        <svg class="h-5 w-5 text-foreground-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        <svg
+          class="text-foreground-subtle h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+          />
         </svg>
         <time datetime={publishedAt.toISOString()}>
           {formatDate(publishedAt)}
         </time>
       </div>
 
-      {updatedAt && (
-        <>
-          <div class="h-8 w-px bg-border hidden md:block"></div>
-          <div class="flex items-center gap-2">
-            <svg class="h-5 w-5 text-foreground-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-            </svg>
-            <time datetime={updatedAt.toISOString()}>
-              Updated {formatDate(updatedAt)}
-            </time>
-          </div>
-        </>
-      )}
+      {updatedAt && <>
+        <div class="bg-border hidden h-8 w-px md:block"></div>
+        <div class="flex items-center gap-2">
+          <svg
+            class="text-foreground-subtle h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"
+            />
+          </svg>
+          <time datetime={updatedAt.toISOString()}> Updated {formatDate(updatedAt)} </time>
+        </div>
+      </>}
 
-      <div class="h-8 w-px bg-border hidden md:block"></div>
+      <div class="bg-border hidden h-8 w-px md:block"></div>
 
       <!-- Reading time -->
       <div class="flex items-center gap-2">
-        <svg class="h-5 w-5 text-foreground-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <svg
+          class="text-foreground-subtle h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
         </svg>
         <span>{readingTime} min read</span>
       </div>
     </div>
 
-    {breadcrumbs.length > 0 && (
-      <div class="mt-[var(--space-stack-lg)] pt-[var(--space-stack-lg)] border-t border-border">
-        <Breadcrumbs items={breadcrumbs} />
-      </div>
-    )}
+    {breadcrumbs.length > 0 && <div
+      class="border-border mt-[var(--space-stack-lg)] border-t pt-[var(--space-stack-lg)]"
+    >
+      <Breadcrumbs items={breadcrumbs} />
+    </div>}
   </div>
 
-  {(svgSlug || image) && (
-    <div class="relative mx-auto max-w-5xl px-6 mt-[var(--space-stack-lg)] animate-hero-slide-up [animation-delay:200ms]">
-      {svgSlug ? (
-        <div
-          class="relative overflow-hidden rounded-xl border border-border shadow-2xl
-            bg-gradient-to-br from-brand-100/50 to-brand-50/30 dark:from-brand-900/50 dark:to-brand-600/30"
-          style="color: var(--brand-500);"
-        >
-          <BlogImageSVG slug={svgSlug} title={imageAlt || title} />
-        </div>
-      ) : typeof image === 'string' ? (
-        <img
+  {(svgSlug || image) && <div
+    class="animate-hero-slide-up relative mx-auto mt-[var(--space-stack-lg)] max-w-5xl px-6 [animation-delay:200ms]"
+  >
+    {svgSlug ? (
+      <div
+        class="border-border from-brand-100/50 to-brand-50/30 dark:from-brand-900/50 dark:to-brand-600/30 relative overflow-hidden rounded-xl border bg-gradient-to-br shadow-2xl"
+        style="color: var(--brand-500)"
+      >
+        <BlogImageSVG slug={svgSlug} title={imageAlt || title} />
+      </div>
+    ) : typeof image === 'string' ? (
+      <img
+        src={image}
+        srcset={
+          optimizedImage
+            ? `${optimizedImage}-640.webp 640w, ${optimizedImage}-1280.webp 1280w`
+            : undefined
+        }
+        sizes="100vw"
+        alt={imageAlt || title}
+        class="border-border relative overflow-hidden rounded-xl border shadow-2xl"
+        loading="eager"
+      />
+    ) : image ? (
+      <div class="border-border relative overflow-hidden rounded-xl border shadow-2xl">
+        <Image
           src={image}
-          srcset={optimizedImage ? `${optimizedImage}-640.webp 640w, ${optimizedImage}-1280.webp 1280w` : undefined}
-          sizes="100vw"
           alt={imageAlt || title}
-          class="relative overflow-hidden rounded-xl border border-border shadow-2xl"
+          layout="full-width"
+          widths={[640, 960, 1280, 1920]}
+          sizes="100vw"
+          class="aspect-video w-full object-cover"
           loading="eager"
         />
-      ) : image ? (
-        <div class="relative overflow-hidden rounded-xl border border-border shadow-2xl">
-          <Image
-            src={image}
-            alt={imageAlt || title}
-            layout="full-width"
-            widths={[640, 960, 1280, 1920]}
-            sizes="100vw"
-            class="aspect-video w-full object-cover"
-            loading="eager"
-          />
-        </div>
-      ) : null}
-    </div>
-  )}
+      </div>
+    ) : null}
+  </div>}
 </header>

@@ -14,9 +14,11 @@ import {
 
 export async function getStaticPaths() {
   const types: CommonplaceType[] = ['photo', 'text', 'video', 'audio'];
-  const allItems = sortCommonplaceEntries(await getCollection('commonplace', ({ data }) => {
-    return !data.draft && data.locale === 'en';
-  }));
+  const allItems = sortCommonplaceEntries(
+    await getCollection('commonplace', ({ data }) => {
+      return !data.draft && data.locale === 'en';
+    })
+  );
   const counts = getCommonplaceCounts(allItems);
   const sharedTags = getCommonplaceSharedTags(allItems);
   const paths = [];
@@ -46,7 +48,12 @@ export async function getStaticPaths() {
 
 const { type } = Astro.params;
 const { items, totalItems, currentPage, totalPages, counts, sharedTags, typeFilter } = Astro.props;
-const label = type === 'photo' ? 'Images' : type ? `${type.charAt(0).toUpperCase()}${type.slice(1)}` : 'Commonplace';
+const label =
+  type === 'photo'
+    ? 'Images'
+    : type
+      ? `${type.charAt(0).toUpperCase()}${type.slice(1)}`
+      : 'Commonplace';
 ---
 
 <PageLayout title={`The Commonplace: ${label}`} description={`Commonplace ${type} entries.`}>

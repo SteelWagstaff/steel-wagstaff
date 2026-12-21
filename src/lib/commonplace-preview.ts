@@ -1,6 +1,4 @@
-export type CommonplacePreviewBlock =
-  | { type: 'text'; html: string }
-  | { type: 'hr' };
+export type CommonplacePreviewBlock = { type: 'text'; html: string } | { type: 'hr' };
 
 /** A thematic break: up to 3 leading spaces then 3+ of the same `*`, `-` or `_`. */
 const THEMATIC_BREAK = /^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$/;
@@ -62,7 +60,7 @@ function tokenize(line: string): Segment[] {
   const segments: Segment[] = [];
   let text = '';
 
-  for (let index = 0; index < line.length; ) {
+  for (let index = 0; index < line.length;) {
     const char = line[index];
 
     if (char !== '*' && char !== '_') {
@@ -132,7 +130,11 @@ function matchDelimiters(segments: Segment[]): void {
         const straddles =
           (candidate.canOpen && candidate.canClose) || (segment.canOpen && segment.canClose);
         const sum = candidate.length + segment.length;
-        if (straddles && sum % 3 === 0 && !(candidate.length % 3 === 0 && segment.length % 3 === 0)) {
+        if (
+          straddles &&
+          sum % 3 === 0 &&
+          !(candidate.length % 3 === 0 && segment.length % 3 === 0)
+        ) {
           continue;
         }
         opener = candidate;
@@ -235,7 +237,12 @@ export function buildCommonplacePreview(source: string): CommonplacePreviewBlock
 
   const flush = () => {
     if (paragraph.length === 0) return;
-    const html = renderEmphasis(paragraph.join('\n').replace(/\n{3,}/g, '\n\n').trim());
+    const html = renderEmphasis(
+      paragraph
+        .join('\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
+    );
     paragraph = [];
     if (html) blocks.push({ type: 'text', html });
   };

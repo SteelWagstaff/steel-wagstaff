@@ -109,9 +109,9 @@ describe('Commonplace source rendering', () => {
 
   it('undoes markdown escapes left in the field, without inventing spaces', () => {
     // The field has no space after the comma, so neither does the output.
-    expect(
-      renderCommonplaceSource('Bringhurst,\\_<em>The Elements</em>\\_(4th ed.)')
-    ).toBe('Bringhurst,_The Elements_(4th ed.)');
+    expect(renderCommonplaceSource('Bringhurst,\\_<em>The Elements</em>\\_(4th ed.)')).toBe(
+      'Bringhurst,_The Elements_(4th ed.)'
+    );
   });
 
   it('keeps a link clickable and rebuilds it from href and label', () => {
@@ -183,7 +183,9 @@ describe('Commonplace title rendering', () => {
   });
 
   it('undoes markdown escapes', () => {
-    expect(commonplaceTitle(String.raw`Sleeping\_/\_on the street`)).toBe('Sleeping_/_on the street');
+    expect(commonplaceTitle(String.raw`Sleeping\_/\_on the street`)).toBe(
+      'Sleeping_/_on the street'
+    );
   });
 
   it('leaves a bare angle bracket that is not a tag', () => {

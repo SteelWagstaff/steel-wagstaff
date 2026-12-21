@@ -10,9 +10,11 @@ import {
   sortCommonplaceEntries,
 } from '@/lib/commonplace';
 
-const allItems = sortCommonplaceEntries(await getCollection('commonplace', ({ data }) => {
-  return !data.draft && data.locale === 'en';
-}));
+const allItems = sortCommonplaceEntries(
+  await getCollection('commonplace', ({ data }) => {
+    return !data.draft && data.locale === 'en';
+  })
+);
 const totalPages = getCommonplacePageCount(allItems.length);
 ---
 

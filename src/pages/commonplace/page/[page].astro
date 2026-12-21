@@ -11,9 +11,11 @@ import {
 } from '@/lib/commonplace';
 
 export async function getStaticPaths() {
-  const allItems = sortCommonplaceEntries(await getCollection('commonplace', ({ data }) => {
-    return !data.draft && data.locale === 'en';
-  }));
+  const allItems = sortCommonplaceEntries(
+    await getCollection('commonplace', ({ data }) => {
+      return !data.draft && data.locale === 'en';
+    })
+  );
   const totalPages = getCommonplacePageCount(allItems.length);
   const sharedTags = getCommonplaceSharedTags(allItems);
 
@@ -36,7 +38,10 @@ export async function getStaticPaths() {
 const { items, totalItems, currentPage, totalPages, counts, sharedTags } = Astro.props;
 ---
 
-<PageLayout title={`The Commonplace, page ${currentPage}`} description="Words, images, songs worth remembering.">
+<PageLayout
+  title={`The Commonplace, page ${currentPage}`}
+  description="Words, images, songs worth remembering."
+>
   <CommonplaceArchive
     items={items}
     totalItems={totalItems}
