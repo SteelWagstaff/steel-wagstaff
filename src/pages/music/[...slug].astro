@@ -41,7 +41,12 @@ if (playlist.id.includes('show-')) {
   title={playlist.data.title}
   description={playlist.data.description || 'A Spotify playlist by Steel Wagstaff'}
 >
-  <article class="mx-auto max-w-3xl px-6 py-12">
+  <article
+    class="mx-auto max-w-3xl px-6 py-12"
+    data-pagefind-body
+    data-pagefind-meta={`title:${playlist.data.title}`}
+    data-pagefind-filter="type:Music"
+  >
     <!-- Header -->
     <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">

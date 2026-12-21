@@ -1,0 +1,63 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Search"
+  description="Search blog posts, the commonplace, music and podcasts on Steel Wagstaff's site."
+>
+  <div class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="mb-4 text-4xl font-bold">Search</h1>
+    <p class="text-foreground-muted mb-8 text-lg">
+      Search blog posts, the commonplace, playlists and podcast episodes.
+    </p>
+
+    <div id="search"></div>
+
+    <p id="search-unavailable" class="text-foreground-muted hidden">
+      Search isn't available in the dev server. The index is built by
+      <code>pnpm build</code>; run <code>pnpm preview</code> to try it.
+    </p>
+  </div>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline data-astro-rerun>
+    (() => {
+      const unavailable = () =>
+        document.getElementById('search-unavailable')?.classList.remove('hidden');
+      const start = () => {
+        if (typeof PagefindUI === 'undefined') return unavailable();
+        const ui = new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          autofocus: true,
+          translations: { placeholder: 'Search the site' },
+        });
+        const q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      };
+      // With client-side navigation the UI script is still loaded from an
+      // earlier visit, so start straight away instead of loading it again.
+      if (typeof PagefindUI !== 'undefined') return start();
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onerror = unavailable;
+      script.onload = start;
+      document.head.appendChild(script);
+    })();
+  </script>
+</PageLayout>
+
+<style is:global>
+  #search {
+    --pagefind-ui-primary: var(--color-brand-500);
+    --pagefind-ui-text: var(--color-foreground);
+    --pagefind-ui-background: var(--color-background);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-background-secondary);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: var(--radius-md);
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>

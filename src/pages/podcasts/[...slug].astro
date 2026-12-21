@@ -37,7 +37,12 @@ if (episode.data.podcast === 'Off the Chain') {
   title={episode.data.title}
   description={episode.data.description || `Episode from ${episode.data.podcast}`}
 >
-  <article class="mx-auto max-w-3xl px-6 py-12">
+  <article
+    class="mx-auto max-w-3xl px-6 py-12"
+    data-pagefind-body
+    data-pagefind-meta={`title:${episode.data.title}`}
+    data-pagefind-filter="type:Podcast"
+  >
     <!-- Header -->
     <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">
