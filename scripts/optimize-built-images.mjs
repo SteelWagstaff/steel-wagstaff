@@ -36,7 +36,6 @@ async function imageExists(filePath) {
 async function getImageUrls(fileName) {
   const parsed = path.parse(fileName);
   const originalPath = path.join(publicBlogRoot, fileName);
-  const optimizedPath = path.join(optimizedBlogRoot, fileName);
   const hasOriginal = await imageExists(originalPath);
   const hasOptimized = await Promise.all(
     [640, 1280].map(async (width) => {
