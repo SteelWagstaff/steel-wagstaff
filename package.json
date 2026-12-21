@@ -27,11 +27,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "images:sync": "node scripts/sync-blog-images.mjs",
-    "images:optimize": "pnpm images:sync && node scripts/optimize-images.mjs",
-    "prebuild": "pnpm images:optimize",
     "build": "astro build",
-    "postbuild": "node scripts/optimize-built-images.mjs && pagefind --site dist",
+    "postbuild": "pagefind --site dist",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
@@ -39,7 +36,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "validate": "pnpm lint && pnpm check && pnpm build",
-    "test": "vitest"
+    "test": "vitest",
+    "images:upload": "node scripts/upload-media.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -64,6 +62,7 @@
     "@astrojs/check": "^0.9.12",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
@@ -75,7 +74,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   },
   "packageManager": "pnpm@12.28.0",
   "engines": {

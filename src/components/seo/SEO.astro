@@ -1,5 +1,6 @@
 ---
 import siteConfig from '@/config/site.config';
+import { mediaUrl, resizedImageUrl } from '@/lib/media';
 
 interface Props {
   title?: string;
@@ -33,7 +34,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Process image - fall back to the static default OG image
 let ogImage: string;
 if (image) {
-  ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).toString();
+  // Social previews use a 1280px resize: some originals are several MB.
+  const source = resizedImageUrl(image, 1280) ?? mediaUrl(image);
+  ogImage = source.startsWith('http') ? source : new URL(source, Astro.site).toString();
 } else {
   ogImage = new URL(siteConfig.ogImage, Astro.site).toString();
 }

@@ -1,4 +1,5 @@
 ---
+import { imageAttributes } from '@/lib/media';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BlogImageSVG from '@/components/blog/BlogImageSVG.astro';
@@ -32,10 +33,7 @@ const {
   svgSlug,
 } = Astro.props;
 
-const optimizedImage =
-  typeof image === 'string' && image.startsWith('/blog-media/')
-    ? image.replace('/blog-media/', '/_optimized-images/blog-media/').replace(/\.[^.]+$/, '')
-    : undefined;
+const imageAttrs = typeof image === 'string' ? imageAttributes(image) : undefined;
 ---
 
 <article
@@ -52,12 +50,8 @@ const optimizedImage =
         </div>
       ) : typeof image === 'string' ? (
         <img
-          src={image}
-          srcset={
-            optimizedImage
-              ? `${optimizedImage}-640.webp 640w, ${optimizedImage}-1280.webp 1280w`
-              : undefined
-          }
+          src={imageAttrs?.src}
+          srcset={imageAttrs?.srcset}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
           alt={imageAlt || title}
           class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
