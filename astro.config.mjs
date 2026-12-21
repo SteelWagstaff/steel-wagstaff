@@ -12,6 +12,10 @@ export default defineConfig({
   output: 'static',
   site: 'https://steelwagstaff.info',
 
+  // Astro 7 defaults to 'jsx', which strips whitespace between inline
+  // elements (`<a>x</a> <em>y</em>` renders as "xy"). Keep HTML-style.
+  compressHTML: true,
+
   env: {
     schema: {
       SITE_URL: envField.string({ context: 'server', access: 'public', optional: true }),

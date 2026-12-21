@@ -34,3 +34,18 @@ updates:
 
     open-pull-requests-limit: 6
     versioning-strategy: increase-if-necessary
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - '*'
+    labels:
+      - dependencies
+      - dependabot
+    commit-message:
+      prefix: chore
+      include: scope
