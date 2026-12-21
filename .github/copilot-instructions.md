@@ -1,6 +1,6 @@
 ---
 name: astro-rocket
-description: 'Workspace-level instructions for Astro Rocket — a production-ready Astro 6 starter theme with 12 themes, 57+ components, dark mode, and built-in features like contact forms, blog, and SEO.'
+description: 'Workspace-level instructions for Astro Rocket — a production-ready Astro 6 starter theme with 12 themes, 57+ components, dark mode, and built-in features like a blog and SEO.'
 ---
 
 # Copilot Instructions for Astro Rocket
@@ -28,51 +28,28 @@ Key characteristics:
 ### File Structure
 
 - **Public assets**: `public/` (fonts, favicon, static OG images)
-- **Pages & routes**: `src/pages/` (`.astro` files for routes, `api/` for endpoints)
+- **Pages & routes**: `src/pages/` (`.astro` files for routes; the site is fully static, no API routes)
 - **Layouts**: `src/layouts/` (page structure templates)
-- **Components**: `src/components/` organized by category (ui, patterns, layout, blog, landing, seo, hero)
+- **Components**: `src/components/` organized by category (ui, patterns, layout, blog, commonplace, radio, seo, hero)
 - **Content collections**: `src/content/` (blog, projects, authors, faqs) with Zod validation
 - **Styles**: `src/styles/` with design tokens (primitives, semantic, themes) and 12 colour theme files
 - **Config**: `src/config/` (site.config.ts, nav.config.ts)
 - **Utils**: `src/lib/` (shared utilities, schema validators, icon system)
-- **Tests**: `src/__tests__/` (Vitest unit/integration tests, `e2e/` for Playwright E2E tests)
+- **Tests**: `src/__tests__/` (Vitest unit tests)
 
 ### Component System
 
-#### UI Components (31 components)
+#### UI Components
 
-Organized by function in `src/components/ui/`:
+Only the UI pieces the site uses are kept in `src/components/ui/`: Badge, Card,
+DateMeta (`data-display/`); Button, Switch (`form/`); ConsentBanner, Dialog
+(`overlay/`); CTA, Logo (`marketing/`); Icon (`primitives/`, powered by Iconify);
+OptimizedImage, SpotifyEmbed (`content/`). Variants use **class-variance-authority
+(CVA)**. There are no barrel exports: import each component from its `.astro` file.
 
-**Form** (`form/`): Button, Input, Textarea, Select, Checkbox, Radio, Switch — all with variants and state management
-**Data Display** (`data-display/`): Card, Badge, Avatar, AvatarGroup, Table, Pagination, Progress, Skeleton
-**Feedback** (`feedback/`): Alert, Toast, Tooltip
-**Overlay** (`overlay/`): Dialog, Dropdown, Tabs, VerticalTabs, Accordion
-**Layout** (`layout/`): Separator
-**Primitives** (`primitives/`): Icon (powered by Iconify)
-**Content** (`content/`): CodeBlock (syntax-highlighted)
-**Marketing** (`marketing/`): Logo (auto-generated), CTA, NpmCopyButton, SocialProof, TerminalDemo (React)
+#### Other Components
 
-All UI components use **class-variance-authority (CVA)** for type-safe variants and are exported via barrel exports from `@/components/ui`.
-
-#### Pattern Components (7 components)
-
-Pre-composed, reusable patterns in `src/components/patterns/`:
-
-- ContactForm (with validation)
-- NewsletterForm (email signup)
-- FormField (wrapper)
-- SearchInput (with icon)
-- PasswordInput (visibility toggle)
-- StatCard (statistics display)
-- EmptyState (placeholder with action)
-
-#### Other Components (19 components)
-
-- **Hero** (1): Centered/split layouts, grid pattern, typing effect
-- **Layout** (6): Header, Footer, ThemeModeDropdown, ThemeSelector, ThemeSelectorDropdown, Analytics
-- **Blog** (4): ArticleHero, BlogCard, ShareButtons, RelatedPosts
-- **Landing** (5): Credibility, LighthouseScores, TechStack, FeatureTabs, and more
-- **SEO** (3): SEO, JsonLd, Breadcrumbs
+- **Hero**, **Layout** (Header, Footer, theme controls, Analytics), **Blog**, **Commonplace**, **Radio**, **SEO** (SEO, JsonLd, Breadcrumbs), and one pattern component in `patterns/`
 
 ### Component Patterns & Best Practices
 
@@ -80,8 +57,7 @@ Pre-composed, reusable patterns in `src/components/patterns/`:
 - Use Astro's `<slot />` for flexible composition
 - TypeScript for all prop interfaces and validation
 - CSS modules or Tailwind utilities for styling
-- Use `client:*` directives only when interactivity is absolutely needed
-- Register components in `component-registry.json` for discovery and documentation
+- The site ships no UI framework: use plain `<script>` tags for interactivity
 
 ---
 
@@ -132,7 +108,6 @@ Maintain these minimums when customizing:
 - **Simple Icons brand icons** (3000+): Use `simple-icons:name` (e.g., `simple-icons:github`, `simple-icons:vercel`)
 - **Shorthand names**: `github`, `x-twitter`, `brand-astro`, `brand-tailwind` (automatically mapped to Simple Icons)
 - **Five size variants**: `xs`, `sm`, `md`, `lg`, `xl`
-- Supports both Astro and React components
 
 ---
 
@@ -230,15 +205,11 @@ Optional GitHub Discussions comments at bottom of posts:
 
 ### Test Structure
 
-- Unit & integration tests in `src/__tests__/` (Vitest)
-- E2E tests in `src/__tests__/e2e/` (Playwright)
-- Test contact forms, newsletter signup, data validation
-- Example tests: `contact.test.ts`, `newsletter.test.ts`
+- Unit tests in `src/__tests__/` (Vitest), e.g. `commonplace.test.ts`, `rss.test.ts`
 
 ### Commands
 
 - `pnpm test` — Run Vitest unit/integration tests
-- `pnpm test:e2e` — Run Playwright E2E tests
 - `pnpm lint` — ESLint code quality checks
 - `pnpm lint:fix` — Auto-fix ESLint issues
 - `pnpm format` — Format with oxfmt
@@ -264,7 +235,7 @@ Optional GitHub Discussions comments at bottom of posts:
 
 - **Build**: Astro 6, Vite
 - **Styling**: Tailwind CSS v4, OKLCH color system
-- **Testing**: Vitest, Playwright
+- **Testing**: Vitest
 - **Linting**: ESLint
 - **Package manager**: pnpm
 
@@ -274,7 +245,6 @@ Optional GitHub Discussions comments at bottom of posts:
 - `pnpm build` — Build for production (outputs to `dist/`)
 - `pnpm preview` — Preview production build locally
 - `pnpm test` — Run Vitest unit/integration tests
-- `pnpm test:e2e` — Run Playwright E2E tests
 - `pnpm lint` — Run ESLint
 - `pnpm lint:fix` — Fix ESLint issues
 - `pnpm format` — Format code with oxfmt
@@ -282,38 +252,8 @@ Optional GitHub Discussions comments at bottom of posts:
 
 ### Deployment Options
 
-- **Vercel** (recommended): Configured in `vercel.json`
-- **Netlify**: Configured in `netlify.toml`
-- **Cloudflare Pages**: Use `wrangler pages deploy dist`
-- **Static**: `pnpm build` outputs to `dist/` for any static host
-
----
-
-## API Routes
-
-### Contact Form
-
-**Endpoint**: `POST /api/contact`
-
-Validates and processes contact form submissions:
-
-- `name`: 2-100 chars
-- `email`: Valid email
-- `subject`: Required
-- `message`: 10-5000 chars
-- `honeypot`: Must be empty (spam check)
-
-Response: `{ success: true }` or `{ success: false, errors: { field: ["message"] } }`
-
-### Newsletter Signup
-
-**Endpoint**: `POST /api/newsletter`
-
-Handles email subscriptions:
-
-- `email`: Valid email
-
-Response: `{ success: true }` or `{ success: false, error: "message" }`
+- **Cloudflare Workers Builds** deploys the site (`wrangler.toml`); it reads `.node-version`
+- `pnpm build` outputs static files to `dist/`
 
 ---
 
@@ -380,15 +320,6 @@ Full i18n setup is provided by [create-velocity-astro CLI](https://github.com/so
 
 ---
 
-## Component Registry & Discovery
-
-- **Registry**: `component-registry.json` tracks all project components
-- **Schema**: `component-registry.schema.json` validates registry structure
-- **Updated by**: Automated processes when components are added/removed
-- Use the registry for component documentation and reuse tracking
-
----
-
 ## Common Tasks
 
 ### Adding a Blog Post
@@ -416,10 +347,8 @@ Full i18n setup is provided by [create-velocity-astro CLI](https://github.com/so
 
 1. Create `.astro` file in appropriate `src/components/` subdirectory
 2. Export variants if multiple styles/states exist
-3. Add barrel export in subdirectory `index.ts`
-4. Update `component-registry.json`
-5. Include TypeScript for props interface and validation
-6. Add tests if logic is complex
+3. Include TypeScript for props interface and validation
+4. Add tests if logic is complex
 
 ### Adding Content Collections
 
@@ -435,13 +364,6 @@ Full i18n setup is provided by [create-velocity-astro CLI](https://github.com/so
 2. Add to `.env` file
 3. Reference in `src/config/site.config.ts`
 4. Tracking automatically includes on all pages via `<Analytics />` in BaseLayout
-
-### Enabling Contact Form
-
-1. The contact form is pre-built in `src/components/patterns/ContactForm.astro`
-2. API endpoint at `src/pages/api/contact.ts` validates submissions
-3. Modify success/error messages in contact page as needed
-4. Test with `pnpm test` before deploying
 
 ### Deploying
 
@@ -508,7 +430,7 @@ import SEO from '@/components/seo/SEO.astro';
 ## Style & Conventions
 
 - Use camelCase for JS/TS identifiers
-- Use kebab-case for file/folder names (except React/Vue components)
+- Use kebab-case for file/folder names
 - Keep components focused and single-responsibility
 - Write JSDoc comments for exported functions and types
 - Use TypeScript `type` for type aliases, `interface` for extensible contracts

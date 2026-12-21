@@ -241,115 +241,11 @@ Foreground tokens are documented with their contrast ratios inline. When customi
 
 ## Components
 
-Astro Rocket includes 57 components across 7 categories. All UI components use [class-variance-authority (CVA)](https://cva.style) for type-safe variant management.
-
-### UI Components (31)
-
-#### Form (`ui/form/`)
-
-| Component | Description                                                                                        |
-| --------- | -------------------------------------------------------------------------------------------------- |
-| Button    | Interactive button with primary, secondary, outline, ghost, destructive variants and loading state |
-| Input     | Text input with label, hint, and error states                                                      |
-| Textarea  | Multi-line text input                                                                              |
-| Select    | Dropdown selection                                                                                 |
-| Checkbox  | Boolean toggle with indeterminate state                                                            |
-| Radio     | Single selection from group                                                                        |
-| Switch    | Toggle switch input                                                                                |
-
-#### Data Display (`ui/data-display/`)
-
-| Component   | Description                                                |
-| ----------- | ---------------------------------------------------------- |
-| Card        | Content container with variant, padding, and hover options |
-| Badge       | Status labels and tags with contextual variants            |
-| Avatar      | User images with fallback                                  |
-| AvatarGroup | Grouped avatar display with overlap                        |
-| Table       | Styled data table                                          |
-| Pagination  | Page navigation controls                                   |
-| Progress    | Progress bar indicator                                     |
-| Skeleton    | Loading placeholders                                       |
-
-#### Feedback (`ui/feedback/`)
-
-| Component | Description                                                  |
-| --------- | ------------------------------------------------------------ |
-| Alert     | Contextual feedback messages (info, success, warning, error) |
-| Toast     | Temporary notification messages                              |
-| Tooltip   | Hover tooltips with positioning                              |
-
-#### Overlay (`ui/overlay/`)
-
-| Component    | Description                      |
-| ------------ | -------------------------------- |
-| Dialog       | Modal overlay                    |
-| Dropdown     | Menu with trigger                |
-| Tabs         | Horizontal tabbed content panels |
-| VerticalTabs | Vertical tab navigation          |
-| Accordion    | Collapsible content sections     |
-
-#### Layout (`ui/layout/`)
-
-| Component | Description                     |
-| --------- | ------------------------------- |
-| Separator | Visual divider between sections |
-
-#### Primitives (`ui/primitives/`)
-
-| Component | Description                                                                                                                                                                                                                                                                                                           |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Icon      | Unified icon component (Astro + React) powered by Iconify. Supports all [Lucide](https://lucide.dev) icons (`lucide:*`) and all [Simple Icons](https://simpleicons.org) brand icons (`simple-icons:*`). Includes shorthand names for common social and brand icons. Five size variants: `xs`, `sm`, `md`, `lg`, `xl`. |
-
-#### Content (`ui/content/`)
-
-| Component | Description                     |
-| --------- | ------------------------------- |
-| CodeBlock | Syntax-highlighted code display |
-
-#### Marketing (`ui/marketing/`)
-
-| Component     | Description                                                                                                                                                                |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Logo          | Auto-generated monogram badge — renders the first letter of `siteConfig.name` on the active brand color. Five sizes: `sm`, `md`, `lg`, `xl`, `2xl`. No logo file required. |
-| CTA           | Call-to-action sections with slot-based composition                                                                                                                        |
-| NpmCopyButton | NPM install command with copy-to-clipboard                                                                                                                                 |
-| SocialProof   | Testimonial and trust indicator cards                                                                                                                                      |
-| TerminalDemo  | Animated terminal demonstration (React)                                                                                                                                    |
-
-### Pattern Components (7)
-
-| Component      | Description                                  |
-| -------------- | -------------------------------------------- |
-| ContactForm    | Complete contact form with validation        |
-| NewsletterForm | Email subscription form                      |
-| FormField      | Reusable form field wrapper                  |
-| SearchInput    | Search input with icon                       |
-| PasswordInput  | Password input with visibility toggle        |
-| StatCard       | Statistics display card                      |
-| EmptyState     | Empty state placeholder with icon and action |
-
-### Other Categories
-
-| Category | Count | Components                                                                                              |
-| -------- | ----- | ------------------------------------------------------------------------------------------------------- |
-| Hero     | 1     | Hero section with centered/split layouts, grid pattern, and typing effect                               |
-| Layout   | 6     | Header (with scroll progress bar), Footer, ThemeToggle, ThemeSelector, ThemeSelectorDropdown, Analytics |
-| Blog     | 4     | ArticleHero, BlogCard, ShareButtons, RelatedPosts                                                       |
-| Landing  | 5     | Credibility, LighthouseScores, TechStack, FeatureTabs, and more                                         |
-| SEO      | 3     | SEO, JsonLd, Breadcrumbs                                                                                |
-
-### Usage Example
-
-```astro
----
-import { Button, Input, Card } from '@/components/ui';
----
-
-<Card>
-  <Input label="Email" type="email" name="email" required />
-  <Button variant="primary">Submit</Button>
-</Card>
-```
+Components live in `src/components/`, by area: `blog/`, `commonplace/`, `hero/`,
+`layout/`, `radio/`, `seo/`, `patterns/`, and a small set of UI pieces in `ui/`
+(Badge, Button, Card, CTA, ConsentBanner, Dialog, Icon, Logo, OptimizedImage,
+SpotifyEmbed, Switch). Variants use [class-variance-authority](https://cva.style).
+Import each component from its own `.astro` file.
 
 ### Icon Usage
 
@@ -360,21 +256,13 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 
 <!-- Lucide UI icons — use any icon name from lucide.dev -->
 <Icon name="arrow-right" size="md" />
-<Icon name="mail" size="sm" />
-<Icon name="layers" size="lg" />
 
 <!-- Simple Icons brand icons — shorthand names available -->
 <Icon name="github" size="md" />
-<Icon name="x-twitter" size="md" />
-<Icon name="brand-astro" size="md" />
-<Icon name="brand-tailwind" size="md" />
 
 <!-- Or use the full Iconify name directly -->
-<Icon name="simple-icons:vercel" size="md" />
 <Icon name="lucide:rocket" size="xl" />
 ```
-
-All UI components are imported via barrel exports from `@/components/ui`. View all components at `/components` in development.
 
 ---
 
@@ -438,76 +326,6 @@ import SEO from '@/components/seo/SEO.astro';
 ### OG Image
 
 A static default OG image (`public/og-default.svg`) serves as the social preview for all pages. The path is set via `ogImage` in `src/config/site.config.ts`. To use a custom image for a specific page, pass it as the `image` prop to the layout component.
-
----
-
-## API Routes
-
-### Contact Form
-
-**POST** `/api/contact`
-
-```typescript
-// Request (FormData)
-{
-  name: string,      // 2-100 chars
-  email: string,     // Valid email
-  subject: string,   // Required
-  message: string,   // 10-5000 chars
-  honeypot: string   // Must be empty (spam check)
-}
-
-// Response
-{ success: true }
-// or
-{ success: false, errors: { field: ["message"] } }
-```
-
-### Newsletter
-
-**POST** `/api/newsletter`
-
-```typescript
-// Request (FormData)
-{ email: string }
-
-// Response
-{ success: true }
-// or
-{ success: false, error: "message" }
-```
-
----
-
-## Deployment
-
-Configuration files included for major platforms.
-
-### Vercel (Recommended)
-
-```bash
-vercel
-```
-
-### Netlify
-
-```bash
-netlify deploy --prod
-```
-
-### Cloudflare Pages
-
-```bash
-wrangler pages deploy dist
-```
-
-### Static Export
-
-Build outputs to `dist/` for any static host:
-
-```bash
-pnpm build
-```
 
 ---
 
