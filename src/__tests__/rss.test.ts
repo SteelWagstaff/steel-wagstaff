@@ -93,7 +93,7 @@ describe('RSS items', () => {
       { url: 'https://example.com', name: 'Steel Wagstaff' }
     );
 
-    expect(item.description).toBe('https://example.com/commonplace-media/photo.png');
+    expect(item.description).toBe('https://media.steelwagstaff.info/commonplace-media/photo.png');
   });
 
   it('strips html out of the source attribution', () => {

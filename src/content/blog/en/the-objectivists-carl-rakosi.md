@@ -16,7 +16,7 @@ I've spent the last two weeks getting serious about my dissertation. It's been t
 
 By getting serious, I mean that I've been diving into the primary sources for my dissertation project, the poetry of a cluster of really wonderful poets (and people) frequently referred to as "The Objectivists": Charles Reznikoff, Louis Zukofsky, George Oppen, Carl Rakosi, Basil Bunting, and Lorine Niedecker. William Carlos Williams was associated with the Objectivists for a time, and many scholars refer to a period of his poetry as "Objectivist," but he is not always considered part of the core group by literary historians.
 
-<figure><img src="public/blog-media/Rakosi_radio.jpg" alt="Carl Rakosi" width="793" height="600"><figcaption>Carl Rakosi, reading his poetry for a 1971 radio broadcast produced by Charles Amirkhanian.</figcaption></figure>
+<figure><img src="/blog-media/Rakosi_radio.png" alt="Carl Rakosi" width="793" height="600"><figcaption>Carl Rakosi, reading his poetry for a 1971 radio broadcast produced by Charles Amirkhanian.</figcaption></figure>
 
 Reading their writing has energized me considerably, and motivated me to want to both write more of my own poetry and to get working on a dissertation that explores, elucidates, and even champions their impressive poetry. Over the next few weeks, I want to post little samples of the kind of poetry that each of the major Objectivists wrote, so that you too can grow to appreciate and love their work. 
 

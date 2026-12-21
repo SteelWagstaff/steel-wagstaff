@@ -1,5 +1,5 @@
 ---
-import { getOptimizedImageSources } from '@/lib/optimized-images';
+import { imageAttributes } from '@/lib/media';
 
 interface Props {
   src: string;
@@ -18,21 +18,16 @@ const {
   loading = 'lazy',
   fetchpriority = 'auto',
 } = Astro.props;
-const sources = getOptimizedImageSources(src);
-const sourceSet = (urls: string[]) =>
-  urls.map((url, index) => `${url} ${[640, 1280][index]}w`).join(', ');
+const image = imageAttributes(src);
 ---
 
-<picture>
-  <source type="image/avif" srcset={sourceSet(sources.avif)} sizes={sizes} />
-  <source type="image/webp" srcset={sourceSet(sources.webp)} sizes={sizes} />
-  <img
-    src={src}
-    alt={alt}
-    class={className}
-    sizes={sizes}
-    loading={loading}
-    decoding="async"
-    fetchpriority={fetchpriority}
-  />
-</picture>
+<img
+  src={image.src}
+  srcset={image.srcset}
+  sizes={image.srcset ? sizes : undefined}
+  alt={alt}
+  class={className}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+/>
