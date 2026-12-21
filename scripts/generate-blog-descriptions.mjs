@@ -4,10 +4,11 @@
  * Populates blank 'description' fields in blog post frontmatter using Claude.
  *
  * Usage:
- *   node scripts/generate-blog-descriptions.mjs
+ *   node scripts/generate-blog-descriptions.mjs            # write descriptions
+ *   node scripts/generate-blog-descriptions.mjs --dry-run  # list posts, call nothing
  *
  * Requires:
- *   ANTHROPIC_API_KEY in .env (or environment)
+ *   ANTHROPIC_API_KEY in .env or the environment, or an `ant auth login` profile
  *
  * Skips posts that already have a non-empty description.
  * Processes posts with a 200ms delay between API calls to avoid rate limits.
@@ -27,7 +28,8 @@ function loadEnv() {
     const env = readFileSync(join(__dirname, '../.env'), 'utf-8');
     for (const line of env.split('\n')) {
       const [key, ...rest] = line.split('=');
-      if (key && rest.length) {
+      // Real environment variables win over .env
+      if (key && rest.length && process.env[key.trim()] === undefined) {
         process.env[key.trim()] = rest.join('=').trim().replace(/^["']|["']$/g, '');
       }
     }
@@ -38,7 +40,12 @@ function loadEnv() {
 
 loadEnv();
 
-const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+const DRY_RUN = process.argv.includes('--dry-run');
+const MAX_LENGTH = 160;
+
+// Resolves ANTHROPIC_API_KEY (from the environment or .env above) or an
+// `ant auth login` profile.
+const client = new Anthropic();
 
 function extractFrontmatterAndBody(content) {
   const match = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -54,18 +61,43 @@ async function generateDescription(title, body) {
   // Truncate body to ~2000 chars to stay within token limits
   const excerpt = body.trim().slice(0, 2000);
   const message = await client.messages.create({
-    model: 'claude-3-haiku-20240307',
-    max_tokens: 100,
+    model: 'claude-haiku-5-5',
+    max_tokens: 1024,
+    // A one-sentence summary needs no reasoning; thinking is on by default on
+    // this model and would otherwise spend the output budget.
+    thinking: { type: 'disabled' },
+    output_config: { effort: 'low' },
     messages: [
       {
         role: 'user',
-        content: `Write a single sentence (under 160 characters) summarising this blog post. Return only the sentence, no quotes, no explanation.\n\nTitle: ${title}\n\n${excerpt}`,
+        content: `Write a single sentence (under ${MAX_LENGTH} characters) summarising this blog post. Return only the sentence, no quotes, no explanation.\n\nTitle: ${title}\n\n${excerpt}`,
       },
     ],
   });
-  const text = message.content[0]?.type === 'text' ? message.content[0].text.trim() : '';
-  // Ensure it fits in 160 chars
-  return text.slice(0, 158);
+
+  if (message.stop_reason === 'refusal') {
+    throw new Error(`model declined (${message.stop_details?.category ?? 'no category'})`);
+  }
+  if (message.stop_reason === 'max_tokens') {
+    throw new Error('reply was cut off at max_tokens');
+  }
+
+  const text = message.content
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
+    .trim()
+    .replace(/^["']|["']$/g, '');
+  if (!text) throw new Error('empty reply');
+  return fitLength(text);
+}
+
+// Trim to MAX_LENGTH at a word boundary, ending with an ellipsis if cut.
+function fitLength(text) {
+  if (text.length <= MAX_LENGTH) return text;
+  const cut = text.slice(0, MAX_LENGTH - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.]+$/, '')}…`;
 }
 
 function extractTitle(frontmatter) {
@@ -92,6 +124,11 @@ async function main() {
   }
 
   console.log(`Found ${toProcess.length} posts with blank descriptions`);
+
+  if (DRY_RUN) {
+    for (const { file } of toProcess) console.log(`  - ${file}`);
+    return;
+  }
 
   let done = 0;
   let failed = 0;
