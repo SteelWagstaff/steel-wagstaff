@@ -22,7 +22,11 @@ async function getImageFiles(source) {
   if (stats.isFile()) return [source];
 
   const entries = await fs.readdir(source, { withFileTypes: true });
-  return (await Promise.all(entries.map((entry) => entry.isFile() ? getImageFiles(path.join(source, entry.name)) : []))).flat();
+  return (
+    await Promise.all(
+      entries.map((entry) => (entry.isFile() ? getImageFiles(path.join(source, entry.name)) : []))
+    )
+  ).flat();
 }
 
 async function optimize(source) {
@@ -38,23 +42,31 @@ async function optimize(source) {
   if (!forceOptimization && outputStats.every(Boolean)) return false;
 
   await fs.mkdir(outputDirectory, { recursive: true });
-  await Promise.all(widths.flatMap((width) => [
-    ['avif', { avif: { quality: 50 } }],
-    ['webp', { webp: { quality: 72 } }],
-  ].map(async ([format, options]) => {
-    const output = path.join(outputDirectory, `${parsed.name}-${width}.${format}`);
+  await Promise.all(
+    widths.flatMap((width) =>
+      [
+        ['avif', { avif: { quality: 50 } }],
+        ['webp', { webp: { quality: 72 } }],
+      ].map(async ([format, options]) => {
+        const output = path.join(outputDirectory, `${parsed.name}-${width}.${format}`);
 
-    await sharp(source)
-      .resize({ width, withoutEnlargement: true })
-      .toFormat(format, options)
-      .toFile(output);
-  })));
+        await sharp(source)
+          .resize({ width, withoutEnlargement: true })
+          .toFormat(format, options)
+          .toFile(output);
+      })
+    )
+  );
 
   return true;
 }
 
-const files = (await Promise.all(imageSources.map(getImageFiles))).flat().filter((file) => imageExtensions.has(path.extname(file).toLowerCase()));
+const files = (await Promise.all(imageSources.map(getImageFiles)))
+  .flat()
+  .filter((file) => imageExtensions.has(path.extname(file).toLowerCase()));
 let generated = 0;
 for (const file of files) generated += Number(await optimize(file));
 
-console.log(`Image optimization complete: ${generated} generated, ${files.length - generated} skipped.`);
+console.log(
+  `Image optimization complete: ${generated} generated, ${files.length - generated} skipped.`
+);

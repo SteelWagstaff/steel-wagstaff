@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  getRadioTaxonomies,
-  matchesRadioTaxonomy,
-  slugifyTaxonomyLabel,
-} from '@/lib/taxonomy';
+import { getRadioTaxonomies, matchesRadioTaxonomy, slugifyTaxonomyLabel } from '@/lib/taxonomy';
 
 type Entry = {
   id: string;
@@ -42,7 +38,7 @@ describe('radio taxonomies', () => {
   it('deduplicates explicit tags by normalized slug', () => {
     const taxonomies = getRadioTaxonomies(
       [music('en/one', ['Jazz']), music('en/two', ['jazz'])],
-      [],
+      []
     );
 
     expect(taxonomies.filter((taxonomy) => taxonomy.slug === 'jazz')).toHaveLength(1);

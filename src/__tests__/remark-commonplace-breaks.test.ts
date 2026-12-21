@@ -43,7 +43,11 @@ describe('remark commonplace breaks', () => {
   });
 
   it('does not double a raw break that already ends its line', () => {
-    expect(run([text('one'), html('<br>'), text('\ntwo')])).toEqual([text('one'), html('<br>'), text('two')]);
+    expect(run([text('one'), html('<br>'), text('\ntwo')])).toEqual([
+      text('one'),
+      html('<br>'),
+      text('two'),
+    ]);
   });
 
   it('keeps a deliberate blank line after a raw break', () => {

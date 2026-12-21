@@ -59,8 +59,7 @@ export interface SiteConfig {
 
 const siteConfig: SiteConfig = {
   name: 'Steel Wagstaff',
-  description:
-    'Trying to do good things for good reasons.',
+  description: 'Trying to do good things for good reasons.',
   url: SITE_URL || 'https://steelwagstaff.info',
   ogImage: '',
   author: 'Steel Wagstaff',

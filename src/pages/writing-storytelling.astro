@@ -5,114 +5,313 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 const heroImage = '/oracle.webp';
 ---
 
-<PageLayout title="Writing + Storytelling" description="Longer publications, blog posts, and storytelling recordings exploring ideas and narratives.">
-  <div class="min-h-screen bg-gradient-to-b from-background to-background/50">
+<PageLayout
+  title="Writing + Storytelling"
+  description="Longer publications, blog posts, and storytelling recordings exploring ideas and narratives."
+>
+  <div class="from-background to-background/50 min-h-screen bg-gradient-to-b">
     <!-- Header -->
     <div class="mx-auto max-w-4xl px-6 py-12">
-      <h1 class="text-4xl font-bold mb-4">Writing + Storytelling</h1>
-      <p class="text-lg text-muted-foreground mb-8">
-        Writing was an important part of my professional when I worked at a large public research university. For many years, Laurel and I were regular participants at community storytelling events.
+      <h1 class="mb-4 text-4xl font-bold">Writing + Storytelling</h1>
+      <p class="text-muted-foreground mb-8 text-lg">
+        Writing was an important part of my professional when I worked at a large public research
+        university. For many years, Laurel and I were regular participants at community storytelling
+        events.
       </p>
       <!-- Hero Image -->
-    <div class="relative w-full h-64 md:h-80 lg:h-96 overflow-hidden rounded-lg mb-8">
+      <div class="relative mb-8 h-64 w-full overflow-hidden rounded-lg md:h-80 lg:h-96">
         <OptimizedImage
           src={heroImage}
           alt="Steel as the Oracle at public library event"
-          class="w-full h-full object-cover"
+          class="h-full w-full object-cover"
           sizes="(max-width: 768px) 100vw, 896px"
           loading="eager"
           fetchpriority="high"
         />
-      </div>  
-    
+      </div>
     </div>
 
-    
     <!-- Content Sections -->
-    <div class="mx-auto max-w-4xl px-6 space-y-16 pb-16">
-      
+    <div class="mx-auto max-w-4xl space-y-16 px-6 pb-16">
       <!-- Writing about Open Education -->
       <section>
-        <h2 class="text-3xl font-bold mb-2">Writing about Open Education</h2>
-        <p class="text-lg text-muted-foreground mb-6">Articles on digital publishing, open educational resources, and openly licensed textbooks published on Medium and my blog while working at UW-Madison</p>
-        <ul class="space-y-3 list-disc list-inside">
-          <li><a href="https://medium.com/@steelwagstaff/thoughts-on-licensing-3c4957f1d609" class="text-brand-500 hover:underline">Thoughts on Licensing: Why I Prefer CC-BY Licenses</a> (October 2018)</li>
-          <li><a href="https://medium.com/@steelwagstaff/publishing-open-textbooks-at-uw-madison-c3f92ea93f2d" class="text-brand-500 hover:underline">Publishing Open Textbooks at UW-Madison: what we've accomplished and what we're working on in 2018</a> (February 2018)</li>
-          <li><a href="https://medium.com/@steelwagstaff/connecting-pressbooks-to-canvas-4e0a33c65740" class="text-brand-500 hover:underline">Connecting Pressbooks with Canvas: A Practical Guide</a> (November 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/getting-started-with-pressbooks-ee3e5f07f4d2" class="text-brand-500 hover:underline">Getting Started with Pressbooks: A guide for users in Higher Education</a> (November 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/adding-interactivity-to-web-annotation-8bfefb42af1e" class="text-brand-500 hover:underline">Adding Interactivity to Web Annotation: Putting H5P activities in the Hypothesis annotation layer</a> (October 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/diy-podcast-recording-483f01cf8a13" class="text-brand-500 hover:underline">A Guide to DIY Podcasting: How to self-record your own podcast using a Mac laptop and free software.</a> (February 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/how-to-make-a-website-d1e83f30043b" class="text-brand-500 hover:underline">So You Want to Make a Personal Website: A guide to building a low-cost personal website (for grad students and other academics)</a> (February 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/oer-uw-madison-6116ee119696" class="text-brand-500 hover:underline">Open Educational Resources at UW-Madison: An update on 2016 Activity</a> (January 2017)</li>
-          <li><a href="https://medium.com/@steelwagstaff/core-principles-for-an-open-authoring-tool-db2df933dd8" class="text-brand-500 hover:underline">Open eText Authoring at UW-Madison</a> (written in 2015, published March 2016)</li>
+        <h2 class="mb-2 text-3xl font-bold">Writing about Open Education</h2>
+        <p class="text-muted-foreground mb-6 text-lg">
+          Articles on digital publishing, open educational resources, and openly licensed textbooks
+          published on Medium and my blog while working at UW-Madison
+        </p>
+        <ul class="list-inside list-disc space-y-3">
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/thoughts-on-licensing-3c4957f1d609"
+              class="text-brand-500 hover:underline"
+              >Thoughts on Licensing: Why I Prefer CC-BY Licenses</a
+            >
+            (October 2018)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/publishing-open-textbooks-at-uw-madison-c3f92ea93f2d"
+              class="text-brand-500 hover:underline"
+              >Publishing Open Textbooks at UW-Madison: what we've accomplished and what we're
+              working on in 2018</a
+            >
+            (February 2018)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/connecting-pressbooks-to-canvas-4e0a33c65740"
+              class="text-brand-500 hover:underline"
+              >Connecting Pressbooks with Canvas: A Practical Guide</a
+            >
+            (November 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/getting-started-with-pressbooks-ee3e5f07f4d2"
+              class="text-brand-500 hover:underline"
+              >Getting Started with Pressbooks: A guide for users in Higher Education</a
+            >
+            (November 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/adding-interactivity-to-web-annotation-8bfefb42af1e"
+              class="text-brand-500 hover:underline"
+              >Adding Interactivity to Web Annotation: Putting H5P activities in the Hypothesis
+              annotation layer</a
+            >
+            (October 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/diy-podcast-recording-483f01cf8a13"
+              class="text-brand-500 hover:underline"
+              >A Guide to DIY Podcasting: How to self-record your own podcast using a Mac laptop and
+              free software.</a
+            >
+            (February 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/how-to-make-a-website-d1e83f30043b"
+              class="text-brand-500 hover:underline"
+              >So You Want to Make a Personal Website: A guide to building a low-cost personal
+              website (for grad students and other academics)</a
+            >
+            (February 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/oer-uw-madison-6116ee119696"
+              class="text-brand-500 hover:underline"
+              >Open Educational Resources at UW-Madison: An update on 2016 Activity</a
+            >
+            (January 2017)
+          </li>
+          <li>
+            <a
+              href="https://medium.com/@steelwagstaff/core-principles-for-an-open-authoring-tool-db2df933dd8"
+              class="text-brand-500 hover:underline"
+              >Open eText Authoring at UW-Madison</a
+            >
+            (written in 2015, published March 2016)
+          </li>
         </ul>
       </section>
 
       <!-- Academic/Creative Writing -->
       <section>
-        <h2 class="text-3xl font-bold mb-2">Academic/Creative Writing</h2>
-        <p class="text-lg text-muted-foreground mb-6">I was a graduate student for many years, aspiring to work as a literature professor or university-subsidized poet. Some of my writing from this stage of my life still exists.</p>
-        <ul class="space-y-4 list-disc list-inside">
-          <li>In February 2016, I wrote a short essay for <a href="http://nelson.wisc.edu/che/" class="text-brand-500 hover:underline">CHE</a>'s <em>Edge Effects</em> blog about the <a href="http://edgeeffects.net/broadcasting-wi-idea/" class="text-brand-500 hover:underline">history of radio broadcasting and the Wisconsin idea</a>.</li>
-          <li>In May 2015, I wrote a short essay for CHE's <em>Edge Effects</em> blog on <a href="http://edgeeffects.net/lorine-niedecker-ecopoetics/" class="text-brand-500 hover:underline">Lorine Niedecker's ecopoetics</a>.</li>
-          <li>In 2012, published <a href="http://eoagh.com/?p=1562" class="text-brand-500 hover:underline">"Hollowing the Stalks,"</a> a story about my grandparents in a <a href="http://eoagh.com/?p=1371" class="text-brand-500 hover:underline">special issue of <em>EOAGH</em> devoted to writing about dementia</a> edited by <a href="http://tinfisheditor.blogspot.com/" class="text-brand-500 hover:underline">Susan Schultz</a>.</li>
-          <li>In 2012, I published two media projects dealing with silence, noise, poetics, formal constraints, chance, and the work of John Cage in the journal <a href="http://www.enculturation.net/essays-into-silence-noise-and-john-cage" class="text-brand-500 hover:underline"><em>Enculturation</em></a>: a graphic essay/magazine called <em><a href="https://www.enculturation.net/essays-into-silence-noise-and-john-cage" class="text-brand-500 hover:underline">&#123;Sile / nce&#125;</a></em> which remediated an experimental seminar paper, and <a href="https://www.youtube.com/embed/WQTzoiTwNqg" class="text-brand-500 hover:underline">a short film adaptation</a> (my first time using iMovie!).</li>
-          <li>In 2011, Lynn Keller and I traveled to Chicago to talk about poetry with Ed Roberson. The <a href="/writing/roberson_interview.pdf" class="text-brand-500 hover:underline">resulting interview</a> was published in <em>Contemporary Literature</em>.</li>
-          <li>In 2010, I <a href="/writing/nowak_interview.pdf" class="text-brand-500 hover:underline">published an interview</a> with the poet <a href="/blog/mark-nowak/" class="text-brand-500 hover:underline">Mark Nowak</a> in <em>Contemporary Literature</em>.</li>
+        <h2 class="mb-2 text-3xl font-bold">Academic/Creative Writing</h2>
+        <p class="text-muted-foreground mb-6 text-lg">
+          I was a graduate student for many years, aspiring to work as a literature professor or
+          university-subsidized poet. Some of my writing from this stage of my life still exists.
+        </p>
+        <ul class="list-inside list-disc space-y-4">
+          <li>
+            In February 2016, I wrote a short essay for
+            <a href="http://nelson.wisc.edu/che/" class="text-brand-500 hover:underline">CHE</a>'s
+            <em>Edge Effects</em> blog about the
+            <a
+              href="http://edgeeffects.net/broadcasting-wi-idea/"
+              class="text-brand-500 hover:underline"
+              >history of radio broadcasting and the Wisconsin idea</a
+            >.
+          </li>
+          <li>
+            In May 2015, I wrote a short essay for CHE's <em>Edge Effects</em> blog on
+            <a
+              href="http://edgeeffects.net/lorine-niedecker-ecopoetics/"
+              class="text-brand-500 hover:underline"
+              >Lorine Niedecker's ecopoetics</a
+            >.
+          </li>
+          <li>
+            In 2012, published
+            <a href="http://eoagh.com/?p=1562" class="text-brand-500 hover:underline"
+              >"Hollowing the Stalks,"</a
+            >
+            a story about my grandparents in a
+            <a href="http://eoagh.com/?p=1371" class="text-brand-500 hover:underline"
+              >special issue of <em>EOAGH</em> devoted to writing about dementia</a
+            >
+            edited by
+            <a href="http://tinfisheditor.blogspot.com/" class="text-brand-500 hover:underline"
+              >Susan Schultz</a
+            >.
+          </li>
+          <li>
+            In 2012, I published two media projects dealing with silence, noise, poetics, formal
+            constraints, chance, and the work of John Cage in the journal
+            <a
+              href="http://www.enculturation.net/essays-into-silence-noise-and-john-cage"
+              class="text-brand-500 hover:underline"
+              ><em>Enculturation</em></a
+            >: a graphic essay/magazine called
+            <em
+              ><a
+                href="https://www.enculturation.net/essays-into-silence-noise-and-john-cage"
+                class="text-brand-500 hover:underline"
+                >&#123;Sile / nce&#125;</a
+              ></em
+            >
+            which remediated an experimental seminar paper, and
+            <a
+              href="https://www.youtube.com/embed/WQTzoiTwNqg"
+              class="text-brand-500 hover:underline"
+              >a short film adaptation</a
+            >
+            (my first time using iMovie!).
+          </li>
+          <li>
+            In 2011, Lynn Keller and I traveled to Chicago to talk about poetry with Ed Roberson.
+            The
+            <a href="/writing/roberson_interview.pdf" class="text-brand-500 hover:underline"
+              >resulting interview</a
+            >
+            was published in <em>Contemporary Literature</em>.
+          </li>
+          <li>
+            In 2010, I
+            <a href="/writing/nowak_interview.pdf" class="text-brand-500 hover:underline"
+              >published an interview</a
+            >
+            with the poet
+            <a href="/blog/mark-nowak/" class="text-brand-500 hover:underline">Mark Nowak</a> in
+            <em>Contemporary Literature</em>.
+          </li>
         </ul>
       </section>
 
       <!-- Storytelling -->
       <section>
-        <h2 class="text-3xl font-bold mb-2">Storytelling</h2>
-        <p class="text-lg text-muted-foreground mb-6">When we lived in Madison, friends hosted regular storytelling nights inspired by the Moth's events. Laurel and I often participated. A few stories were recorded (thank you <a href="https://kevinmgibbons.com/" class="text-brand-500 hover:underline">Kevin Gibbons</a>!).</p>
-        
+        <h2 class="mb-2 text-3xl font-bold">Storytelling</h2>
+        <p class="text-muted-foreground mb-6 text-lg">
+          When we lived in Madison, friends hosted regular storytelling nights inspired by the
+          Moth's events. Laurel and I often participated. A few stories were recorded (thank you
+          <a href="https://kevinmgibbons.com/" class="text-brand-500 hover:underline"
+            >Kevin Gibbons</a
+          >!).
+        </p>
+
         <!-- Feast for the Beast -->
         <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-2">Feast for the Beast</h3>
-          <p class="text-muted-foreground mb-4">A story about a tiger attack at a zoo fundraiser and my first foray into 'beautifying' water towers with spray paint.</p>
-          <iframe title="Feast For The Beast 2000" width="100%" height="120" src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Ffeast-for-the-beast-2000%2F&amp;hide_cover=1" allow="autoplay" loading="lazy" class="mb-4"></iframe>
+          <h3 class="mb-2 text-2xl font-semibold">Feast for the Beast</h3>
+          <p class="text-muted-foreground mb-4">
+            A story about a tiger attack at a zoo fundraiser and my first foray into 'beautifying'
+            water towers with spray paint.
+          </p>
+          <iframe
+            title="Feast For The Beast 2000"
+            width="100%"
+            height="120"
+            src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Ffeast-for-the-beast-2000%2F&amp;hide_cover=1"
+            allow="autoplay"
+            loading="lazy"
+            class="mb-4"
+          ></iframe>
           <OptimizedImage
             src="/writing/feast-for-the-beast.jpg"
             alt="Feast for tha Beast artwork"
-            class="rounded-lg mb-2"
+            class="mb-2 rounded-lg"
             sizes="(max-width: 768px) 100vw, 600px"
           />
-          <p class="text-sm text-muted-foreground"><em>18 year old me, in front of the water tower in question</em></p>
+          <p class="text-muted-foreground text-sm">
+            <em>18 year old me, in front of the water tower in question</em>
+          </p>
         </div>
 
         <!-- Grimethorpe -->
         <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-2">Grimethorpe</h3>
-          <p class="text-muted-foreground mb-4">A story about being a Mormon missionary in the northeast of England and visiting an economically depressed mining village.</p>
-          <iframe title="Grimethorpe" width="100%" height="120" src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Fgrimethorpe%2F&amp;hide_cover=1" allow="autoplay" loading="lazy" class="mb-4"></iframe>
+          <h3 class="mb-2 text-2xl font-semibold">Grimethorpe</h3>
+          <p class="text-muted-foreground mb-4">
+            A story about being a Mormon missionary in the northeast of England and visiting an
+            economically depressed mining village.
+          </p>
+          <iframe
+            title="Grimethorpe"
+            width="100%"
+            height="120"
+            src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Fgrimethorpe%2F&amp;hide_cover=1"
+            allow="autoplay"
+            loading="lazy"
+            class="mb-4"
+          ></iframe>
           <OptimizedImage
             src="/writing/grimethorpe.jpg"
             alt="20 year old me, leaning against a burned out car on a council estate in the Northeast of England"
-            class="rounded-lg mb-2"
+            class="mb-2 rounded-lg"
             sizes="(max-width: 768px) 100vw, 600px"
           />
-          <p class="text-sm text-muted-foreground"><em>20 year old me, leaning against a burned out car on a council estate in the Northeast of England.</em></p>
+          <p class="text-muted-foreground text-sm">
+            <em
+              >20 year old me, leaning against a burned out car on a council estate in the Northeast
+              of England.</em
+            >
+          </p>
         </div>
 
         <!-- Touching Someone and Being Touched -->
         <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-2">Touching Someone and Being Touched (with Laurel)</h3>
-          <p class="text-muted-foreground mb-4">A two-part story that Laurel and I told about falling in love with one another. Each of us told our version of the same story while the other person was out of the room, so the audience heard back-to-back versions but we didn't hear each other's stories until listening to the recording afterward.</p>
-          <iframe title="Touching Someone And Being Touched" width="100%" height="120" src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Ftouching-someone-and-being-touched%2F&amp;hide_cover=1" allow="autoplay" loading="lazy"></iframe>
+          <h3 class="mb-2 text-2xl font-semibold">
+            Touching Someone and Being Touched (with Laurel)
+          </h3>
+          <p class="text-muted-foreground mb-4">
+            A two-part story that Laurel and I told about falling in love with one another. Each of
+            us told our version of the same story while the other person was out of the room, so the
+            audience heard back-to-back versions but we didn't hear each other's stories until
+            listening to the recording afterward.
+          </p>
+          <iframe
+            title="Touching Someone And Being Touched"
+            width="100%"
+            height="120"
+            src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Ftouching-someone-and-being-touched%2F&amp;hide_cover=1"
+            allow="autoplay"
+            loading="lazy"
+          ></iframe>
         </div>
 
         <!-- The Boise Public Library -->
         <div class="mb-12">
-          <h3 class="text-2xl font-semibold mb-2">The Boise Public Library!</h3>
+          <h3 class="mb-2 text-2xl font-semibold">The Boise Public Library!</h3>
           <p class="text-muted-foreground mb-4">How the Boise Public Library became a LIBRARY!</p>
-          <iframe title="Boise Public Library!" width="100%" height="120" src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Fboise-public-library%2F&amp;hide_cover=1" allow="autoplay" loading="lazy"></iframe>
+          <iframe
+            title="Boise Public Library!"
+            width="100%"
+            height="120"
+            src="https://player-widget.mixcloud.com/?feed=https%3A%2F%2Fwww.mixcloud.com%2Fmadisonstorytellers%2Fboise-public-library%2F&amp;hide_cover=1"
+            allow="autoplay"
+            loading="lazy"
+          ></iframe>
         </div>
 
         <!-- There are No Coincidences -->
         <div>
-          <h3 class="text-2xl font-semibold mb-2">There are No Coincidences</h3>
-          <p class="text-muted-foreground mb-4">A short impromptu ghost story from my teen years in Boise.</p>
+          <h3 class="mb-2 text-2xl font-semibold">There are No Coincidences</h3>
+          <p class="text-muted-foreground mb-4">
+            A short impromptu ghost story from my teen years in Boise.
+          </p>
           <audio controls src="/writing/ghost-story.mp3"></audio>
         </div>
       </section>

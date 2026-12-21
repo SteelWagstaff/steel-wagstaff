@@ -15,18 +15,18 @@ const { class: className } = Astro.props;
 
 // All 12 themes in Tailwind color order
 const themes = [
-  { id: 'orange',  name: 'Orange',  color: 'oklch(62.5% 0.22  38)'  },
-  { id: 'amber',   name: 'Amber',   color: 'oklch(68%   0.19  75)'  },
-  { id: 'lime',    name: 'Lime',    color: 'oklch(64%   0.27 130)'  },
-  { id: 'emerald', name: 'Emerald', color: 'oklch(62.5% 0.22 160)'  },
-  { id: 'teal',    name: 'Teal',    color: 'oklch(62.5% 0.22 190)'  },
-  { id: 'cyan',    name: 'Cyan',    color: 'oklch(65%   0.22 200)'  },
-  { id: 'sky',     name: 'Sky',     color: 'oklch(67%   0.21 222)'  },
-  { id: 'blue',    name: 'Blue',    color: 'oklch(62.5% 0.22 255)'  },
-  { id: 'indigo',  name: 'Indigo',  color: 'oklch(60%   0.24 264)'  },
-  { id: 'violet',  name: 'Violet',  color: 'oklch(62.5% 0.26 277)'  },
-  { id: 'purple',  name: 'Purple',  color: 'oklch(62.5% 0.25 303)'  },
-  { id: 'magenta', name: 'Magenta', color: 'oklch(58%   0.28 330)'  },
+  { id: 'orange', name: 'Orange', color: 'oklch(62.5% 0.22  38)' },
+  { id: 'amber', name: 'Amber', color: 'oklch(68%   0.19  75)' },
+  { id: 'lime', name: 'Lime', color: 'oklch(64%   0.27 130)' },
+  { id: 'emerald', name: 'Emerald', color: 'oklch(62.5% 0.22 160)' },
+  { id: 'teal', name: 'Teal', color: 'oklch(62.5% 0.22 190)' },
+  { id: 'cyan', name: 'Cyan', color: 'oklch(65%   0.22 200)' },
+  { id: 'sky', name: 'Sky', color: 'oklch(67%   0.21 222)' },
+  { id: 'blue', name: 'Blue', color: 'oklch(62.5% 0.22 255)' },
+  { id: 'indigo', name: 'Indigo', color: 'oklch(60%   0.24 264)' },
+  { id: 'violet', name: 'Violet', color: 'oklch(62.5% 0.26 277)' },
+  { id: 'purple', name: 'Purple', color: 'oklch(62.5% 0.25 303)' },
+  { id: 'magenta', name: 'Magenta', color: 'oklch(58%   0.28 330)' },
 ];
 ---
 
@@ -35,16 +35,14 @@ const themes = [
   role="group"
   aria-label="Select colour theme"
 >
-  {themes.map((theme) => (
-    <button
-      type="button"
-      class="theme-swatch relative h-3.5 w-3.5 rounded-full transition-transform duration-150 focus-visible:outline-none"
-      data-theme-id={theme.id}
-      style={`background-color:${theme.color};--swatch:${theme.color}`}
-      title={theme.name}
-      aria-label={`${theme.name} theme`}
-    />
-  ))}
+  {themes.map((theme) => <button
+    type="button"
+    class="theme-swatch relative h-3.5 w-3.5 rounded-full transition-transform duration-150 focus-visible:outline-none"
+    data-theme-id={theme.id}
+    style={`background-color:${theme.color};--swatch:${theme.color}`}
+    title={theme.name}
+    aria-label={`${theme.name} theme`}
+  />)}
 </div>
 
 <style>
@@ -96,7 +94,11 @@ const themes = [
 
   function setTheme(id: string) {
     document.documentElement.setAttribute('data-theme', id);
-    try { sessionStorage.setItem(STORAGE_KEY, id); } catch { /* private mode */ }
+    try {
+      sessionStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      /* private mode */
+    }
 
     // Update every swatch on the page (handles multiple selector instances)
     const swatches = document.querySelectorAll<HTMLButtonElement>('.theme-swatch');
