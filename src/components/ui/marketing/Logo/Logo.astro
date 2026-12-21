@@ -21,17 +21,13 @@ interface Props {
   letter?: string;
 }
 
-const {
-  size = 'md',
-  class: className,
-  letter: letterProp,
-} = Astro.props;
+const { size = 'md', class: className, letter: letterProp } = Astro.props;
 
 const sizeClasses: Record<string, { box: string; text: string; radius: string }> = {
-  sm:    { box: 'w-5 h-5',   text: 'text-[14px]', radius: 'rounded-[4px]' },
-  md:    { box: 'w-6 h-6',   text: 'text-[16px]', radius: 'rounded-[5px]' },
-  lg:    { box: 'w-8 h-8',   text: 'text-[22px]', radius: 'rounded-[6px]' },
-  xl:    { box: 'w-12 h-12', text: 'text-[34px]', radius: 'rounded-[8px]' },
+  sm: { box: 'w-5 h-5', text: 'text-[14px]', radius: 'rounded-[4px]' },
+  md: { box: 'w-6 h-6', text: 'text-[16px]', radius: 'rounded-[5px]' },
+  lg: { box: 'w-8 h-8', text: 'text-[22px]', radius: 'rounded-[6px]' },
+  xl: { box: 'w-12 h-12', text: 'text-[34px]', radius: 'rounded-[8px]' },
   '2xl': { box: 'w-24 h-24', text: 'text-[68px]', radius: 'rounded-[14px]' },
 };
 
@@ -44,7 +40,9 @@ const letter = letterProp ?? siteConfig.name.charAt(0).toUpperCase();
     'inline-flex items-center justify-center shrink-0',
     'bg-brand-500 text-white',
     'font-display font-bold leading-none select-none',
-    box, text, radius,
+    box,
+    text,
+    radius,
     className
   )}
   aria-label={siteConfig.branding.logo.alt}

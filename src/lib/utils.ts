@@ -37,12 +37,12 @@ export function isExternalUrl(url: string): boolean {
  * Matches each URL against known platforms to derive icon name and label.
  */
 const SOCIAL_PLATFORMS = [
-  { key: 'github',    match: /github\.com/i,                  label: 'GitHub',      icon: 'github'    },
-  { key: 'twitter',   match: /x\.com|twitter\.com/i,          label: 'X / Twitter', icon: 'x-twitter' },
-  { key: 'linkedin',  match: /linkedin\.com/i,                label: 'LinkedIn',    icon: 'linkedin'  },
-  { key: 'mastodon',  match: /mastodon\.[a-z]+|social\.coop/i, label: 'Mastodon',   icon: 'mastodon'  },
-  { key: 'instagram', match: /instagram\.com/i,               label: 'Instagram',   icon: 'instagram' },
-  { key: 'bluesky',   match: /bsky\.app|bluesky\.social/i,    label: 'Bluesky',     icon: 'bluesky'   },
+  { key: 'github', match: /github\.com/i, label: 'GitHub', icon: 'github' },
+  { key: 'twitter', match: /x\.com|twitter\.com/i, label: 'X / Twitter', icon: 'x-twitter' },
+  { key: 'linkedin', match: /linkedin\.com/i, label: 'LinkedIn', icon: 'linkedin' },
+  { key: 'mastodon', match: /mastodon\.[a-z]+|social\.coop/i, label: 'Mastodon', icon: 'mastodon' },
+  { key: 'instagram', match: /instagram\.com/i, label: 'Instagram', icon: 'instagram' },
+  { key: 'bluesky', match: /bsky\.app|bluesky\.social/i, label: 'Bluesky', icon: 'bluesky' },
 ] as const;
 
 export interface ResolvedSocialLink {

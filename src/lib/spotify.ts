@@ -19,7 +19,9 @@ export function extractSpotifyId(url: string): string | null {
   if (uriMatch) return uriMatch[2];
 
   // URL format: open.spotify.com/[type]/[id] or open.spotify.com/user/[user]/[type]/[id]
-  const urlMatch = url.match(/open\.spotify\.com(?:\/user\/[^/]+)?\/(?:playlist|album|track)\/([a-zA-Z0-9]+)/);
+  const urlMatch = url.match(
+    /open\.spotify\.com(?:\/user\/[^/]+)?\/(?:playlist|album|track)\/([a-zA-Z0-9]+)/
+  );
   if (urlMatch) return urlMatch[1];
 
   // Fallback: check if it's already just an ID (alphanumeric, no special chars)
@@ -31,9 +33,7 @@ export function extractSpotifyId(url: string): string | null {
 /**
  * Detect Spotify content type from URL
  */
-export function detectSpotifyType(
-  url: string
-): 'playlist' | 'album' | 'track' | null {
+export function detectSpotifyType(url: string): 'playlist' | 'album' | 'track' | null {
   if (!url) return null;
 
   if (url.includes('playlist')) return 'playlist';

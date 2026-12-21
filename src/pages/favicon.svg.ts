@@ -7,7 +7,7 @@ export const prerender = true;
 
 export const GET: APIRoute = () => {
   const letter = siteConfig.name.charAt(0).toUpperCase();
-  const color  = siteConfig.branding.colors.themeColor;
+  const color = siteConfig.branding.colors.themeColor;
 
   const svg = `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
   <rect width="48" height="48" rx="8" fill="${color}"/>

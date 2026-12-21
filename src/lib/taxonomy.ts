@@ -27,19 +27,21 @@ const RADIO_GROUPINGS = [
     label: 'Playlists',
     description: 'Curated playlists of favorite tracks.',
     matches: (entry: TaxonomyEntry) =>
-      !entry.id.includes('show-') && !entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
+      !entry.id.includes('show-') &&
+      !entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
   },
   {
     slug: 'mixtapes',
     label: 'Mixtapes',
     description: 'Mixtapes made as gifts for family and friends.',
     matches: (entry: TaxonomyEntry) =>
-      !entry.id.includes('show-') && entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
+      !entry.id.includes('show-') &&
+      entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
   },
   {
     slug: 'steels-magnolias',
     label: "Steel's Magnolias",
-    description: 'Episodes from Steel Wagstaff\'s former WSUM radio show.',
+    description: "Episodes from Steel Wagstaff's former WSUM radio show.",
     matches: (entry: TaxonomyEntry) => entry.id.includes('show-'),
   },
   {
@@ -68,7 +70,7 @@ export function slugifyTaxonomyLabel(label: string): string {
 
 export function getRadioTaxonomies(
   music: TaxonomyEntry[],
-  podcasts: TaxonomyEntry[],
+  podcasts: TaxonomyEntry[]
 ): RadioTaxonomyDescriptor[] {
   const descriptors = new Map<string, RadioTaxonomyDescriptor>();
 
@@ -102,10 +104,7 @@ export function getRadioTaxonomies(
   return [...descriptors.values()].sort((a, b) => a.label.localeCompare(b.label));
 }
 
-export function matchesRadioTaxonomy(
-  entry: TaxonomyEntry,
-  taxonomy: TaxonomyDescriptor,
-): boolean {
+export function matchesRadioTaxonomy(entry: TaxonomyEntry, taxonomy: TaxonomyDescriptor): boolean {
   if (taxonomy.kind === 'tag') {
     return entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === taxonomy.slug);
   }

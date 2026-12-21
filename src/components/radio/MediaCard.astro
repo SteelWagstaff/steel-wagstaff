@@ -34,56 +34,53 @@ const {
 const resolvedImage = resolveMusicImage(image);
 ---
 
-<article class="group block overflow-hidden rounded-lg border border-border hover:border-primary hover:shadow-lg transition-all">
+<article
+  class="group border-border hover:border-primary block overflow-hidden rounded-lg border transition-all hover:shadow-lg"
+>
   <a href={href} class="block">
-    {resolvedImage && (
-      <div class="aspect-[3/2] overflow-hidden bg-muted">
-        {typeof resolvedImage === 'string' ? (
-          <img
-            src={resolvedImage}
-            alt={imageAlt || title}
-            class="h-full w-full object-cover transition-transform group-hover:scale-105"
-            loading="lazy"
-          />
-        ) : (
-          <Image
-            src={resolvedImage as ImageMetadata}
-            alt={imageAlt || title}
-            class="h-full w-full object-cover transition-transform group-hover:scale-105"
-          />
-        )}
-      </div>
-    )}
+    {resolvedImage && <div class="bg-muted aspect-[3/2] overflow-hidden">
+      {typeof resolvedImage === 'string' ? (
+        <img
+          src={resolvedImage}
+          alt={imageAlt || title}
+          class="h-full w-full object-cover transition-transform group-hover:scale-105"
+          loading="lazy"
+        />
+      ) : (
+        <Image
+          src={resolvedImage as ImageMetadata}
+          alt={imageAlt || title}
+          class="h-full w-full object-cover transition-transform group-hover:scale-105"
+        />
+      )}
+    </div>}
     <div class="p-4">
-      <h3 class="line-clamp-2 font-semibold transition-colors group-hover:text-primary">
+      <h3 class="group-hover:text-primary line-clamp-2 font-semibold transition-colors">
         {title}
       </h3>
-      {description && <p class="mt-2 line-clamp-2 text-sm text-muted-foreground">{description}</p>}
+      {description && <p class="text-muted-foreground mt-2 line-clamp-2 text-sm">{description}</p>}
     </div>
   </a>
 
   <div class="px-4 pb-4">
-    <div class="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <div class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
       {episode && <span>Episode {episode} •</span>}
       <DateMeta date={publishedAt} />
     </div>
 
-    {(groupLabel && groupSlug || tags.length > 0) && (
-      <div class="mt-3 flex flex-wrap gap-2">
-        {groupLabel && groupSlug && (
-          <a href={`/radio-podcasts/topics/${groupSlug}`} class="inline-flex items-center rounded-full bg-background-secondary px-2.5 py-0.5 text-xs font-medium text-foreground-muted ring-1 ring-inset ring-border transition-colors hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 dark:hover:bg-brand-900/20 dark:hover:text-brand-400 dark:hover:ring-brand-800">
-            {groupLabel}
-          </a>
-        )}
-        {tags.map((tag) => (
-          <a
-            href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}
-            class="inline-flex items-center rounded-full bg-background-secondary px-2.5 py-0.5 text-xs font-medium text-foreground-muted ring-1 ring-inset ring-border transition-colors hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 dark:hover:bg-brand-900/20 dark:hover:text-brand-400 dark:hover:ring-brand-800"
-          >
-            {tag}
-          </a>
-        ))}
-      </div>
-    )}
+    {((groupLabel && groupSlug) || tags.length > 0) && <div class="mt-3 flex flex-wrap gap-2">
+      {groupLabel && groupSlug && <a
+        href={`/radio-podcasts/topics/${groupSlug}`}
+        class="bg-background-secondary text-foreground-muted ring-border hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 dark:hover:bg-brand-900/20 dark:hover:text-brand-400 dark:hover:ring-brand-800 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 transition-colors ring-inset"
+      >
+        {groupLabel}
+      </a>}
+      {tags.map((tag) => <a
+        href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}
+        class="bg-background-secondary text-foreground-muted ring-border hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 dark:hover:bg-brand-900/20 dark:hover:text-brand-400 dark:hover:ring-brand-800 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 transition-colors ring-inset"
+      >
+        {tag}
+      </a>)}
+    </div>}
   </div>
 </article>

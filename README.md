@@ -13,24 +13,27 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 
 ## Recent Updates
 
-
 ### Tag System Improvements
+
 - **Tag Consolidation**: Consolidated to 48 unique tags in blog (60% reduction). Niche single-use tags merged into broader categories.
 - **Tag Standardization**: Unified tag casing and naming conventions (Title Case throughout)
 
 ### UX & Design Enhancements
+
 - **Homepage Standardization**: Applied consistent responsive paragraph styling across "Who I am", "What I do", and contact sections
-- **Blog Filter Enhancement**: 
+- **Blog Filter Enhancement**:
   - Added tag frequency counting to filter dropdown
   - Implemented frequency-based sorting (highest to lowest usage)
   - Dropdown now displays counts inline: `{tag} ({count})`
 - **Global Draft Filtering**: Enforced consistent draft post exclusion across all 13 collection pages (enforced in dev and production equally)
 
 ### Music & Content Creation
+
 - **Playlist Template System**: Created reusable template for "What I've Been Listening To" monthly playlists
 - **Spotify Integration**: Each playlist includes Spotify embed URL and embed ID for direct player integration
 
 ### Image Performance
+
 - **Pre-Deploy Optimization**: Homepage, shared profile, and Commonplace images are optimized with Sharp when image sources change
 - **Modern Formats**: Generates responsive AVIF and WebP variants at 640px and 1280px widths, with original images retained as fallbacks
 - **Responsive Delivery**: Images use `<picture>` sources, responsive `sizes`, lazy loading, and prioritized loading for the homepage profile image
@@ -42,19 +45,26 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 
 ### Prerequisites
 
-- **Node.js 22.12.0+**
-- **pnpm 9.x** (or npm/yarn)
+- **[mise](https://mise.jdx.dev/)**, which installs the exact Node and pnpm versions pinned in `mise.toml`
 
 ### Installation
 
 ```bash
-git clone https://github.com/hansmartens68/astro-rocket.git my-project
-cd my-project
+git clone https://github.com/SteelWagstaff/steel-wagstaff.git
+cd steel-wagstaff
+mise trust && mise install
 pnpm install
 pnpm dev
 ```
 
 Visit `https://localhost:4321` to see the site.
+
+### Changing the Node or pnpm version
+
+Edit the versions in `mise.toml` and run `mise install`. Its postinstall hook
+rewrites `packageManager` and `engines.node` in `package.json`, and
+`.node-version` (which Cloudflare reads), to match. Commit those
+files together with `mise.toml`.
 
 ---
 
@@ -66,7 +76,7 @@ pnpm build      # Build for production
 pnpm preview    # Preview production build
 pnpm check      # Run type checker
 pnpm lint       # Run ESLint
-pnpm format     # Format code with Prettier
+pnpm format     # Format code with oxfmt
 pnpm images:optimize  # Regenerate optimized AVIF/WebP assets after image changes
 ```
 
@@ -108,10 +118,10 @@ Create markdown files in `src/content/blog/en/`:
 
 ```markdown
 ---
-title: "Post Title"
-description: "SEO description"
+title: 'Post Title'
+description: 'SEO description'
 publishedAt: 2026-04-28
-tags: ["tag1", "tag2"]
+tags: ['tag1', 'tag2']
 ---
 
 Your content here...
@@ -120,7 +130,6 @@ Your content here...
 ---
 
 ## Deployment
-
 
 ### Cloudflare Pages
 
@@ -143,12 +152,12 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ```css
 :root {
-  --brand-50:  oklch(97.5% 0.02 45);  /* lightest tint */
+  --brand-50: oklch(97.5% 0.02 45); /* lightest tint */
   --brand-100: oklch(94.8% 0.04 45);
   --brand-200: oklch(87.5% 0.08 45);
   --brand-300: oklch(77.8% 0.14 45);
   --brand-400: oklch(68.5% 0.19 40);
-  --brand-500: oklch(62.5% 0.22 38);  /* primary brand color */
+  --brand-500: oklch(62.5% 0.22 38); /* primary brand color */
   --brand-600: oklch(53.2% 0.19 38);
   --brand-700: oklch(45.5% 0.16 38);
   --brand-800: oklch(37.2% 0.13 38);
@@ -203,13 +212,13 @@ To opt out of dark mode, remove the `.dark { ... }` block from your theme file.
 
 Foreground tokens are documented with their contrast ratios inline. When customizing, maintain these minimums:
 
-| Token | Minimum ratio | Standard |
-|-------|:---:|:---:|
-| `--foreground` | 7:1 | WCAG AAA |
-| `--foreground-secondary` | 7:1 | WCAG AAA |
-| `--foreground-muted` | 4.5:1 | WCAG AA |
-| `--foreground-subtle` | 4.5:1 | WCAG AA |
-| Status `-foreground` tokens | 4.5:1 | WCAG AA (on their `-light` bg) |
+| Token                       | Minimum ratio |            Standard            |
+| --------------------------- | :-----------: | :----------------------------: |
+| `--foreground`              |      7:1      |            WCAG AAA            |
+| `--foreground-secondary`    |      7:1      |            WCAG AAA            |
+| `--foreground-muted`        |     4.5:1     |            WCAG AA             |
+| `--foreground-subtle`       |     4.5:1     |            WCAG AA             |
+| Status `-foreground` tokens |     4.5:1     | WCAG AA (on their `-light` bg) |
 
 ### Using Design Tokens
 
@@ -232,115 +241,11 @@ Foreground tokens are documented with their contrast ratios inline. When customi
 
 ## Components
 
-Astro Rocket includes 57 components across 7 categories. All UI components use [class-variance-authority (CVA)](https://cva.style) for type-safe variant management.
-
-### UI Components (31)
-
-#### Form (`ui/form/`)
-
-| Component | Description |
-|-----------|-------------|
-| Button | Interactive button with primary, secondary, outline, ghost, destructive variants and loading state |
-| Input | Text input with label, hint, and error states |
-| Textarea | Multi-line text input |
-| Select | Dropdown selection |
-| Checkbox | Boolean toggle with indeterminate state |
-| Radio | Single selection from group |
-| Switch | Toggle switch input |
-
-#### Data Display (`ui/data-display/`)
-
-| Component | Description |
-|-----------|-------------|
-| Card | Content container with variant, padding, and hover options |
-| Badge | Status labels and tags with contextual variants |
-| Avatar | User images with fallback |
-| AvatarGroup | Grouped avatar display with overlap |
-| Table | Styled data table |
-| Pagination | Page navigation controls |
-| Progress | Progress bar indicator |
-| Skeleton | Loading placeholders |
-
-#### Feedback (`ui/feedback/`)
-
-| Component | Description |
-|-----------|-------------|
-| Alert | Contextual feedback messages (info, success, warning, error) |
-| Toast | Temporary notification messages |
-| Tooltip | Hover tooltips with positioning |
-
-#### Overlay (`ui/overlay/`)
-
-| Component | Description |
-|-----------|-------------|
-| Dialog | Modal overlay |
-| Dropdown | Menu with trigger |
-| Tabs | Horizontal tabbed content panels |
-| VerticalTabs | Vertical tab navigation |
-| Accordion | Collapsible content sections |
-
-#### Layout (`ui/layout/`)
-
-| Component | Description |
-|-----------|-------------|
-| Separator | Visual divider between sections |
-
-#### Primitives (`ui/primitives/`)
-
-| Component | Description |
-|-----------|-------------|
-| Icon | Unified icon component (Astro + React) powered by Iconify. Supports all [Lucide](https://lucide.dev) icons (`lucide:*`) and all [Simple Icons](https://simpleicons.org) brand icons (`simple-icons:*`). Includes shorthand names for common social and brand icons. Five size variants: `xs`, `sm`, `md`, `lg`, `xl`. |
-
-#### Content (`ui/content/`)
-
-| Component | Description |
-|-----------|-------------|
-| CodeBlock | Syntax-highlighted code display |
-
-#### Marketing (`ui/marketing/`)
-
-| Component | Description |
-|-----------|-------------|
-| Logo | Auto-generated monogram badge — renders the first letter of `siteConfig.name` on the active brand color. Five sizes: `sm`, `md`, `lg`, `xl`, `2xl`. No logo file required. |
-| CTA | Call-to-action sections with slot-based composition |
-| NpmCopyButton | NPM install command with copy-to-clipboard |
-| SocialProof | Testimonial and trust indicator cards |
-| TerminalDemo | Animated terminal demonstration (React) |
-
-### Pattern Components (7)
-
-| Component | Description |
-|-----------|-------------|
-| ContactForm | Complete contact form with validation |
-| NewsletterForm | Email subscription form |
-| FormField | Reusable form field wrapper |
-| SearchInput | Search input with icon |
-| PasswordInput | Password input with visibility toggle |
-| StatCard | Statistics display card |
-| EmptyState | Empty state placeholder with icon and action |
-
-### Other Categories
-
-| Category | Count | Components |
-|----------|-------|------------|
-| Hero | 1 | Hero section with centered/split layouts, grid pattern, and typing effect |
-| Layout | 6 | Header (with scroll progress bar), Footer, ThemeToggle, ThemeSelector, ThemeSelectorDropdown, Analytics |
-| Blog | 4 | ArticleHero, BlogCard, ShareButtons, RelatedPosts |
-| Landing | 5 | Credibility, LighthouseScores, TechStack, FeatureTabs, and more |
-| SEO | 3 | SEO, JsonLd, Breadcrumbs |
-
-### Usage Example
-
-```astro
----
-import { Button, Input, Card } from '@/components/ui';
----
-
-<Card>
-  <Input label="Email" type="email" name="email" required />
-  <Button variant="primary">Submit</Button>
-</Card>
-```
+Components live in `src/components/`, by area: `blog/`, `commonplace/`, `hero/`,
+`layout/`, `radio/`, `seo/`, `patterns/`, and a small set of UI pieces in `ui/`
+(Badge, Button, Card, CTA, ConsentBanner, Dialog, Icon, Logo, OptimizedImage,
+SpotifyEmbed, Switch). Variants use [class-variance-authority](https://cva.style).
+Import each component from its own `.astro` file.
 
 ### Icon Usage
 
@@ -351,21 +256,13 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 
 <!-- Lucide UI icons — use any icon name from lucide.dev -->
 <Icon name="arrow-right" size="md" />
-<Icon name="mail" size="sm" />
-<Icon name="layers" size="lg" />
 
 <!-- Simple Icons brand icons — shorthand names available -->
 <Icon name="github" size="md" />
-<Icon name="x-twitter" size="md" />
-<Icon name="brand-astro" size="md" />
-<Icon name="brand-tailwind" size="md" />
 
 <!-- Or use the full Iconify name directly -->
-<Icon name="simple-icons:vercel" size="md" />
 <Icon name="lucide:rocket" size="xl" />
 ```
-
-All UI components are imported via barrel exports from `@/components/ui`. View all components at `/components` in development.
 
 ---
 
@@ -377,11 +274,11 @@ Create posts in `src/content/blog/[locale]/`:
 
 ```markdown
 ---
-title: "Your Post Title"
-description: "Brief description for SEO"
+title: 'Your Post Title'
+description: 'Brief description for SEO'
 publishedAt: 2026-01-30
-author: "Author Name"
-tags: ["astro", "tutorial"]
+author: 'Author Name'
+tags: ['astro', 'tutorial']
 locale: en
 ---
 
@@ -422,86 +319,13 @@ import SEO from '@/components/seo/SEO.astro';
 ---
 
 <head>
-  <SEO
-    title="Page Title"
-    description="Page description"
-  />
+  <SEO title="Page Title" description="Page description" />
 </head>
 ```
 
 ### OG Image
 
 A static default OG image (`public/og-default.svg`) serves as the social preview for all pages. The path is set via `ogImage` in `src/config/site.config.ts`. To use a custom image for a specific page, pass it as the `image` prop to the layout component.
-
----
-
-## API Routes
-
-### Contact Form
-
-**POST** `/api/contact`
-
-```typescript
-// Request (FormData)
-{
-  name: string,      // 2-100 chars
-  email: string,     // Valid email
-  subject: string,   // Required
-  message: string,   // 10-5000 chars
-  honeypot: string   // Must be empty (spam check)
-}
-
-// Response
-{ success: true }
-// or
-{ success: false, errors: { field: ["message"] } }
-```
-
-### Newsletter
-
-**POST** `/api/newsletter`
-
-```typescript
-// Request (FormData)
-{ email: string }
-
-// Response
-{ success: true }
-// or
-{ success: false, error: "message" }
-```
-
----
-
-## Deployment
-
-Configuration files included for major platforms.
-
-### Vercel (Recommended)
-
-```bash
-vercel
-```
-
-### Netlify
-
-```bash
-netlify deploy --prod
-```
-
-### Cloudflare Pages
-
-```bash
-wrangler pages deploy dist
-```
-
-### Static Export
-
-Build outputs to `dist/` for any static host:
-
-```bash
-pnpm build
-```
 
 ---
 
@@ -549,9 +373,9 @@ The floating header changes its appearance as the user scrolls. When the page is
 
 A thin 2px brand-coloured bar on the header edge that grows from left to right as the user scrolls, showing reading progress at a glance. Enable it with two props on the `<Header>` component:
 
-| Prop | Type | Default | What it does |
-|------|------|:-------:|--------------|
-| `showScrollProgress` | `boolean` | `false` | Renders the progress bar |
+| Prop                     | Type                  |  Default   | What it does                          |
+| ------------------------ | --------------------- | :--------: | ------------------------------------- |
+| `showScrollProgress`     | `boolean`             |  `false`   | Renders the progress bar              |
 | `scrollProgressPosition` | `'top'` \| `'bottom'` | `'bottom'` | Edge of the header where the bar sits |
 
 The bar is enabled by default on three page types: the **homepage** (above the floating header), the **blog index**, and **individual blog posts** (both below the solid bar header). Use `scrollProgressPosition="top"` on a floating capsule header and `'bottom'` on a solid bar header. The bar colour always matches `--color-brand-500` and updates instantly when the visitor switches themes.
@@ -564,21 +388,21 @@ Cards throughout the site lift slightly on hover (`-translate-y-1`) and gain a s
 
 The full animation library is defined in `src/styles/global.css`. These classes are used by components throughout the site:
 
-| Class | What it does |
-|-------|-------------|
-| `animate-fade-in` | Fades an element from transparent to visible (0.5s ease-out) |
-| `animate-slide-up` | Slides an element up from 12px below while fading in (0.5s ease-out) |
-| `animate-slide-down` | Slides an element down from 12px above while fading in (0.5s ease-out) |
-| `animate-dropdown-in` | Slides and scales a dropdown menu into view (0.2s spring) |
-| `animate-dropdown-out` | Collapses a dropdown menu out of view (0.15s) |
-| `animate-sheet-up` | Slides a bottom sheet up from off-screen (0.25s spring) |
-| `animate-menu-down` | Slides the mobile navigation drawer open (0.25s spring) |
-| `animate-tab-enter` | Crossfades tab panel content when switching tabs |
-| `animate-toast-in` | Slides a toast notification in from the right (350ms spring) |
-| `animate-tooltip-in` | Fades and scales a tooltip into view |
-| `animate-pulse` | Breathing pulse for skeleton loading states |
-| `animate-spin` | Continuous rotation for loading spinners |
-| `animate-shake` | Brief shake for error feedback (400ms) |
+| Class                  | What it does                                                           |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `animate-fade-in`      | Fades an element from transparent to visible (0.5s ease-out)           |
+| `animate-slide-up`     | Slides an element up from 12px below while fading in (0.5s ease-out)   |
+| `animate-slide-down`   | Slides an element down from 12px above while fading in (0.5s ease-out) |
+| `animate-dropdown-in`  | Slides and scales a dropdown menu into view (0.2s spring)              |
+| `animate-dropdown-out` | Collapses a dropdown menu out of view (0.15s)                          |
+| `animate-sheet-up`     | Slides a bottom sheet up from off-screen (0.25s spring)                |
+| `animate-menu-down`    | Slides the mobile navigation drawer open (0.25s spring)                |
+| `animate-tab-enter`    | Crossfades tab panel content when switching tabs                       |
+| `animate-toast-in`     | Slides a toast notification in from the right (350ms spring)           |
+| `animate-tooltip-in`   | Fades and scales a tooltip into view                                   |
+| `animate-pulse`        | Breathing pulse for skeleton loading states                            |
+| `animate-spin`         | Continuous rotation for loading spinners                               |
+| `animate-shake`        | Brief shake for error feedback (400ms)                                 |
 
 Animation delay utilities (`.delay-0` through `.delay-5`, in 50ms steps) let you stagger multiple elements into view.
 
