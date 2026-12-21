@@ -63,7 +63,7 @@ Visit `https://localhost:4321` to see the site.
 
 Edit the versions in `mise.toml` and run `mise install`. Its postinstall hook
 rewrites `packageManager` and `engines.node` in `package.json`, and
-`.node-version` (which Cloudflare and Netlify read), to match. Commit those
+`.node-version` (which Cloudflare reads), to match. Commit those
 files together with `mise.toml`.
 
 ---

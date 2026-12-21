@@ -367,7 +367,7 @@ Full i18n setup is provided by [create-velocity-astro CLI](https://github.com/so
 
 ### Deploying
 
-- **Hosting**: Vercel (configured in `vercel.json`) and Netlify (configured in `netlify.toml`)
+- **Hosting**: Cloudflare Workers Builds (configured in `wrangler.toml`)
 - **DNS**: Wrangler config for Cloudflare integration (`wrangler.toml`)
 - **Build**: `pnpm build` → static site in `dist/`
 - Ensure all tests pass before deployment
