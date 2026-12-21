@@ -9,6 +9,7 @@
 ## Problem
 
 The existing WordPress-to-Markdown migration was low quality:
+
 - Links were lost during HTML conversion
 - Section headings were left as ALL CAPS plain text instead of `##` markdown headings
 - Featured images and WordPress categories/tags were not preserved in frontmatter
@@ -56,16 +57,16 @@ The script does **not** touch `src/content/podcasts/`, `src/content/music/`, or 
 
 ```yaml
 ---
-title: "Post Title"
-description: ""                              # left blank by migration script; populated by generate-blog-descriptions.mjs
+title: 'Post Title'
+description: '' # left blank by migration script; populated by generate-blog-descriptions.mjs
 publishedAt: 2017-01-20
 author: steel
-tags: ["wedding-planning", "photography", "madison"]
+tags: ['wedding-planning', 'photography', 'madison']
 draft: false
 locale: en
-image: "../../../assets/blog/filename.jpg"     # only if _thumbnail_id resolves
-imageAlt: "Post Title"                          # fallback to title
-spotifyPlaylist: "https://open.spotify.com/..." # only if bare Spotify URL found in content
+image: '../../../assets/blog/filename.jpg' # only if _thumbnail_id resolves
+imageAlt: 'Post Title' # fallback to title
+spotifyPlaylist: 'https://open.spotify.com/...' # only if bare Spotify URL found in content
 ---
 ```
 
@@ -110,6 +111,7 @@ Applied in this order:
 ### HTML → Markdown
 
 Use `turndown` with these configuration rules:
+
 - `headingStyle: 'atx'` — produces `#`/`##`/`###` headings
 - `bulletListMarker: '-'`
 - `codeBlockStyle: 'fenced'`
@@ -127,16 +129,16 @@ Use `turndown` with these configuration rules:
 
 ### Output files
 
-| Path | Description |
-|------|-------------|
-| `src/content/blog/en/{slug}.md` | One file per post, overwrites existing |
-| `src/assets/blog/{filename}` | Resolved images copied here |
+| Path                                | Description                                                   |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `src/content/blog/en/{slug}.md`     | One file per post, overwrites existing                        |
+| `src/assets/blog/{filename}`        | Resolved images copied here                                   |
 | `scripts/missing-media-report.json` | Array of `{ slug, title, originalUrl }` for unresolved images |
 
 **Second script:** `scripts/generate-blog-descriptions.mjs`
 
-| Path | Description |
-|------|-------------|
+| Path                            | Description                                                        |
+| ------------------------------- | ------------------------------------------------------------------ |
 | `src/content/blog/en/{slug}.md` | Adds `description` field to existing frontmatter (in-place update) |
 
 For each post with a blank `description`, reads the post body, calls an LLM API with a prompt like: _"Write a single sentence (under 160 characters) summarising this blog post."_ and writes the result back to the frontmatter. Uses `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` from `.env`. Skips posts that already have a non-empty description.
@@ -144,6 +146,7 @@ For each post with a blank `description`, reads the post body, calls an LLM API 
 ### New components needed
 
 Two Astro components need to be created (modeled on existing `SpotifyEmbed.astro`):
+
 - `src/components/ui/content/YouTubeEmbed/YouTubeEmbed.astro`
 - `src/components/ui/content/SoundCloudEmbed/SoundCloudEmbed.astro`
 
@@ -166,24 +169,24 @@ Both use privacy-enhanced / lite embeds and accept a single `url` prop.
 
 ## Category → Collection Mapping
 
-| WordPress Category | Target | Notes |
-|---|---|---|
-| Blog | `blog` | tag omitted (too generic) |
-| Education Technology | `blog` | tag: `education-technology` |
-| Favorite People | `blog` | tag: `favorite-people` |
-| Lessons from Oppen's Letters | `blog` | tag: `lessons-from-oppens-letters` |
-| Memory Collector Project | `blog` | tag: `memory-collector-project` |
-| Mission Stories | `blog` | tag: `mission-stories` |
-| The Objectivists | `blog` | tag: `the-objectivists` |
-| Visualizing Data | `blog` | tag: `visualizing-data` |
-| What I'm Reading | `blog` | tag: `reading` |
-| Reading Notes | `blog` | tag: `reading-notes` |
-| Wedding Planning | `blog` | tag: `wedding-planning` |
-| Mix Tapes | **excluded** | handled in music collection |
-| Radio Shows | **excluded** | handled in music/podcasts |
-| Spotify Playlists | **excluded** | handled in music collection |
-| from tumblr | **excluded** | handled in commonplace collection |
-| What I'm Listening To | **excluded** | handled elsewhere |
+| WordPress Category           | Target       | Notes                              |
+| ---------------------------- | ------------ | ---------------------------------- |
+| Blog                         | `blog`       | tag omitted (too generic)          |
+| Education Technology         | `blog`       | tag: `education-technology`        |
+| Favorite People              | `blog`       | tag: `favorite-people`             |
+| Lessons from Oppen's Letters | `blog`       | tag: `lessons-from-oppens-letters` |
+| Memory Collector Project     | `blog`       | tag: `memory-collector-project`    |
+| Mission Stories              | `blog`       | tag: `mission-stories`             |
+| The Objectivists             | `blog`       | tag: `the-objectivists`            |
+| Visualizing Data             | `blog`       | tag: `visualizing-data`            |
+| What I'm Reading             | `blog`       | tag: `reading`                     |
+| Reading Notes                | `blog`       | tag: `reading-notes`               |
+| Wedding Planning             | `blog`       | tag: `wedding-planning`            |
+| Mix Tapes                    | **excluded** | handled in music collection        |
+| Radio Shows                  | **excluded** | handled in music/podcasts          |
+| Spotify Playlists            | **excluded** | handled in music collection        |
+| from tumblr                  | **excluded** | handled in commonplace collection  |
+| What I'm Listening To        | **excluded** | handled elsewhere                  |
 
 ---
 

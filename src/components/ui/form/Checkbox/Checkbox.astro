@@ -24,7 +24,7 @@ const checkboxId = id || generateId('checkbox');
     )}
   >
     <!-- Custom checkbox visual -->
-    <div class="relative flex items-center justify-center mt-0.5">
+    <div class="relative mt-0.5 flex items-center justify-center">
       <input
         type="checkbox"
         id={checkboxId}
@@ -68,30 +68,18 @@ const checkboxId = id || generateId('checkbox');
     </div>
 
     <!-- Label and description -->
-    {
-      (label || description) && (
-        <div class="grid gap-0.5 leading-tight">
-          {label && (
-            <span class="text-sm font-medium text-foreground">
-              {label}
-            </span>
-          )}
-          {description && (
-            <span
-              id={`${checkboxId}-description`}
-              class="text-xs text-foreground-subtle leading-normal"
-            >
-              {description}
-            </span>
-          )}
-        </div>
-      )
-    }
+    {(label || description) && <div class="grid gap-0.5 leading-tight">
+      {label && <span class="text-foreground text-sm font-medium">
+        {label}
+      </span>}
+      {description && <span
+        id={`${checkboxId}-description`}
+        class="text-foreground-subtle text-xs leading-normal"
+      >
+        {description}
+      </span>}
+    </div>}
   </label>
 
-  {
-    error && (
-      <p class="mt-2 text-sm text-destructive pl-[30px]">{error}</p>
-    )
-  }
+  {error && <p class="text-destructive mt-2 pl-[30px] text-sm">{error}</p>}
 </div>

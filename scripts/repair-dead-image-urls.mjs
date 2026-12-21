@@ -21,7 +21,8 @@ const imagesDir = path.join(blogDir, 'images');
 const reportPath = path.join(projectRoot, 'scripts', 'dead-image-repair-report.json');
 const dryRun = process.argv.includes('--dry-run');
 
-const DEAD_HOST_PATTERN = /(files\.wordpress\.com|steelwagstaff\.wordpress\.com|steelwagstaff\.info\/wordpress)/i;
+const DEAD_HOST_PATTERN =
+  /(files\.wordpress\.com|steelwagstaff\.wordpress\.com|steelwagstaff\.info\/wordpress)/i;
 
 function normalizedFilename(filename) {
   return stripSizeSuffix(filename).toLowerCase();
@@ -57,7 +58,9 @@ function buildLocalMediaMap() {
 function getBlogFiles() {
   return fs
     .readdirSync(blogDir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')))
+    .filter(
+      (entry) => entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx'))
+    )
     .map((entry) => path.join(blogDir, entry.name));
 }
 
@@ -109,7 +112,9 @@ function main() {
 
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`${dryRun ? 'Would repair' : 'Repaired'} ${report.changedPosts} posts.`);
-  console.log(`Resolved ${report.resolved.length} image URLs; ${report.missing.length} remain unresolved.`);
+  console.log(
+    `Resolved ${report.resolved.length} image URLs; ${report.missing.length} remain unresolved.`
+  );
   console.log(`Report written to ${path.relative(projectRoot, reportPath)}`);
 }
 

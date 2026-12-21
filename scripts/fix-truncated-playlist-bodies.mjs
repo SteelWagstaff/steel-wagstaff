@@ -85,7 +85,7 @@ function parseMd(content) {
   return { frontmatter: match[1], body: match[2].trim() };
 }
 
-const files = readdirSync(MUSIC_DIR).filter(f => f.endsWith('.md'));
+const files = readdirSync(MUSIC_DIR).filter((f) => f.endsWith('.md'));
 let fixed = 0;
 let skipped = 0;
 let notFound = 0;
@@ -133,4 +133,6 @@ for (const filename of files) {
   fixed++;
 }
 
-console.log(`\nDone. Fixed: ${fixed}, Skipped (already OK): ${skipped}, Not found in XML: ${notFound}`);
+console.log(
+  `\nDone. Fixed: ${fixed}, Skipped (already OK): ${skipped}, Not found in XML: ${notFound}`
+);

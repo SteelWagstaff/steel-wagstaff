@@ -25,7 +25,12 @@ const getEpisodeUrl = (id: string) => {
 };
 ---
 
-<PageLayout title="Podcasts — Steel Wagstaff" description="Podcast episodes from Off the Chain and Theme Songs." showScrollProgress eagerReveal>
+<PageLayout
+  title="Podcasts — Steel Wagstaff"
+  description="Podcast episodes from Off the Chain and Theme Songs."
+  showScrollProgress
+  eagerReveal
+>
   <Hero layout="centered" size="sm">
     <Badge slot="badge" variant="brand" pill>
       <Icon name="podcast" size="sm" />
@@ -34,95 +39,89 @@ const getEpisodeUrl = (id: string) => {
 
     <h1 slot="title">Podcasts</h1>
 
-    <p slot="description">Episodes from Off the Chain and Theme Songs, exploring comics, music, culture, and ideas.</p>
+    <p slot="description">
+      Episodes from Off the Chain and Theme Songs, exploring comics, music, culture, and ideas.
+    </p>
   </Hero>
 
   <!-- Episodes List -->
-  <section class="bg-background py-[var(--space-section-md)] border-t border-border">
-    <div class="mx-auto max-w-3xl px-6 flex flex-col gap-8">
+  <section class="bg-background border-border border-t py-[var(--space-section-md)]">
+    <div class="mx-auto flex max-w-3xl flex-col gap-8 px-6">
       <!-- Podcast Filter -->
-      {podcasts.length > 1 && (
-        <div class="flex gap-2" data-reveal>
-          <button
-            data-filter="all"
-            class="px-4 py-2 rounded-lg bg-brand text-white text-sm font-medium transition-colors"
-          >
-            All Shows
-          </button>
-          {podcasts.map((podcast) => (
-            <button
-              data-filter={podcast}
-              class="px-4 py-2 rounded-lg bg-background-secondary border border-border text-foreground text-sm font-medium hover:border-brand hover:text-brand transition-colors"
-            >
-              {podcast}
-            </button>
-          ))}
-        </div>
-      )}
+      {podcasts.length > 1 && <div class="flex gap-2" data-reveal>
+        <button
+          data-filter="all"
+          class="bg-brand rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors"
+        >
+          All Shows
+        </button>
+        {podcasts.map((podcast) => <button
+          data-filter={podcast}
+          class="bg-background-secondary border-border text-foreground hover:border-brand hover:text-brand rounded-lg border px-4 py-2 text-sm font-medium transition-colors"
+        >
+          {podcast}
+        </button>)}
+      </div>}
 
       <!-- Episodes Grid -->
       <div class="flex flex-col gap-4">
-        {episodes.map((episode, idx) => (
-          <div
-            data-reveal
-            data-reveal-delay={idx % 2}
-            class="episode-card"
-            data-podcast={episode.data.podcast}
-          >
-            <a href={getEpisodeUrl(episode.id)} class="block group">
-              <Card class="hover:border-brand hover:shadow-lg transition-all duration-300">
-                <div class="flex flex-col gap-3">
-                  <div class="flex items-start justify-between gap-4">
-                    <div class="flex-1">
-                      <div class="flex items-center gap-2 mb-2">
-                        <Badge variant="subtle" size="sm">
-                          {episode.data.podcast}
-                        </Badge>
-                        {episode.data.episode && (
-                          <span class="text-xs text-foreground-muted">
-                            Ep. {episode.data.episode}
-                          </span>
-                        )}
-                      </div>
-                      <h3 class="font-display text-lg font-bold text-foreground group-hover:text-brand transition-colors line-clamp-2">
-                        {episode.data.title}
-                      </h3>
+        {episodes.map((episode, idx) => <div
+          data-reveal
+          data-reveal-delay={idx % 2}
+          class="episode-card"
+          data-podcast={episode.data.podcast}
+        >
+          <a href={getEpisodeUrl(episode.id)} class="group block">
+            <Card class="hover:border-brand transition-all duration-300 hover:shadow-lg">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex-1">
+                    <div class="mb-2 flex items-center gap-2">
+                      <Badge variant="subtle" size="sm">
+                        {episode.data.podcast}
+                      </Badge>
+                      {episode.data.episode && <span class="text-foreground-muted text-xs">
+                        Ep. {episode.data.episode}
+                      </span>}
                     </div>
-                    <Icon name="play-circle" size="lg" class="text-foreground-muted group-hover:text-brand flex-shrink-0" />
+                    <h3
+                      class="font-display text-foreground group-hover:text-brand line-clamp-2 text-lg font-bold transition-colors"
+                    >
+                      {episode.data.title}
+                    </h3>
                   </div>
-
-                  {episode.data.description && (
-                    <p class="text-sm text-foreground-muted line-clamp-2">
-                      {episode.data.description}
-                    </p>
-                  )}
-
-                  <div class="flex items-center justify-between pt-2 border-t border-border">
-                    <time class="text-xs text-foreground-muted">
-                      {new Intl.DateTimeFormat('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      }).format(episode.data.publishedAt)}
-                    </time>
-                    {episode.data.duration && (
-                      <span class="text-xs text-foreground-muted">
-                        {episode.data.duration}
-                      </span>
-                    )}
-                  </div>
+                  <Icon
+                    name="play-circle"
+                    size="lg"
+                    class="text-foreground-muted group-hover:text-brand flex-shrink-0"
+                  />
                 </div>
-              </Card>
-            </a>
-          </div>
-        ))}
+
+                {episode.data.description && <p class="text-foreground-muted line-clamp-2 text-sm">
+                  {episode.data.description}
+                </p>}
+
+                <div class="border-border flex items-center justify-between border-t pt-2">
+                  <time class="text-foreground-muted text-xs">
+                    {new Intl.DateTimeFormat('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    }).format(episode.data.publishedAt)}
+                  </time>
+                  {episode.data.duration && <span class="text-foreground-muted text-xs">
+                    {episode.data.duration}
+                  </span>}
+                </div>
+              </div>
+            </Card>
+          </a>
+        </div>)}
       </div>
 
-      {episodes.length === 0 && (
-        <div class="text-center py-12">
-          <p class="text-foreground-muted">No episodes found.</p>
-        </div>
-      )}
+      {episodes.length === 0 && <div class="py-12 text-center">
+        <p class="text-foreground-muted">No episodes found.</p>
+      </div>}
     </div>
   </section>
 </PageLayout>
@@ -140,7 +139,12 @@ const getEpisodeUrl = (id: string) => {
         btn.classList.remove('bg-brand', 'text-white');
         btn.classList.add('bg-background-secondary', 'border', 'border-border', 'text-foreground');
       });
-      button.classList.remove('bg-background-secondary', 'border', 'border-border', 'text-foreground');
+      button.classList.remove(
+        'bg-background-secondary',
+        'border',
+        'border-border',
+        'text-foreground'
+      );
       button.classList.add('bg-brand', 'text-white');
 
       // Filter episodes

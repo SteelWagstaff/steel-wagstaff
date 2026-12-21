@@ -47,7 +47,12 @@ const getPostUrl = (postId: string) => {
 };
 ---
 
-<PageLayout title="Blog: Steel Wagstaff" description="Blog posts from Steel Wagstaff" showScrollProgress eagerReveal>
+<PageLayout
+  title="Blog: Steel Wagstaff"
+  description="Blog posts from Steel Wagstaff"
+  showScrollProgress
+  eagerReveal
+>
   <Hero layout="centered" size="sm">
     <Badge slot="badge" variant="brand" pill>
       <Icon name="book" size="sm" />
@@ -56,108 +61,132 @@ const getPostUrl = (postId: string) => {
 
     <h1 slot="title">Blog</h1>
 
-    <p slot="description">Reflections on poetry, culture, technology, reading, education, or other things that capture my attention.</p>
+    <p slot="description">
+      Reflections on poetry, culture, technology, reading, education, or other things that capture
+      my attention.
+    </p>
   </Hero>
 
   <!-- Featured Posts Section -->
-  {
-    featuredPosts.length > 0 && (
-      <section id="featured-section" class="bg-background-secondary py-[var(--space-section-md)] border-t border-border">
-        <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
-          <h2 class="font-display text-foreground text-3xl md:text-4xl font-bold" data-reveal>
-            Featured
-          </h2>
+  {featuredPosts.length > 0 && <section
+    id="featured-section"
+    class="bg-background-secondary border-border border-t py-[var(--space-section-md)]"
+  >
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
+      <h2 class="font-display text-foreground text-3xl font-bold md:text-4xl" data-reveal>
+        Featured
+      </h2>
 
-          <div class="grid gap-6 md:grid-cols-2" data-reveal data-reveal-delay="1">
-            {featuredPosts.map((post) => (
-              <div class="post-card" data-tags={JSON.stringify(post.data.tags.map(slugifyTaxonomyLabel))}>
-                <BlogCard
-                  title={post.data.title}
-                  description={post.data.description}
-                  readingTime={getReadingTime(post.body ?? '')}
-                  href={getPostUrl(post.id)}
-                  publishedAt={post.data.publishedAt}
-                  tags={post.data.tags}
-                  image={post.data.image}
-                  imageAlt={post.data.imageAlt}
-                  svgSlug={post.data.svgSlug}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
+      <div class="grid gap-6 md:grid-cols-2" data-reveal data-reveal-delay="1">
+        {featuredPosts.map((post) => <div
+          class="post-card"
+          data-tags={JSON.stringify(post.data.tags.map(slugifyTaxonomyLabel))}
+        >
+          <BlogCard
+            title={post.data.title}
+            description={post.data.description}
+            readingTime={getReadingTime(post.body ?? '')}
+            href={getPostUrl(post.id)}
+            publishedAt={post.data.publishedAt}
+            tags={post.data.tags}
+            image={post.data.image}
+            imageAlt={post.data.imageAlt}
+            svgSlug={post.data.svgSlug}
+          />
+        </div>)}
+      </div>
+    </div>
+  </section>}
 
   <!-- All Posts Section -->
-  <section class:list={[featuredPosts.length > 0 ? 'bg-background' : 'bg-background-secondary', 'py-[var(--space-section-md)] border-t border-border']}>
-    <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
+  <section
+    class:list={[
+      featuredPosts.length > 0 ? 'bg-background' : 'bg-background-secondary',
+      'border-border border-t py-[var(--space-section-md)]',
+    ]}
+  >
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
       <div class="flex flex-wrap items-center justify-between gap-4" data-reveal>
-        {
-          featuredPosts.length > 0 && nonFeaturedPosts.length > 0 && (
-            <h2 class="font-display text-foreground text-3xl md:text-4xl font-bold">All posts</h2>
-          )
-        }
+        {featuredPosts.length > 0 && nonFeaturedPosts.length > 0 && <h2
+          class="font-display text-foreground text-3xl font-bold md:text-4xl"
+        >
+          All posts
+        </h2>}
 
-        {allTags.length > 0 && (
-          <div class="flex items-center gap-3 ml-auto">
-            <label for="tag-filter" class="text-sm font-medium text-foreground-muted whitespace-nowrap">
-              Filter
-            </label>
-            <div class="relative">
-              <select
-                id="tag-filter"
-                class="tag-select appearance-none pl-3 pr-8 py-1.5 rounded-full border border-border bg-background text-sm font-medium text-foreground cursor-pointer focus:outline-none focus:border-brand-500 transition-colors"
+        {allTags.length > 0 && <div class="ml-auto flex items-center gap-3">
+          <label
+            for="tag-filter"
+            class="text-foreground-muted text-sm font-medium whitespace-nowrap"
+          >
+            Filter
+          </label>
+          <div class="relative">
+            <select
+              id="tag-filter"
+              class="tag-select border-border bg-background text-foreground focus:border-brand-500 cursor-pointer appearance-none rounded-full border py-1.5 pr-8 pl-3 text-sm font-medium transition-colors focus:outline-none"
+            >
+              <option value="all">All posts</option>
+              {allTags.map((tag) => <option value={tag}>
+                {tagLabels[tag]} ({tagCounts[tag]})
+              </option>)}
+            </select>
+            <span
+              class="text-foreground-muted pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
               >
-                <option value="all">All posts</option>
-                {allTags.map((tag) => (
-                  <option value={tag}>{tagLabels[tag]} ({tagCounts[tag]})</option>
-                ))}
-              </select>
-              <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-foreground-muted">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
-              </span>
-            </div>
-            <span id="filter-count" class="text-sm text-foreground-muted hidden"></span>
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
           </div>
-        )}
+          <span id="filter-count" class="text-foreground-muted hidden text-sm"></span>
+        </div>}
       </div>
 
-      {
-        regularPosts.length > 0 ? (
-          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="1">
-            {regularPosts.map((post) => (
-              <div class="post-card" data-tags={JSON.stringify(post.data.tags.map(slugifyTaxonomyLabel))}>
-                <BlogCard
-                  title={post.data.title}
-                  description={post.data.description}
-                  readingTime={getReadingTime(post.body ?? '')}
-                  href={getPostUrl(post.id)}
-                  publishedAt={post.data.publishedAt}
-                  tags={post.data.tags}
-                  author={post.data.author}
-                  image={post.data.image}
-                  imageAlt={post.data.imageAlt}
-                  svgSlug={post.data.svgSlug}
-                />
-              </div>
-            ))}
+      {regularPosts.length > 0 ? (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="1">
+          {regularPosts.map((post) => <div
+            class="post-card"
+            data-tags={JSON.stringify(post.data.tags.map(slugifyTaxonomyLabel))}
+          >
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              readingTime={getReadingTime(post.body ?? '')}
+              href={getPostUrl(post.id)}
+              publishedAt={post.data.publishedAt}
+              tags={post.data.tags}
+              author={post.data.author}
+              image={post.data.image}
+              imageAlt={post.data.imageAlt}
+              svgSlug={post.data.svgSlug}
+            />
+          </div>)}
+        </div>
+      ) : posts.length === 0 ? (
+        <div class="py-16 text-center">
+          <div
+            class="bg-background mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+          >
+            <Icon name="file-text" size="lg" class="text-foreground-muted" />
           </div>
-        ) : posts.length === 0 ? (
-          <div class="py-16 text-center">
-            <div class="bg-background mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-              <Icon name="file-text" size="lg" class="text-foreground-muted" />
-            </div>
-            <p class="text-foreground-muted text-lg">No posts found</p>
-          </div>
-        ) : null
-      }
+          <p class="text-foreground-muted text-lg">No posts found</p>
+        </div>
+      ) : null}
 
       <div id="no-results" class="hidden py-16 text-center">
-        <div class="bg-background mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full">
+        <div
+          class="bg-background mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full"
+        >
           <Icon name="file-text" size="lg" class="text-foreground-muted" />
         </div>
         <p class="text-foreground-muted text-lg">No posts found for this tag</p>
@@ -186,7 +215,6 @@ const getPostUrl = (postId: string) => {
     if (!select) return;
 
     const applyFilter = (tag: string) => {
-
       if (tag === 'all') {
         cards.forEach((card) => card.style.removeProperty('display'));
         if (featuredSection) featuredSection.style.removeProperty('display');

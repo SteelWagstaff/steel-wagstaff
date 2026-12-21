@@ -18,7 +18,8 @@ function extractAttachmentsFromXML() {
 
   // Match patterns like: http://steelwagstaff.files.wordpress.com/2011/05/bill_bryson.jpg
   // or [caption id="attachment_298"...<img...src="...filename.jpg"
-  const captionPattern = /\[caption id="attachment_(\d+)"[^\]]*\].*?<img[^>]*src="([^"]*?)([^/]*?\.(?:jpg|png|gif|jpeg|pdf|mp4))"/gs;
+  const captionPattern =
+    /\[caption id="attachment_(\d+)"[^\]]*\].*?<img[^>]*src="([^"]*?)([^/]*?\.(?:jpg|png|gif|jpeg|pdf|mp4))"/gs;
   let match;
 
   while ((match = captionPattern.exec(xmlContent)) !== null) {
@@ -39,13 +40,13 @@ function readCSV() {
   for (let i = 1; i < csv.length; i++) {
     const row = csv[i].trim();
     if (!row) continue;
-    
+
     const cols = row.split(',');
     if (cols[2] === 'NOT_FOUND') {
       notFound.push({
         attachmentId: cols[0],
         posts: cols[1],
-        index: i
+        index: i,
       });
     }
   }
@@ -71,7 +72,7 @@ function findMediaFile(filename, exportFiles) {
   }
 
   // Look for prefix match
-  const matches = exportFiles.filter(f => {
+  const matches = exportFiles.filter((f) => {
     const fBase = path.parse(f).name;
     return fBase.includes(nameWithoutExt) || nameWithoutExt.includes(fBase.slice(0, 20));
   });
@@ -106,7 +107,7 @@ async function main() {
     }
 
     const mediaFile = findMediaFile(xmlInfo.filename, exportFiles);
-    
+
     if (mediaFile) {
       const srcPath = path.join(MEDIA_EXPORTS, mediaFile);
       const destPath = path.join(ASSETS_BLOG, mediaFile);
@@ -119,7 +120,9 @@ async function main() {
         recoveryLog.push(`❌ Attachment ${attachmentId}: Copy failed - ${err.message}`);
       }
     } else {
-      recoveryLog.push(`⚠️  Attachment ${attachmentId} (${xmlInfo.filename}): Not found in media-exports`);
+      recoveryLog.push(
+        `⚠️  Attachment ${attachmentId} (${xmlInfo.filename}): Not found in media-exports`
+      );
     }
   }
 
@@ -127,7 +130,7 @@ async function main() {
   console.log('\n' + '='.repeat(60));
   console.log('RECOVERY SUMMARY');
   console.log('='.repeat(60));
-  recoveryLog.forEach(log => console.log(log));
+  recoveryLog.forEach((log) => console.log(log));
   console.log('='.repeat(60));
   console.log(`\n📊 Recovered: ${recovered}/${notFound.length} files\n`);
 
@@ -145,7 +148,13 @@ async function main() {
         const mediaFile = findMediaFile(xmlInfo.filename, exportFiles);
         if (mediaFile) {
           // Update CSV line
-          csvContent = updateCSVLine(csvContent, entry.attachmentId, 'RECOVERED', xmlInfo.url, mediaFile);
+          csvContent = updateCSVLine(
+            csvContent,
+            entry.attachmentId,
+            'RECOVERED',
+            xmlInfo.url,
+            mediaFile
+          );
         }
       }
     }
@@ -157,7 +166,7 @@ async function main() {
 
 function updateCSVLine(csvContent, attachmentId, status, url, filename) {
   const lines = csvContent.split('\n');
-  
+
   for (let i = 1; i < lines.length; i++) {
     const cols = lines[i].split(',');
     if (cols[0] === attachmentId) {

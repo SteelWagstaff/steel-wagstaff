@@ -14,23 +14,23 @@ const DEST_MEDIA = path.join(__dirname, '..', 'public', 'commonplace-media');
 // Post type detection helpers
 function detectPostType(dom) {
   const body = dom.window.document.body;
-  
+
   // Check for image
   const img = body.querySelector('img');
   if (img) return 'photo';
-  
+
   // Check for audio
   const audio = body.querySelector('audio, [src*=".mp3"], [src*=".m4a"]');
   if (audio) return 'audio';
-  
+
   // Check for video (iframe, video tag, or YouTube embed)
   const video = body.querySelector('video, iframe[src*="youtube"], iframe[src*="vimeo"]');
   if (video) return 'video';
-  
+
   // Check for blockquote (quote reblogs)
   const blockquote = body.querySelector('blockquote');
   if (blockquote) return 'quote';
-  
+
   return 'quote'; // Default to quote for text posts
 }
 
@@ -38,31 +38,31 @@ function extractContent(dom, postType) {
   const body = dom.window.document.body;
   const caption = body.querySelector('.caption');
   const footer = body.querySelector('#footer');
-  
+
   if (postType === 'quote') {
     // First try blockquote (reblog style)
     const blockquote = body.querySelector('blockquote');
     if (blockquote) {
       return blockquote.textContent.trim();
     }
-    
+
     // Otherwise get body text before caption and footer
     const bodyClone = body.cloneNode(true);
     const clonedCaption = bodyClone.querySelector('.caption');
     const clonedFooter = bodyClone.querySelector('#footer');
     if (clonedCaption) clonedCaption.remove();
     if (clonedFooter) clonedFooter.remove();
-    
+
     let text = bodyClone.textContent.trim();
     // Remove extra whitespace
     text = text.replace(/\s+/g, ' ').trim();
     return text;
   }
-  
+
   if (caption) {
     return caption.innerHTML;
   }
-  
+
   // Get all text content except footer
   const bodyClone = body.cloneNode(true);
   const clonedFooter = bodyClone.querySelector('#footer');
@@ -70,14 +70,14 @@ function extractContent(dom, postType) {
   let text = bodyClone.textContent.trim();
   // Remove extra whitespace
   text = text.replace(/\s+/g, ' ').trim();
-  
+
   return text;
 }
 
 function extractTags(dom) {
   const tags = [];
   const tagElements = dom.window.document.querySelectorAll('span.tag');
-  tagElements.forEach(el => {
+  tagElements.forEach((el) => {
     const tag = el.textContent.trim();
     if (tag) tags.push(tag);
   });
@@ -112,7 +112,7 @@ function extractSource(dom) {
       return text;
     }
   }
-  
+
   // Fallback to tumblr blog
   const tumblrBlog = dom.window.document.querySelector('a.tumblr_blog');
   if (tumblrBlog) {
@@ -124,10 +124,10 @@ function extractSource(dom) {
 function extractMediaUrl(dom) {
   const img = dom.window.document.querySelector('img');
   if (img) return img.getAttribute('src');
-  
+
   const audio = dom.window.document.querySelector('audio source');
   if (audio) return audio.getAttribute('src');
-  
+
   return null;
 }
 
@@ -142,7 +142,9 @@ function shouldExclude(dom) {
 
 function parseYouTubeId(url) {
   if (!url) return null;
-  const match = url.match(/(?:youtube\.com\/embed\/|youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+  const match = url.match(
+    /(?:youtube\.com\/embed\/|youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/
+  );
   return match ? match[1] : null;
 }
 
@@ -159,40 +161,43 @@ function copyMediaFile(sourceFile, destFile) {
 }
 
 function sanitizeFilename(filename) {
-  return filename.replace(/[^a-z0-9-]/gi, '-').replace(/-+/g, '-').toLowerCase();
+  return filename
+    .replace(/[^a-z0-9-]/gi, '-')
+    .replace(/-+/g, '-')
+    .toLowerCase();
 }
 
 async function migrate() {
   console.log('Starting commonplace migration...');
-  
-  const files = fs.readdirSync(SOURCE_POSTS).filter(f => f.endsWith('.html'));
+
+  const files = fs.readdirSync(SOURCE_POSTS).filter((f) => f.endsWith('.html'));
   console.log(`Found ${files.length} posts to process`);
-  
+
   let processed = 0;
   let skipped = 0;
   let errors = 0;
-  
+
   for (const file of files) {
     try {
       const postId = path.basename(file, '.html');
       const htmlPath = path.join(SOURCE_POSTS, file);
       const html = fs.readFileSync(htmlPath, 'utf-8');
-      
+
       const dom = new JSDOM(html);
-      
+
       // Skip cross-posts
       if (shouldExclude(dom)) {
         skipped++;
         continue;
       }
-      
+
       const postType = detectPostType(dom);
       const content = extractContent(dom, postType);
       const tags = extractTags(dom);
       const timestamp = extractTimestamp(dom);
       const source = extractSource(dom);
       const mediaPath = extractMediaUrl(dom);
-      
+
       // Skip if no content
       if (!content || content.length < 2) {
         skipped++;
@@ -200,7 +205,10 @@ async function migrate() {
       }
 
       // Clean title - remove HTML tags and truncate
-      const rawTitle = content.replace(/<[^>]*>/g, '').substring(0, 100).trim();
+      const rawTitle = content
+        .replace(/<[^>]*>/g, '')
+        .substring(0, 100)
+        .trim();
       const title = rawTitle.length > 0 ? rawTitle : `Post ${postId}`;
       // Prepare frontmatter
       let frontmatter = {
@@ -212,18 +220,18 @@ async function migrate() {
         draft: false,
         locale: 'en',
       };
-      
+
       if (source) {
         frontmatter.source = source;
       }
-      
+
       // Handle media
       let mediaFilename = null;
       if (mediaPath) {
         const ext = path.extname(mediaPath);
         const basename = path.basename(mediaPath);
         const sourceMediaPath = path.join(SOURCE_MEDIA, basename);
-        
+
         if (postType === 'photo' && fs.existsSync(sourceMediaPath)) {
           mediaFilename = `${postId}${ext}`;
           const destPath = path.join(DEST_MEDIA, mediaFilename);
@@ -241,12 +249,12 @@ async function migrate() {
           }
         }
       }
-      
+
       // Create markdown file
       const yamlContent = Object.entries(frontmatter)
         .map(([key, value]) => {
           if (Array.isArray(value)) {
-            return `${key}: [${value.map(v => `"${String(v).replace(/"/g, '\\"')}"` ).join(', ')}]`;
+            return `${key}: [${value.map((v) => `"${String(v).replace(/"/g, '\\"')}"`).join(', ')}]`;
           }
           if (typeof value === 'string') {
             // Use block scalar for multiline content
@@ -259,7 +267,7 @@ async function migrate() {
           return `${key}: ${value}`;
         })
         .join('\n');
-      
+
       const markdown = `---
 ${yamlContent}
 ---
@@ -269,11 +277,11 @@ ${postType === 'photo' && frontmatter.image ? `![${frontmatter.title}](${frontma
 ${postType === 'audio' && frontmatter.audioUrl ? `[Listen](${frontmatter.audioUrl})` : ''}
 ${postType === 'video' && frontmatter.videoUrl ? `<iframe src="${frontmatter.videoUrl}" width="560" height="315" allowfullscreen></iframe>` : ''}
 `;
-      
+
       const mdFilename = `${postId}.md`;
       const mdPath = path.join(DEST_CONTENT, mdFilename);
       fs.writeFileSync(mdPath, markdown);
-      
+
       processed++;
       if (processed % 100 === 0) {
         console.log(`Processed ${processed} posts...`);
@@ -283,7 +291,7 @@ ${postType === 'video' && frontmatter.videoUrl ? `<iframe src="${frontmatter.vid
       errors++;
     }
   }
-  
+
   console.log(`\n✅ Migration complete!`);
   console.log(`   Processed: ${processed}`);
   console.log(`   Skipped: ${skipped}`);

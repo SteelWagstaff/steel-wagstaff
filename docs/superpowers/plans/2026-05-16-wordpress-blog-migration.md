@@ -12,22 +12,23 @@
 
 ## File Map
 
-| Action | Path | Responsibility |
-|--------|------|----------------|
-| Create | `src/components/ui/content/YouTubeEmbed/YouTubeEmbed.astro` | Renders YouTube iframe from full URL |
-| Create | `src/components/ui/content/SoundCloudEmbed/SoundCloudEmbed.astro` | Renders SoundCloud iframe from full URL |
-| Create | `scripts/lib/wp-transforms.mjs` | Pure transformation functions (testable) |
-| Create | `src/__tests__/wp-transforms.test.ts` | Unit tests for all transform functions |
-| Create | `scripts/migrate-wordpress-blog.mjs` | Main migration script (orchestrates all phases) |
-| Create | `scripts/generate-blog-descriptions.mjs` | LLM description generation (post-migration) |
-| Modify | `src/content/config.ts` | Add `spotifyPlaylist` field to blog collection schema |
-| Create | `scripts/missing-media-report.json` | Written at runtime — images not found in media-exports |
+| Action | Path                                                              | Responsibility                                         |
+| ------ | ----------------------------------------------------------------- | ------------------------------------------------------ |
+| Create | `src/components/ui/content/YouTubeEmbed/YouTubeEmbed.astro`       | Renders YouTube iframe from full URL                   |
+| Create | `src/components/ui/content/SoundCloudEmbed/SoundCloudEmbed.astro` | Renders SoundCloud iframe from full URL                |
+| Create | `scripts/lib/wp-transforms.mjs`                                   | Pure transformation functions (testable)               |
+| Create | `src/__tests__/wp-transforms.test.ts`                             | Unit tests for all transform functions                 |
+| Create | `scripts/migrate-wordpress-blog.mjs`                              | Main migration script (orchestrates all phases)        |
+| Create | `scripts/generate-blog-descriptions.mjs`                          | LLM description generation (post-migration)            |
+| Modify | `src/content/config.ts`                                           | Add `spotifyPlaylist` field to blog collection schema  |
+| Create | `scripts/missing-media-report.json`                               | Written at runtime — images not found in media-exports |
 
 ---
 
 ## Task 1: Install turndown
 
 **Files:**
+
 - Modify: `package.json` (via pnpm)
 
 - [ ] **Step 1: Install turndown**
@@ -51,6 +52,7 @@ git commit -m "chore: add turndown for HTML→Markdown conversion"
 ## Task 2: Create YouTubeEmbed component
 
 **Files:**
+
 - Create: `src/components/ui/content/YouTubeEmbed/YouTubeEmbed.astro`
 
 The component accepts a full YouTube URL (`https://youtu.be/ID` or `https://www.youtube.com/watch?v=ID`) and renders a privacy-enhanced iframe.
@@ -84,23 +86,22 @@ function extractYouTubeId(rawUrl: string): string | null {
 }
 
 const videoId = extractYouTubeId(url);
-const embedUrl = videoId
-  ? `https://www.youtube-nocookie.com/embed/${videoId}`
-  : null;
+const embedUrl = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
 ---
 
-{embedUrl && (
-  <div class="youtube-embed-container relative w-full overflow-hidden rounded-lg" style="aspect-ratio: 16/9;">
-    <iframe
-      src={embedUrl}
-      title={title}
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-      loading="lazy"
-      class="absolute inset-0 h-full w-full border-0"
-    />
-  </div>
-)}
+{embedUrl && <div
+  class="youtube-embed-container relative w-full overflow-hidden rounded-lg"
+  style="aspect-ratio: 16/9;"
+>
+  <iframe
+    src={embedUrl}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+    class="absolute inset-0 h-full w-full border-0"
+  />
+</div>}
 ```
 
 - [ ] **Step 2: Commit**
@@ -115,6 +116,7 @@ git commit -m "feat: add YouTubeEmbed component (privacy-enhanced)"
 ## Task 3: Create SoundCloudEmbed component
 
 **Files:**
+
 - Create: `src/components/ui/content/SoundCloudEmbed/SoundCloudEmbed.astro`
 
 The component accepts a full SoundCloud track/set URL and renders the SoundCloud iframe player.
@@ -166,6 +168,7 @@ git commit -m "feat: add SoundCloudEmbed component"
 ## Task 4: Add spotifyPlaylist field to blog schema
 
 **Files:**
+
 - Modify: `src/content/config.ts`
 
 The migration script will write `spotifyPlaylist` to blog post frontmatter when a bare Spotify URL is found. The content schema must allow this optional field.
@@ -217,6 +220,7 @@ git commit -m "feat: add optional spotifyPlaylist field to blog collection schem
 ## Task 5: Write wp-transforms.mjs (pure helper functions)
 
 **Files:**
+
 - Create: `scripts/lib/wp-transforms.mjs`
 
 These pure functions handle every content transformation step. No file I/O.
@@ -246,15 +250,19 @@ import TurndownService from 'turndown';
 export function slugifyTag(name) {
   return name
     .toLowerCase()
-    .replace(/['']/g, '')        // remove apostrophes
+    .replace(/['']/g, '') // remove apostrophes
     .replace(/[^a-z0-9]+/g, '-') // non-alphanumeric → dash
-    .replace(/^-+|-+$/g, '');    // trim leading/trailing dashes
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
 }
 
 // Categories excluded from tags entirely (not just from collection routing)
 const EXCLUDED_TAGS = new Set([
-  'Blog', 'Mix Tapes', 'Radio Shows', 'Spotify Playlists',
-  'from tumblr', "What I'm Listening To",
+  'Blog',
+  'Mix Tapes',
+  'Radio Shows',
+  'Spotify Playlists',
+  'from tumblr',
+  "What I'm Listening To",
 ]);
 
 /**
@@ -342,10 +350,7 @@ export function extractSpotifyUrl(html) {
   const spotifyPattern = /https:\/\/open\.spotify\.com\/[^\s"<]+/;
 
   // Match a bare line: optional <p> wrapping, just the URL
-  const linePattern = new RegExp(
-    `(?:<p>\\s*)?(${spotifyPattern.source})(?:\\s*</p>)?`,
-    'i'
-  );
+  const linePattern = new RegExp(`(?:<p>\\s*)?(${spotifyPattern.source})(?:\\s*</p>)?`, 'i');
 
   const match = html.match(linePattern);
   if (!match) return { spotifyUrl: null, html };
@@ -368,10 +373,10 @@ export function extractSpotifyUrl(html) {
  */
 export function stripSizeSuffix(filename) {
   return filename
-    .replace(/-\d+x\d+(\.[a-z]+)$/i, '$1')           // -300x200
-    .replace(/-e\d{10,}(\.[a-z]+)$/i, '$1')           // -e1499456265181
-    .replace(/-scaled(\.[a-z]+)$/i, '$1')              // -scaled
-    .replace(/-rotated(\.[a-z]+)$/i, '$1');            // -rotated
+    .replace(/-\d+x\d+(\.[a-z]+)$/i, '$1') // -300x200
+    .replace(/-e\d{10,}(\.[a-z]+)$/i, '$1') // -e1499456265181
+    .replace(/-scaled(\.[a-z]+)$/i, '$1') // -scaled
+    .replace(/-rotated(\.[a-z]+)$/i, '$1'); // -rotated
 }
 
 /**
@@ -399,28 +404,25 @@ export function rewriteImageSrcs(html, attachmentByBasename, localAssetPrefix) {
   const resolved = [];
   const missing = [];
 
-  const result = html.replace(
-    /(<img[^>]+\bsrc=")([^"]+)(")/gi,
-    (match, pre, srcUrl, post) => {
-      const isWordPress =
-        srcUrl.includes('steelwagstaff.files.wordpress.com') ||
-        srcUrl.includes('steelwagstaff.info/wordpress');
-      if (!isWordPress) return match;
+  const result = html.replace(/(<img[^>]+\bsrc=")([^"]+)(")/gi, (match, pre, srcUrl, post) => {
+    const isWordPress =
+      srcUrl.includes('steelwagstaff.files.wordpress.com') ||
+      srcUrl.includes('steelwagstaff.info/wordpress');
+    if (!isWordPress) return match;
 
-      const basename = urlToBasename(srcUrl);
-      const normalised = stripSizeSuffix(basename).toLowerCase();
+    const basename = urlToBasename(srcUrl);
+    const normalised = stripSizeSuffix(basename).toLowerCase();
 
-      const localPath = attachmentByBasename.get(normalised);
-      if (localPath) {
-        const filename = localPath.split('/').pop();
-        resolved.push({ srcUrl, filename });
-        return `${pre}${localAssetPrefix}/${filename}${post}`;
-      } else {
-        missing.push(srcUrl);
-        return match; // leave original URL
-      }
+    const localPath = attachmentByBasename.get(normalised);
+    if (localPath) {
+      const filename = localPath.split('/').pop();
+      resolved.push({ srcUrl, filename });
+      return `${pre}${localAssetPrefix}/${filename}${post}`;
+    } else {
+      missing.push(srcUrl);
+      return match; // leave original URL
     }
-  );
+  });
 
   return { html: result, resolved, missing };
 }
@@ -435,18 +437,15 @@ export function rewriteImageSrcs(html, attachmentByBasename, localAssetPrefix) {
  * "OER STRATEGIC FRAMEWORK" → "## Oer Strategic Framework"
  */
 export function convertAllCapsHeadings(markdown) {
-  return markdown.replace(
-    /^([A-Z][A-Z\s]{3,})$/gm,
-    (line) => {
-      // Title-case: capitalise first letter of each word, lowercase the rest
-      const titled = line
-        .trim()
-        .split(/\s+/)
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-        .join(' ');
-      return `## ${titled}`;
-    }
-  );
+  return markdown.replace(/^([A-Z][A-Z\s]{3,})$/gm, (line) => {
+    // Title-case: capitalise first letter of each word, lowercase the rest
+    const titled = line
+      .trim()
+      .split(/\s+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+    return `## ${titled}`;
+  });
 }
 
 /**
@@ -513,6 +512,7 @@ git commit -m "feat: add wp-transforms.mjs with pure content transformation help
 ## Task 6: Write unit tests for wp-transforms.mjs
 
 **Files:**
+
 - Create: `src/__tests__/wp-transforms.test.ts`
 
 - [ ] **Step 1: Create the test file**
@@ -540,7 +540,7 @@ describe('slugifyTag', () => {
   it('lowercases and replaces spaces with dashes', () => {
     expect(slugifyTag('Wedding Planning')).toBe('wedding-planning');
   });
-  it("strips apostrophes", () => {
+  it('strips apostrophes', () => {
     expect(slugifyTag("What I'm Reading")).toBe('what-im-reading');
   });
   it('handles already-lowercase single word', () => {
@@ -557,14 +557,22 @@ describe('buildTags', () => {
     expect(buildTags(['Blog', 'Wedding Planning'], [])).toEqual(['wedding-planning']);
   });
   it('excludes all excluded categories', () => {
-    const excluded = ['Mix Tapes', 'Radio Shows', 'Spotify Playlists', 'from tumblr', "What I'm Listening To"];
+    const excluded = [
+      'Mix Tapes',
+      'Radio Shows',
+      'Spotify Playlists',
+      'from tumblr',
+      "What I'm Listening To",
+    ];
     expect(buildTags(excluded, [])).toEqual([]);
   });
   it("maps What I'm Reading to reading", () => {
     expect(buildTags(["What I'm Reading"], [])).toEqual(['reading']);
   });
   it('deduplicates tags that appear in both categories and post_tags', () => {
-    expect(buildTags(['Education Technology'], ['education-technology'])).toEqual(['education-technology']);
+    expect(buildTags(['Education Technology'], ['education-technology'])).toEqual([
+      'education-technology',
+    ]);
   });
   it('includes post_tag entries', () => {
     expect(buildTags([], ['anarchism', 'poetry'])).toEqual(['anarchism', 'poetry']);
@@ -620,7 +628,8 @@ describe('transformGalleries', () => {
 // ---------------------------------------------------------------------------
 describe('extractSpotifyUrl', () => {
   it('extracts a bare Spotify URL wrapped in <p>', () => {
-    const html = '<p>Some text</p>\n<p>https://open.spotify.com/playlist/abc123</p>\n<p>More text</p>';
+    const html =
+      '<p>Some text</p>\n<p>https://open.spotify.com/playlist/abc123</p>\n<p>More text</p>';
     const { spotifyUrl, html: cleaned } = extractSpotifyUrl(html);
     expect(spotifyUrl).toBe('https://open.spotify.com/playlist/abc123');
     expect(cleaned).not.toContain('open.spotify.com');
@@ -653,7 +662,9 @@ describe('stripSizeSuffix', () => {
 // ---------------------------------------------------------------------------
 describe('urlToBasename', () => {
   it('extracts filename from full WordPress URL', () => {
-    expect(urlToBasename('https://steelwagstaff.files.wordpress.com/2011/04/photo.jpg?w=300')).toBe('photo.jpg');
+    expect(urlToBasename('https://steelwagstaff.files.wordpress.com/2011/04/photo.jpg?w=300')).toBe(
+      'photo.jpg'
+    );
   });
   it('handles youtu.be-style short URLs', () => {
     expect(urlToBasename('https://youtu.be/abc123')).toBe('abc123');
@@ -663,7 +674,8 @@ describe('urlToBasename', () => {
 // ---------------------------------------------------------------------------
 describe('rewriteImageSrcs', () => {
   it('rewrites WordPress image src to local path', () => {
-    const html = '<img src="https://steelwagstaff.files.wordpress.com/2011/04/photo-300x200.jpg" />';
+    const html =
+      '<img src="https://steelwagstaff.files.wordpress.com/2011/04/photo-300x200.jpg" />';
     const map = new Map([['photo.jpg', '/media-exports/photo.jpg']]);
     const { html: result, resolved, missing } = rewriteImageSrcs(html, map, '../../../assets/blog');
     expect(result).toContain('../../../assets/blog/photo.jpg');
@@ -779,6 +791,7 @@ git commit -m "test: add unit tests for wp-transforms helper functions"
 ## Task 7: Write migrate-wordpress-blog.mjs
 
 **Files:**
+
 - Create: `scripts/migrate-wordpress-blog.mjs`
 
 This is the main orchestration script. It reads the XML, builds attachment maps, runs each post through the transformation pipeline, and writes output files.
@@ -834,7 +847,11 @@ const BLOG_ASSETS_DIR = join(PROJECT_ROOT, 'src/assets/blog');
 const MISSING_MEDIA_REPORT = join(PROJECT_ROOT, 'scripts/missing-media-report.json');
 
 const EXCLUDED_CATEGORIES = new Set([
-  'Mix Tapes', 'Radio Shows', 'Spotify Playlists', 'from tumblr', "What I'm Listening To",
+  'Mix Tapes',
+  'Radio Shows',
+  'Spotify Playlists',
+  'from tumblr',
+  "What I'm Listening To",
 ]);
 
 const WP_NS = 'https://wordpress.org/export/1.2/';
@@ -1020,15 +1037,34 @@ function transformPost(item, attachmentById, attachmentByBasename, td) {
   const imagePath = resolveFeaturedImage(thumbnailId, attachmentById, attachmentByBasename, slug);
   const imageAlt = title;
 
-  const frontmatter = buildFrontmatter({ title, publishedAt, tags, imagePath, imageAlt, spotifyUrl });
+  const frontmatter = buildFrontmatter({
+    title,
+    publishedAt,
+    tags,
+    imagePath,
+    imageAlt,
+    spotifyUrl,
+  });
 
   return {
     slug,
     output: `${frontmatter}\n\n${markdown}\n`,
-    missingImages: missingImages.map((url) => ({ slug, title, type: 'inline-image', originalUrl: url })),
-    missingFeaturedImage: thumbnailId && !imagePath
-      ? { slug, title, type: 'featured-image', thumbnailId, originalUrl: attachmentById.get(thumbnailId)?.url ?? 'unknown' }
-      : null,
+    missingImages: missingImages.map((url) => ({
+      slug,
+      title,
+      type: 'inline-image',
+      originalUrl: url,
+    })),
+    missingFeaturedImage:
+      thumbnailId && !imagePath
+        ? {
+            slug,
+            title,
+            type: 'featured-image',
+            thumbnailId,
+            originalUrl: attachmentById.get(thumbnailId)?.url ?? 'unknown',
+          }
+        : null,
   };
 }
 
@@ -1076,7 +1112,9 @@ async function main() {
 
   console.log('🗺  Building attachment maps...');
   const { attachmentById, attachmentByBasename } = buildAttachmentMaps(doc);
-  console.log(`   Found ${attachmentById.size} attachments, ${attachmentByBasename.size} local media files`);
+  console.log(
+    `   Found ${attachmentById.size} attachments, ${attachmentByBasename.size} local media files`
+  );
 
   console.log('⚙️  Building Turndown converter...');
   const td = buildTurndownService();
@@ -1105,7 +1143,10 @@ async function main() {
     }
 
     const { slug, output, missingImages, missingFeaturedImage } = transformPost(
-      item, attachmentById, attachmentByBasename, td
+      item,
+      attachmentById,
+      attachmentByBasename,
+      td
     );
 
     if (!slug) {
@@ -1132,7 +1173,9 @@ async function main() {
   console.log('\n✅ Migration complete:');
   console.log(`   Posts written:  ${processed}`);
   console.log(`   Posts skipped:  ${skipped} (excluded categories)`);
-  console.log(`   Missing media:  ${missingMediaItems.length} (see scripts/missing-media-report.json)`);
+  console.log(
+    `   Missing media:  ${missingMediaItems.length} (see scripts/missing-media-report.json)`
+  );
 }
 
 main().catch((err) => {
@@ -1188,6 +1231,7 @@ node scripts/migrate-wordpress-blog.mjs
 ```
 
 Expected output ends with:
+
 ```
 ✅ Migration complete:
    Posts written:  ~110
@@ -1241,6 +1285,7 @@ git commit -m "feat: re-migrate all WordPress blog posts from XML (clean HTML→
 ## Task 9: Write generate-blog-descriptions.mjs
 
 **Files:**
+
 - Create: `scripts/generate-blog-descriptions.mjs`
 
 Reads each blog post with a blank `description`, calls an LLM to generate a one-sentence summary, and writes it back to the frontmatter. Requires `ANTHROPIC_API_KEY` in `.env`.
@@ -1295,7 +1340,10 @@ function loadEnv() {
     for (const line of env.split('\n')) {
       const [key, ...rest] = line.split('=');
       if (key && rest.length) {
-        process.env[key.trim()] = rest.join('=').trim().replace(/^["']|["']$/g, '');
+        process.env[key.trim()] = rest
+          .join('=')
+          .trim()
+          .replace(/^["']|["']$/g, '');
       }
     }
   } catch {

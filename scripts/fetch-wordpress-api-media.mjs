@@ -5,9 +5,21 @@ import https from 'https';
 
 const MISSING_FILES = [
   'short_history.jpg',
-  'img_0029.jpg', 'img_0030.jpg', 'img_0032.jpg', 'img_0038.jpg', 'img_0044.jpg',
-  'img_0046.jpg', 'img_0049.jpg', 'img_0051.jpg', 'img_0276.jpg', 'img_0283.jpg',
-  'img_0285.jpg', 'img_0292.jpg', 'img_0295.jpg', 'img_0296.jpg', 'img_0299.jpg',
+  'img_0029.jpg',
+  'img_0030.jpg',
+  'img_0032.jpg',
+  'img_0038.jpg',
+  'img_0044.jpg',
+  'img_0046.jpg',
+  'img_0049.jpg',
+  'img_0051.jpg',
+  'img_0276.jpg',
+  'img_0283.jpg',
+  'img_0285.jpg',
+  'img_0292.jpg',
+  'img_0295.jpg',
+  'img_0296.jpg',
+  'img_0299.jpg',
   'tina_van_zile.jpg',
   '300px-EzraPound_Passport.png',
   'img_0457.jpg',
@@ -18,23 +30,25 @@ const MISSING_FILES = [
   '7207509598_0799cc8074_o.jpg',
   'Rakosi_radio.jpg',
   'back_of_dress.jpg',
-  '4707219428_d8f336f73b_b.jpg'
+  '4707219428_d8f336f73b_b.jpg',
 ];
 
 async function fetchWordPressMedia() {
   console.log('🔍 Querying WordPress REST API...');
-  
+
   try {
-    const response = await fetch('https://steelwagstaff.wordpress.com/wp-json/wp/v2/media?per_page=100');
+    const response = await fetch(
+      'https://steelwagstaff.wordpress.com/wp-json/wp/v2/media?per_page=100'
+    );
     const media = await response.json();
-    
+
     if (!Array.isArray(media)) {
       console.log('❌ API returned non-array response or error');
       return [];
     }
 
     console.log(`✅ Found ${media.length} media items in API\n`);
-    
+
     // Build map of filename -> URL
     const mediaMap = new Map();
     for (const item of media) {
@@ -57,24 +71,26 @@ async function fetchWordPressMedia() {
 
 async function downloadFile(url, filepath) {
   return new Promise((resolve, reject) => {
-    https.get(url, (response) => {
-      if (response.statusCode === 200) {
-        const file = fs.createWriteStream(filepath);
-        response.pipe(file);
-        file.on('finish', () => {
-          file.close();
-          resolve(true);
-        });
-      } else {
-        reject(new Error(`HTTP ${response.statusCode}`));
-      }
-    }).on('error', reject);
+    https
+      .get(url, (response) => {
+        if (response.statusCode === 200) {
+          const file = fs.createWriteStream(filepath);
+          response.pipe(file);
+          file.on('finish', () => {
+            file.close();
+            resolve(true);
+          });
+        } else {
+          reject(new Error(`HTTP ${response.statusCode}`));
+        }
+      })
+      .on('error', reject);
   });
 }
 
 async function main() {
   const mediaMap = await fetchWordPressMedia();
-  
+
   if (mediaMap.size === 0) {
     console.log('⚠️  No media found in API. Trying fallback URL patterns...\n');
     return;
@@ -85,10 +101,10 @@ async function main() {
 
   for (const filename of MISSING_FILES) {
     const url = mediaMap.get(filename);
-    
+
     if (url) {
       const filepath = path.join('src/assets/blog', filename);
-      
+
       try {
         console.log(`⏳ Downloading ${filename}...`);
         await downloadFile(url, filepath);
@@ -106,7 +122,7 @@ async function main() {
   console.log('\n' + '='.repeat(70));
   console.log('DOWNLOAD SUMMARY');
   console.log('='.repeat(70));
-  downloadLog.forEach(log => console.log(log));
+  downloadLog.forEach((log) => console.log(log));
   console.log('='.repeat(70));
   console.log(`\n📊 Downloaded: ${downloaded}/${MISSING_FILES.length} files\n`);
 }

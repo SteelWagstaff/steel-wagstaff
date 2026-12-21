@@ -43,12 +43,27 @@ const id = `typing-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0; }
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
   }
 </style>
 
-<script is:inline define:vars={{ id, words: JSON.stringify(words), typeSpeed, deleteSpeed, pauseAfterType, pauseAfterDelete }}>
+<script
+  is:inline
+  define:vars={{
+    id,
+    words: JSON.stringify(words),
+    typeSpeed,
+    deleteSpeed,
+    pauseAfterType,
+    pauseAfterDelete,
+  }}
+>
   const typingWords = JSON.parse(words);
 
   function startTyping() {
@@ -59,7 +74,8 @@ const id = `typing-${Math.random().toString(36).slice(2, 8)}`;
     // Lock the element width to the widest word so the layout never shifts
     const measurer = document.createElement('span');
     measurer.setAttribute('aria-hidden', 'true');
-    measurer.style.cssText = 'visibility:hidden;position:absolute;white-space:nowrap;pointer-events:none;';
+    measurer.style.cssText =
+      'visibility:hidden;position:absolute;white-space:nowrap;pointer-events:none;';
     const cs = getComputedStyle(root);
     measurer.style.font = cs.font;
     measurer.style.letterSpacing = cs.letterSpacing;

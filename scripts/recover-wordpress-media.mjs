@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Recover WordPress media from three sites and import into Astro project
- * 
+ *
  * This script:
  * 1. Scans all blog posts for attachment IDs
  * 2. Queries WordPress REST APIs to find media metadata
@@ -24,7 +24,7 @@ const assetsDir = path.join(projectRoot, 'src/assets/blog');
 const SITES = [
   'https://steelwagstaff.info',
   'https://music.steelwagstaff.info',
-  'https://otc.steelwagstaff.info'
+  'https://otc.steelwagstaff.info',
 ];
 
 /**
@@ -34,22 +34,29 @@ async function downloadFile(url, outputPath) {
   return new Promise((resolve, reject) => {
     const protocol = url.startsWith('https') ? https : http;
     const file = fs.open(outputPath, 'w');
-    
-    protocol.get(url, (response) => {
-      if (response.statusCode === 301 || response.statusCode === 302) {
-        // Follow redirects
-        downloadFile(response.headers.location, outputPath).then(resolve).catch(reject);
-        return;
-      }
-      
-      file.then(f => {
-        response.pipe(f.createWriteStream({ fd: f.fd }))
-          .on('finish', () => {
-            f.close().then(() => resolve(outputPath)).catch(reject);
+
+    protocol
+      .get(url, (response) => {
+        if (response.statusCode === 301 || response.statusCode === 302) {
+          // Follow redirects
+          downloadFile(response.headers.location, outputPath).then(resolve).catch(reject);
+          return;
+        }
+
+        file
+          .then((f) => {
+            response
+              .pipe(f.createWriteStream({ fd: f.fd }))
+              .on('finish', () => {
+                f.close()
+                  .then(() => resolve(outputPath))
+                  .catch(reject);
+              })
+              .on('error', reject);
           })
-          .on('error', reject);
-      }).catch(reject);
-    }).on('error', reject);
+          .catch(reject);
+      })
+      .on('error', reject);
   });
 }
 
@@ -58,27 +65,27 @@ async function downloadFile(url, outputPath) {
  */
 async function queryWordPressMedia(siteUrl) {
   console.log(`\nQuerying ${siteUrl} for media...`);
-  
+
   const media = [];
   let page = 1;
   let hasMore = true;
-  
+
   while (hasMore) {
     try {
       const url = `${siteUrl}/wp-json/wp/v2/media?per_page=100&page=${page}`;
       const response = await fetch(url, {
         headers: {
-          'User-Agent': 'Astro-Media-Recovery/1.0'
-        }
+          'User-Agent': 'Astro-Media-Recovery/1.0',
+        },
       });
-      
+
       if (!response.ok) {
         console.warn(`  ⚠ API request failed: ${response.status}`);
         break;
       }
-      
+
       const items = await response.json();
-      
+
       if (Array.isArray(items) && items.length > 0) {
         media.push(...items);
         console.log(`  ✓ Fetched ${items.length} media items (page ${page})`);
@@ -91,7 +98,7 @@ async function queryWordPressMedia(siteUrl) {
       hasMore = false;
     }
   }
-  
+
   return media;
 }
 
@@ -101,13 +108,13 @@ async function queryWordPressMedia(siteUrl) {
 async function extractAttachmentIds() {
   const attachments = new Map();
   const files = await fs.readdir(blogContentDir);
-  
+
   for (const file of files) {
     if (!file.endsWith('.md')) continue;
-    
+
     const content = await fs.readFile(path.join(blogContentDir, file), 'utf-8');
     const matches = [...content.matchAll(/attachment_(\d+)/g)];
-    
+
     for (const match of matches) {
       const id = parseInt(match[1]);
       if (!attachments.has(id)) {
@@ -116,7 +123,7 @@ async function extractAttachmentIds() {
       attachments.get(id).push(file);
     }
   }
-  
+
   return attachments;
 }
 
@@ -125,17 +132,17 @@ async function extractAttachmentIds() {
  */
 async function main() {
   console.log('🔄 Starting WordPress Media Recovery\n');
-  
+
   // Step 1: Extract attachment IDs from blog posts
   console.log('Step 1: Scanning blog posts for attachment IDs...');
   const requiredAttachments = await extractAttachmentIds();
   console.log(`✓ Found ${requiredAttachments.size} unique attachment IDs\n`);
-  
+
   // Step 2: Query WordPress sites
   console.log('Step 2: Querying WordPress REST APIs...');
   const allMedia = [];
   const mediaMap = new Map(); // id -> media object + site
-  
+
   for (const site of SITES) {
     try {
       const media = await queryWordPressMedia(site);
@@ -147,9 +154,9 @@ async function main() {
       console.warn(`✗ Failed to query ${site}:`, error.message);
     }
   }
-  
+
   console.log(`✓ Retrieved ${allMedia.length} total media items from all sites\n`);
-  
+
   // Step 3: Create assets directory if needed
   console.log('Step 3: Preparing assets directory...');
   try {
@@ -158,16 +165,16 @@ async function main() {
   } catch (error) {
     console.warn('✗ Failed to create assets directory:', error.message);
   }
-  
+
   // Step 4: Download and map media
   console.log('Step 4: Downloading and organizing media...');
   const mapping = [];
   let downloaded = 0;
   let notFound = 0;
-  
+
   for (const [attachmentId, posts] of requiredAttachments) {
     const media = mediaMap.get(attachmentId);
-    
+
     if (!media) {
       notFound++;
       mapping.push({
@@ -176,16 +183,16 @@ async function main() {
         status: 'NOT_FOUND',
         url: 'N/A',
         filename: 'N/A',
-        notes: 'Attachment ID not found in any WordPress site'
+        notes: 'Attachment ID not found in any WordPress site',
       });
       continue;
     }
-    
+
     // Get the source URL
     const sourceUrl = media.source_url;
     const filename = path.basename(sourceUrl).split('?')[0] || `attachment_${attachmentId}.jpg`;
     const outputPath = path.join(assetsDir, filename);
-    
+
     try {
       // Check if already exists
       try {
@@ -196,7 +203,7 @@ async function main() {
         await downloadFile(sourceUrl, outputPath);
         console.log(`  ✓ Downloaded ${filename}`);
       }
-      
+
       mapping.push({
         attachmentId,
         posts: posts.join('; '),
@@ -205,9 +212,9 @@ async function main() {
         filename: filename,
         mediaId: media.id,
         title: media.title?.rendered || media.alt_text || '',
-        source: media.source
+        source: media.source,
       });
-      
+
       downloaded++;
     } catch (error) {
       console.warn(`  ✗ Failed to download ${filename}:`, error.message);
@@ -217,41 +224,43 @@ async function main() {
         status: 'DOWNLOAD_FAILED',
         url: sourceUrl,
         filename: filename,
-        error: error.message
+        error: error.message,
       });
     }
   }
-  
+
   console.log(`\n✓ Downloaded ${downloaded} files`);
   console.log(`⚠ ${notFound} attachment IDs not found`);
-  
+
   // Step 5: Generate mapping CSV
   console.log('\nStep 5: Generating mapping file...');
   const csvPath = path.join(projectRoot, 'scripts', 'media-mapping.csv');
   const headers = Object.keys(mapping[0] || {});
   const csvContent = [
     headers.join(','),
-    ...mapping.map(row =>
-      headers.map(h => {
-        const val = row[h] || '';
-        return typeof val === 'string' && (val.includes(',') || val.includes('"'))
-          ? `"${val.replace(/"/g, '""')}"`
-          : val;
-      }).join(',')
-    )
+    ...mapping.map((row) =>
+      headers
+        .map((h) => {
+          const val = row[h] || '';
+          return typeof val === 'string' && (val.includes(',') || val.includes('"'))
+            ? `"${val.replace(/"/g, '""')}"`
+            : val;
+        })
+        .join(',')
+    ),
   ].join('\n');
-  
+
   await fs.writeFile(csvPath, csvContent, 'utf-8');
   console.log(`✓ Mapping saved to: scripts/media-mapping.csv\n`);
-  
+
   console.log('📊 Recovery Summary:');
   console.log(`  • Total unique attachment IDs: ${requiredAttachments.size}`);
   console.log(`  • Successfully downloaded: ${downloaded}`);
   console.log(`  • Not found: ${notFound}`);
-  console.log(`  • Failed: ${mapping.filter(m => m.status === 'DOWNLOAD_FAILED').length}`);
+  console.log(`  • Failed: ${mapping.filter((m) => m.status === 'DOWNLOAD_FAILED').length}`);
   console.log(`\n📁 Media files are in: src/assets/blog/`);
   console.log(`📋 Mapping CSV: scripts/media-mapping.csv\n`);
-  
+
   // Step 6: Show next steps
   console.log('📝 Next Steps:');
   console.log('  1. Open scripts/media-mapping.csv in Excel or VS Code');
@@ -260,7 +269,7 @@ async function main() {
   console.log('  4. Run: pnpm dev to verify images display correctly\n');
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error('❌ Fatal error:', error);
   process.exit(1);
 });

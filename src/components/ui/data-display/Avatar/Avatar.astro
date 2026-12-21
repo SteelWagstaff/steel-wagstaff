@@ -17,12 +17,14 @@ interface Props extends HTMLAttributes<'div'> {
 const { src, alt = '', fallback, size = 'md', class: className, ...attrs } = Astro.props;
 
 // Generate initials from alt text or fallback
-const initials = fallback || alt
-  .split(' ')
-  .map((word) => word[0])
-  .join('')
-  .slice(0, 2)
-  .toUpperCase();
+const initials =
+  fallback ||
+  alt
+    .split(' ')
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 ---
 
 <div class={cn(avatarVariants({ size }), className)} {...attrs}>
@@ -30,12 +32,16 @@ const initials = fallback || alt
     <img
       src={src}
       alt={alt}
-      class="w-full h-full object-cover"
+      class="h-full w-full object-cover"
       loading="lazy"
       decoding="async"
       data-avatar-img
     />
-    <span class="hidden items-center justify-center w-full h-full" aria-hidden="true" data-avatar-fallback>
+    <span
+      class="hidden h-full w-full items-center justify-center"
+      aria-hidden="true"
+      data-avatar-fallback
+    >
       {initials || '?'}
     </span>
   ) : (

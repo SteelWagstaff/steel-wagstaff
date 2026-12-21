@@ -12,7 +12,7 @@ const MISSING_FILES = [
   { name: 'barber_science.jpg', patterns: ['barber', 'science'] },
   { name: 'Rakosi_radio.jpg', patterns: ['rakosi', 'radio'] },
   { name: 'back_of_dress.jpg', patterns: ['dress', 'back'] },
-  { name: '4707219428_d8f336f73b_b.jpg', patterns: ['4707', 'flickr'] }
+  { name: '4707219428_d8f336f73b_b.jpg', patterns: ['4707', 'flickr'] },
 ];
 
 async function checkWayback(url) {
@@ -28,25 +28,25 @@ async function checkWayback(url) {
 
 async function searchWayback() {
   console.log('🔍 Searching Wayback Machine...\n');
-  
+
   const baseDomains = [
     'https://steelwagstaff.files.wordpress.com/',
-    'https://steelwagstaff.wordpress.com/'
+    'https://steelwagstaff.wordpress.com/',
   ];
 
   for (const file of MISSING_FILES) {
     console.log(`📦 ${file.name}...`);
-    
+
     for (const domain of baseDomains) {
       try {
         // Try multiple year ranges
         const response = await fetch(
           `https://archive.org/advancedsearch.php?output=json&` +
-          `url=${domain}*${file.name}*&fl=timestamp,statuscode&filter=statuscode:200&sort=timestamp+desc&rows=1`,
+            `url=${domain}*${file.name}*&fl=timestamp,statuscode&filter=statuscode:200&sort=timestamp+desc&rows=1`,
           { timeout: 5000 }
         );
         const data = await response.json();
-        
+
         if (data.response?.numFound > 0) {
           const result = data.response.docs[0];
           console.log(`   ✅ Found on ${domain}`);

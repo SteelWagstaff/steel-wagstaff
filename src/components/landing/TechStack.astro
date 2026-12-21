@@ -22,40 +22,43 @@ const items = await getCollection('stack');
 const stack = items.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section class="border-y border-border bg-background-secondary py-[var(--space-section-md)]">
-  <div class="mx-auto max-w-6xl px-6 flex flex-col gap-8">
-    {(badge || title || description) && (
-      <div class="flex flex-col items-center gap-4 text-center" data-reveal>
-        {(badge || title) && (
-          <div class="flex flex-col items-center gap-6">
-            {badge && (
-              <Badge variant="brand" pill>{badge}</Badge>
-            )}
-            {title && (
-              <h2 class="font-display text-4xl font-bold text-foreground">{title}</h2>
-            )}
-          </div>
-        )}
-        {description && (
-          <p class="text-lg text-foreground-muted max-w-2xl mx-auto">{description}</p>
-        )}
-      </div>
-    )}
-    <div class="grid grid-cols-2 gap-[var(--space-content-gap)] md:grid-cols-4" data-reveal data-reveal-delay="1">
-      {stack.map((item) => (
-        <div
-          style={`--tech-color: oklch(${item.data.colorOklch}); --tech-bg: oklch(${item.data.colorOklch} / 0.1);`}
+<section class="border-border bg-background-secondary border-y py-[var(--space-section-md)]">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
+    {(badge || title || description) && <div
+      class="flex flex-col items-center gap-4 text-center"
+      data-reveal
+    >
+      {(badge || title) && <div class="flex flex-col items-center gap-6">
+        {badge && <Badge variant="brand" pill>{badge}</Badge>}
+        {title && <h2 class="font-display text-foreground text-4xl font-bold">{title}</h2>}
+      </div>}
+      {description && <p class="text-foreground-muted mx-auto max-w-2xl text-lg">{description}</p>}
+    </div>}
+    <div
+      class="grid grid-cols-2 gap-[var(--space-content-gap)] md:grid-cols-4"
+      data-reveal
+      data-reveal-delay="1"
+    >
+      {stack.map((item) => <div
+        style={`--tech-color: oklch(${item.data.colorOklch}); --tech-bg: oklch(${item.data.colorOklch} / 0.1);`}
+      >
+        <Card
+          variant="elevated"
+          padding="md"
+          hover={true}
+          href={item.data.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-full text-center"
         >
-          <Card variant="elevated" padding="md" hover={true} href={item.data.url} target="_blank" rel="noopener noreferrer" class="h-full text-center">
-            <div class="flex flex-col items-center gap-[var(--space-stack-sm)]">
-              <div class="tech-icon-wrap">
-                <Icon name={item.data.icon} size="lg" />
-              </div>
-              <span class="font-display text-lg font-bold text-foreground">{item.data.name}</span>
+          <div class="flex flex-col items-center gap-[var(--space-stack-sm)]">
+            <div class="tech-icon-wrap">
+              <Icon name={item.data.icon} size="lg" />
             </div>
-          </Card>
-        </div>
-      ))}
+            <span class="font-display text-foreground text-lg font-bold">{item.data.name}</span>
+          </div>
+        </Card>
+      </div>)}
     </div>
   </div>
 </section>

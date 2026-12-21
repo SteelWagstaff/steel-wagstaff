@@ -15,9 +15,9 @@ let addedSrcsets = 0;
 function optimizedSrcset(fileName) {
   const parsed = path.parse(fileName);
   const originalPath = path.join(publicBlogRoot, fileName);
-  const derivativePaths = [640, 1280].map((width) => (
+  const derivativePaths = [640, 1280].map((width) =>
     path.join(optimizedBlogRoot, `${parsed.name}-${width}.webp`)
-  ));
+  );
 
   if (!derivativePaths.every((filePath) => exists(filePath)) || !exists(originalPath)) return null;
   return `/_optimized-images/blog-media/${parsed.name}-640.webp 640w, /_optimized-images/blog-media/${parsed.name}-1280.webp 1280w`;
@@ -37,17 +37,23 @@ for (const entry of entries) {
     return `/blog-media/${fileName}`;
   });
 
-  content = content.replace(/\/blog\/([^\s"')>]+\.(?:avif|gif|jpe?g|pdf|png|webp))/gi, '/blog-media/$1');
+  content = content.replace(
+    /\/blog\/([^\s"')>]+\.(?:avif|gif|jpe?g|pdf|png|webp))/gi,
+    '/blog-media/$1'
+  );
 
-  content = content.replace(/<img\b([^>]*?)\bsrc="\/blog(?:-media)?\/([^"?#]+)"([^>]*)>/gi, (tag, before, fileName, after) => {
-    if (/\bsrcset=/i.test(tag)) return tag;
+  content = content.replace(
+    /<img\b([^>]*?)\bsrc="\/blog(?:-media)?\/([^"?#]+)"([^>]*)>/gi,
+    (tag, before, fileName, after) => {
+      if (/\bsrcset=/i.test(tag)) return tag;
 
-    const srcset = optimizedSrcset(fileName);
-    if (!srcset) return tag;
+      const srcset = optimizedSrcset(fileName);
+      if (!srcset) return tag;
 
-    addedSrcsets += 1;
-    return `<img${before}src="/blog-media/${fileName}" srcset="${srcset}" sizes="100vw"${after}>`;
-  });
+      addedSrcsets += 1;
+      return `<img${before}src="/blog-media/${fileName}" srcset="${srcset}" sizes="100vw"${after}>`;
+    }
+  );
 
   if (content !== original) {
     await fs.writeFile(filePath, content);
@@ -55,4 +61,6 @@ for (const entry of entries) {
   }
 }
 
-console.log(`Blog image references rewritten: ${rewrittenReferences} references in ${changedFiles} files; ${addedSrcsets} srcsets added.`);
+console.log(
+  `Blog image references rewritten: ${rewrittenReferences} references in ${changedFiles} files; ${addedSrcsets} srcsets added.`
+);

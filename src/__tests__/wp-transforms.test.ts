@@ -19,7 +19,7 @@ describe('slugifyTag', () => {
   it('lowercases and replaces spaces with dashes', () => {
     expect(slugifyTag('Wedding Planning')).toBe('wedding-planning');
   });
-  it("strips apostrophes", () => {
+  it('strips apostrophes', () => {
     expect(slugifyTag("What I'm Reading")).toBe('what-im-reading');
   });
   it('handles already-lowercase single word', () => {
@@ -36,14 +36,22 @@ describe('buildTags', () => {
     expect(buildTags(['Blog', 'Wedding Planning'], [])).toEqual(['wedding-planning']);
   });
   it('excludes all excluded categories', () => {
-    const excluded = ['Mix Tapes', 'Radio Shows', 'Spotify Playlists', 'from tumblr', "What I'm Listening To"];
+    const excluded = [
+      'Mix Tapes',
+      'Radio Shows',
+      'Spotify Playlists',
+      'from tumblr',
+      "What I'm Listening To",
+    ];
     expect(buildTags(excluded, [])).toEqual([]);
   });
   it("maps What I'm Reading to reading", () => {
     expect(buildTags(["What I'm Reading"], [])).toEqual(['reading']);
   });
   it('deduplicates tags that appear in both categories and post_tags', () => {
-    expect(buildTags(['Education Technology'], ['education-technology'])).toEqual(['education-technology']);
+    expect(buildTags(['Education Technology'], ['education-technology'])).toEqual([
+      'education-technology',
+    ]);
   });
   it('includes post_tag entries', () => {
     expect(buildTags([], ['anarchism', 'poetry'])).toEqual(['anarchism', 'poetry']);
@@ -84,17 +92,21 @@ describe('transformCaptions', () => {
 
 describe('replaceRecoveredCaptionShortcodes', () => {
   it('embeds a recovered image using its attachment ID', () => {
-    const input = '[caption id="attachment_85" align="alignleft" width="220" caption="Third Grade"][/caption]';
+    const input =
+      '[caption id="attachment_85" align="alignleft" width="220" caption="Third Grade"][/caption]';
     const images = new Map([['85', { src: './images/steel_3rd_grade.jpg' }]]);
     const result = replaceRecoveredCaptionShortcodes(input, images);
 
-    expect(result.html).toContain('<img src="./images/steel_3rd_grade.jpg" alt="Third Grade" width="220" />');
+    expect(result.html).toContain(
+      '<img src="./images/steel_3rd_grade.jpg" alt="Third Grade" width="220" />'
+    );
     expect(result.html).toContain('<figcaption>Third Grade</figcaption>');
     expect(result.resolved).toEqual(['85']);
   });
 
   it('leaves unresolved attachment shortcodes in place and reports their IDs', () => {
-    const input = '[caption id="attachment_59" align="alignright" width="300" caption="Missing"][/caption]';
+    const input =
+      '[caption id="attachment_59" align="alignright" width="300" caption="Missing"][/caption]';
     const result = replaceRecoveredCaptionShortcodes(input, new Map());
 
     expect(result.html).toBe(input);
@@ -119,7 +131,8 @@ describe('transformGalleries', () => {
 // ---------------------------------------------------------------------------
 describe('extractSpotifyUrl', () => {
   it('extracts a bare Spotify URL wrapped in <p>', () => {
-    const html = '<p>Some text</p>\n<p>https://open.spotify.com/playlist/abc123</p>\n<p>More text</p>';
+    const html =
+      '<p>Some text</p>\n<p>https://open.spotify.com/playlist/abc123</p>\n<p>More text</p>';
     const { spotifyUrl, html: cleaned } = extractSpotifyUrl(html);
     expect(spotifyUrl).toBe('https://open.spotify.com/playlist/abc123');
     expect(cleaned).not.toContain('open.spotify.com');
@@ -152,7 +165,9 @@ describe('stripSizeSuffix', () => {
 // ---------------------------------------------------------------------------
 describe('urlToBasename', () => {
   it('extracts filename from full WordPress URL', () => {
-    expect(urlToBasename('https://steelwagstaff.files.wordpress.com/2011/04/photo.jpg?w=300')).toBe('photo.jpg');
+    expect(urlToBasename('https://steelwagstaff.files.wordpress.com/2011/04/photo.jpg?w=300')).toBe(
+      'photo.jpg'
+    );
   });
   it('handles youtu.be-style short URLs', () => {
     expect(urlToBasename('https://youtu.be/abc123')).toBe('abc123');
@@ -162,7 +177,8 @@ describe('urlToBasename', () => {
 // ---------------------------------------------------------------------------
 describe('rewriteImageSrcs', () => {
   it('rewrites WordPress image src to local path', () => {
-    const html = '<img src="https://steelwagstaff.files.wordpress.com/2011/04/photo-300x200.jpg" />';
+    const html =
+      '<img src="https://steelwagstaff.files.wordpress.com/2011/04/photo-300x200.jpg" />';
     const map = new Map([['photo.jpg', '/media-exports/photo.jpg']]);
     const { html: result, resolved, missing } = rewriteImageSrcs(html, map, '../../../assets/blog');
     expect(result).toContain('../../../assets/blog/photo.jpg');

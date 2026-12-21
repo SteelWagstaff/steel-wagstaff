@@ -18,15 +18,19 @@ import TurndownService from 'turndown';
 export function slugifyTag(name) {
   return name
     .toLowerCase()
-    .replace(/['']/g, '')        // remove apostrophes
+    .replace(/['']/g, '') // remove apostrophes
     .replace(/[^a-z0-9]+/g, '-') // non-alphanumeric → dash
-    .replace(/^-+|-+$/g, '');    // trim leading/trailing dashes
+    .replace(/^-+|-+$/g, ''); // trim leading/trailing dashes
 }
 
 // Categories excluded from tags entirely (not just from collection routing)
 const EXCLUDED_TAGS = new Set([
-  'Blog', 'Mix Tapes', 'Radio Shows', 'Spotify Playlists',
-  'from tumblr', "What I'm Listening To",
+  'Blog',
+  'Mix Tapes',
+  'Radio Shows',
+  'Spotify Playlists',
+  'from tumblr',
+  "What I'm Listening To",
 ]);
 
 /**
@@ -155,10 +159,7 @@ export function extractSpotifyUrl(html) {
   const spotifyPattern = /https:\/\/open\.spotify\.com\/[^\s"<]+/;
 
   // Match a bare line: optional <p> wrapping, just the URL
-  const linePattern = new RegExp(
-    `(?:<p>\\s*)?(${spotifyPattern.source})(?:\\s*</p>)?`,
-    'i'
-  );
+  const linePattern = new RegExp(`(?:<p>\\s*)?(${spotifyPattern.source})(?:\\s*</p>)?`, 'i');
 
   const match = html.match(linePattern);
   if (!match) return { spotifyUrl: null, html };
@@ -181,10 +182,10 @@ export function extractSpotifyUrl(html) {
  */
 export function stripSizeSuffix(filename) {
   return filename
-    .replace(/-\d+x\d+(\.[a-z]+)$/i, '$1')           // -300x200
-    .replace(/-e\d{10,}(\.[a-z]+)$/i, '$1')           // -e1499456265181
-    .replace(/-scaled(\.[a-z]+)$/i, '$1')              // -scaled
-    .replace(/-rotated(\.[a-z]+)$/i, '$1');            // -rotated
+    .replace(/-\d+x\d+(\.[a-z]+)$/i, '$1') // -300x200
+    .replace(/-e\d{10,}(\.[a-z]+)$/i, '$1') // -e1499456265181
+    .replace(/-scaled(\.[a-z]+)$/i, '$1') // -scaled
+    .replace(/-rotated(\.[a-z]+)$/i, '$1'); // -rotated
 }
 
 /**
@@ -212,28 +213,25 @@ export function rewriteImageSrcs(html, attachmentByBasename, localAssetPrefix) {
   const resolved = [];
   const missing = [];
 
-  const result = html.replace(
-    /(<img[^>]+\bsrc=")([^"]+)(")/gi,
-    (match, pre, srcUrl, post) => {
-      const isWordPress =
-        srcUrl.includes('steelwagstaff.files.wordpress.com') ||
-        srcUrl.includes('steelwagstaff.info/wordpress');
-      if (!isWordPress) return match;
+  const result = html.replace(/(<img[^>]+\bsrc=")([^"]+)(")/gi, (match, pre, srcUrl, post) => {
+    const isWordPress =
+      srcUrl.includes('steelwagstaff.files.wordpress.com') ||
+      srcUrl.includes('steelwagstaff.info/wordpress');
+    if (!isWordPress) return match;
 
-      const basename = urlToBasename(srcUrl);
-      const normalised = stripSizeSuffix(basename).toLowerCase();
+    const basename = urlToBasename(srcUrl);
+    const normalised = stripSizeSuffix(basename).toLowerCase();
 
-      const localPath = attachmentByBasename.get(normalised);
-      if (localPath) {
-        const filename = localPath.split('/').pop();
-        resolved.push({ srcUrl, filename });
-        return `${pre}${localAssetPrefix}/${filename}${post}`;
-      } else {
-        missing.push(srcUrl);
-        return match; // leave original URL
-      }
+    const localPath = attachmentByBasename.get(normalised);
+    if (localPath) {
+      const filename = localPath.split('/').pop();
+      resolved.push({ srcUrl, filename });
+      return `${pre}${localAssetPrefix}/${filename}${post}`;
+    } else {
+      missing.push(srcUrl);
+      return match; // leave original URL
     }
-  );
+  });
 
   return { html: result, resolved, missing };
 }
@@ -248,18 +246,15 @@ export function rewriteImageSrcs(html, attachmentByBasename, localAssetPrefix) {
  * "OER STRATEGIC FRAMEWORK" → "## Oer Strategic Framework"
  */
 export function convertAllCapsHeadings(markdown) {
-  return markdown.replace(
-    /^([A-Z][A-Z\s]{3,})$/gm,
-    (line) => {
-      // Title-case: capitalise first letter of each word, lowercase the rest
-      const titled = line
-        .trim()
-        .split(/\s+/)
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-        .join(' ');
-      return `## ${titled}`;
-    }
-  );
+  return markdown.replace(/^([A-Z][A-Z\s]{3,})$/gm, (line) => {
+    // Title-case: capitalise first letter of each word, lowercase the rest
+    const titled = line
+      .trim()
+      .split(/\s+/)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+    return `## ${titled}`;
+  });
 }
 
 /**

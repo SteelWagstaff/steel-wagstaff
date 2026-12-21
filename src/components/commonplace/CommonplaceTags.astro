@@ -16,22 +16,16 @@ const link = 'text-foreground-muted transition-colors hover:text-brand-500 hover
 const plain = 'text-foreground-subtle';
 ---
 
-{tags.length > 0 && (
-  <ul class={wrapper}>
-    {tags.map((tag) => {
-      const slug = commonplaceTagSlug(tag);
-      const linked = sharedTags.has(slug);
-      return (
-        <li>
-          {linked ? (
-            <a href={getCommonplaceTagHref(slug)} class={`${tagText} ${link}`}>
-              #{tag}
-            </a>
-          ) : (
-            <span class={`${tagText} ${plain}`}>#{tag}</span>
-          )}
-        </li>
-      );
-    })}
-  </ul>
-)}
+{tags.length > 0 && <ul class={wrapper}>
+  {tags.map((tag) => {
+    const slug = commonplaceTagSlug(tag);
+    const linked = sharedTags.has(slug);
+    return <li>
+      {linked ? (
+        <a href={getCommonplaceTagHref(slug)} class={`${tagText} ${link}`}> #{tag} </a>
+      ) : (
+        <span class={`${tagText} ${plain}`}>#{tag}</span>
+      )}
+    </li>;
+  })}
+</ul>}

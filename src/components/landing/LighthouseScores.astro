@@ -37,65 +37,61 @@ const scores: Score[] = [
       role="list"
       aria-label="Lighthouse scores"
     >
-      {
-        scores.map((score, index) => (
-          <div
-            class="lighthouse-score group flex flex-col items-center"
-            role="listitem"
-            style={`--delay: ${index * 80}ms;`}
+      {scores.map((score, index) => <div
+        class="lighthouse-score group flex flex-col items-center"
+        role="listitem"
+        style={`--delay: ${index * 80}ms;`}
+      >
+        {/* Circular gauge - authentic Lighthouse style */}
+        <div class="relative">
+          <svg
+            class="lighthouse-gauge h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
           >
-            {/* Circular gauge - authentic Lighthouse style */}
-            <div class="relative">
-              <svg
-                class="lighthouse-gauge h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24"
-                viewBox="0 0 120 120"
-                aria-hidden="true"
-              >
-                {/* Outer gray track */}
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="54"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="8"
-                  class="text-gray-200 dark:text-gray-800"
-                />
-                {/* Green progress arc */}
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="54"
-                  fill="none"
-                  stroke="var(--success)"
-                  stroke-width="8"
-                  stroke-linecap="round"
-                  stroke-dasharray="339.292"
-                  stroke-dashoffset="0"
-                  class="lighthouse-progress"
-                  style="transform: rotate(-90deg); transform-origin: center;"
-                />
-                {/* Score number - authentic Lighthouse sizing */}
-                <text
-                  x="60"
-                  y="60"
-                  text-anchor="middle"
-                  dominant-baseline="central"
-                  class="lighthouse-number fill-current"
-                  style="font-size: 26px; font-weight: 600; font-family: Roboto, system-ui, sans-serif;"
-                >
-                  {score.value}
-                </text>
-              </svg>
-            </div>
+            {/* Outer gray track */}
+            <circle
+              cx="60"
+              cy="60"
+              r="54"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="8"
+              class="text-gray-200 dark:text-gray-800"
+            />
+            {/* Green progress arc */}
+            <circle
+              cx="60"
+              cy="60"
+              r="54"
+              fill="none"
+              stroke="var(--success)"
+              stroke-width="8"
+              stroke-linecap="round"
+              stroke-dasharray="339.292"
+              stroke-dashoffset="0"
+              class="lighthouse-progress"
+              style="transform: rotate(-90deg); transform-origin: center"
+            />
+            {/* Score number - authentic Lighthouse sizing */}
+            <text
+              x="60"
+              y="60"
+              text-anchor="middle"
+              dominant-baseline="central"
+              class="lighthouse-number fill-current"
+              style="font-size: 26px; font-weight: 600; font-family: Roboto, system-ui, sans-serif"
+            >
+              {score.value}
+            </text>
+          </svg>
+        </div>
 
-            {/* Label */}
-            <span class="text-foreground-muted mt-2 text-center text-xs font-medium sm:text-sm">
-              {score.label}
-            </span>
-          </div>
-        ))
-      }
+        {/* Label */}
+        <span class="text-foreground-muted mt-2 text-center text-xs font-medium sm:text-sm">
+          {score.label}
+        </span>
+      </div>)}
     </div>
 
     <!-- Footer note -->

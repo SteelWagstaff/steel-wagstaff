@@ -48,7 +48,8 @@ function buildAttachmentMap(xml) {
 
   for (let index = 0; index < items.length; index += 1) {
     const item = items[index];
-    if (textContent(item, 'http://wordpress.org/export/1.2/', 'post_type') !== 'attachment') continue;
+    if (textContent(item, 'http://wordpress.org/export/1.2/', 'post_type') !== 'attachment')
+      continue;
 
     const id = textContent(item, 'http://wordpress.org/export/1.2/', 'post_id');
     const url = textContent(item, 'http://wordpress.org/export/1.2/', 'attachment_url');
@@ -96,7 +97,8 @@ function buildLocalMediaMap() {
 }
 
 function getBlogFiles() {
-  return fs.readdirSync(blogDir)
+  return fs
+    .readdirSync(blogDir)
     .filter((filename) => filename.endsWith('.md') || filename.endsWith('.mdx'))
     .map((filename) => path.join(blogDir, filename));
 }
@@ -125,8 +127,9 @@ function main() {
     const { frontmatter, body } = splitFrontmatter(original);
     if (!body.includes('[caption')) continue;
 
-    const attachmentIds = [...body.matchAll(/\[caption[^\]]*\bid="attachment_(\d+)"/gi)]
-      .map((match) => match[1]);
+    const attachmentIds = [...body.matchAll(/\[caption[^\]]*\bid="attachment_(\d+)"/gi)].map(
+      (match) => match[1]
+    );
     if (attachmentIds.length === 0) continue;
     report.processedPosts += 1;
 
@@ -134,7 +137,12 @@ function main() {
     for (const attachmentId of new Set(attachmentIds)) {
       const attachment = attachments.get(attachmentId);
       if (!attachment) {
-        report.missing.push({ post: path.basename(postPath), attachmentId, filename: null, url: null });
+        report.missing.push({
+          post: path.basename(postPath),
+          attachmentId,
+          filename: null,
+          url: null,
+        });
         continue;
       }
 
@@ -177,7 +185,9 @@ function main() {
 
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(`${dryRun ? 'Would repair' : 'Repaired'} ${report.changedPosts} posts.`);
-  console.log(`Resolved ${report.resolved.length} images; ${report.missing.length} remain missing.`);
+  console.log(
+    `Resolved ${report.resolved.length} images; ${report.missing.length} remain missing.`
+  );
   console.log(`Report written to ${path.relative(projectRoot, reportPath)}`);
 }
 

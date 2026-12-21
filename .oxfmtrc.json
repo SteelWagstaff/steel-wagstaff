@@ -7,7 +7,9 @@
   "printWidth": 100,
   "sortPackageJson": false,
   "sortTailwindcss": {},
-  "astro": {},
+  "astro": {
+    "compressHTML": "html"
+  },
   "associations": [
     {
       "files": ["*.astro"],

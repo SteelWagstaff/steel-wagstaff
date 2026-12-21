@@ -12,9 +12,12 @@ const blog = defineCollection({
       publishedAt: z.coerce.date(),
       updatedAt: z.coerce.date().optional(),
       author: z.string().default('Team'),
-      image: z.string().transform((value) => (
-        value.startsWith('./images/') ? `/blog-media/${value.slice('./images/'.length)}` : value
-      )).optional(),
+      image: z
+        .string()
+        .transform((value) =>
+          value.startsWith('./images/') ? `/blog-media/${value.slice('./images/'.length)}` : value
+        )
+        .optional(),
       imageAlt: z.string().optional(),
       tags: z.array(z.string()).default([]),
       svgSlug: z.string().optional(),

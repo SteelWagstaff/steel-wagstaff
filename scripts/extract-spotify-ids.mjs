@@ -26,7 +26,9 @@ function extractSpotifyId(url) {
   if (uriMatch) return uriMatch[2];
 
   // URL format: open.spotify.com/[type]/[id] or open.spotify.com/user/[user]/[type]/[id]
-  const urlMatch = url.match(/open\.spotify\.com(?:\/user\/[^/]+)?\/(?:playlist|album|track)\/([a-zA-Z0-9]+)/);
+  const urlMatch = url.match(
+    /open\.spotify\.com(?:\/user\/[^/]+)?\/(?:playlist|album|track)\/([a-zA-Z0-9]+)/
+  );
   if (urlMatch) return urlMatch[1];
 
   // Fallback: check if it's already just an ID
@@ -37,7 +39,7 @@ function extractSpotifyId(url) {
 
 function findSpotifyUrls(content) {
   const urlPattern = /https?:\/\/(?:open\.)?spotify\.com[^\s)>\]"]*/g;
-  return (content.match(urlPattern) || []).map(url => url.replace(/[)">\]]$/, ''));
+  return (content.match(urlPattern) || []).map((url) => url.replace(/[)">\]]$/, ''));
 }
 
 function updateMusicFile(filePath) {
@@ -68,7 +70,10 @@ function updateMusicFile(filePath) {
 
   // Add spotifyEmbedId to frontmatter
   const spotifyUrlLine = frontmatter.includes('spotifyUrl:')
-    ? frontmatter.replace(/spotifyUrl:.*/, `spotifyUrl: "${spotifyUrls[0]}"\nspotifyEmbedId: "${spotifyId}"`)
+    ? frontmatter.replace(
+        /spotifyUrl:.*/,
+        `spotifyUrl: "${spotifyUrls[0]}"\nspotifyEmbedId: "${spotifyId}"`
+      )
     : frontmatter + `\nspotifyEmbedId: "${spotifyId}"`;
 
   const newContent = content.replace(/^---\n[\s\S]*?\n---/, `---\n${spotifyUrlLine}\n---`);
@@ -89,7 +94,7 @@ function processDirectory(dir, type) {
     return;
   }
 
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.md'));
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
   let updated = 0;
 
   for (const file of files) {

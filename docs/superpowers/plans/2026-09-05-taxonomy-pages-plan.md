@@ -24,10 +24,12 @@
 ### Task 1: Add taxonomy utility contracts and tests
 
 **Files:**
+
 - Create: `src/lib/taxonomy.ts`
 - Create: `src/__tests__/taxonomy.test.ts`
 
 **Interfaces:**
+
 - `slugifyTaxonomyLabel(label: string): string`
 - `type TaxonomyDescriptor = { slug: string; label: string; description: string; section: 'blog' | 'radio'; kind: 'tag' | 'grouping' }`
 - `getRadioTaxonomies(music, podcasts): TaxonomyDescriptor[]`
@@ -69,11 +71,13 @@ Run the same Vitest command and expect all taxonomy tests to pass.
 ### Task 2: Extract the shared radio/podcast media card
 
 **Files:**
+
 - Create: `src/components/radio/MediaCard.astro`
 - Modify: `src/pages/radio-podcasts.astro`
 - Modify: `src/components/ui/data-display/DateMeta.astro` only if the extracted card needs an existing date-prop adjustment
 
 **Interfaces:**
+
 - `MediaCard` props: `title: string`, `href: string`, `publishedAt: Date`, `description?: string`, `image?: string`, `imageAlt?: string`, `tags?: string[]`, `groupLabel?: string`, `groupSlug?: string`, `episode?: number`
 - Produces the existing responsive card markup with image handling, title, optional description, date metadata, episode number, optional clickable grouping label, and clickable radio/podcast tags.
 
@@ -106,11 +110,13 @@ Also run `get_errors` on both files and correct any prop or Astro template error
 ### Task 3: Make blog taxonomy links drive the existing filter
 
 **Files:**
+
 - Modify: `src/pages/blog/index.astro`
 - Modify: `src/components/blog/BlogCard.astro`
 - Modify: `src/components/blog/ArticleHero.astro`
 
 **Interfaces:**
+
 - Blog tag links use `/blog?tag=${slugifyTaxonomyLabel(tag)}`.
 - The existing dropdown options and each `.post-card` `data-tags` value use normalized slugs.
 
@@ -130,7 +136,8 @@ Update `BlogCard` and `ArticleHero` tag rendering to use `/blog?tag=${slugifyTax
 
 Run:
 pnpm exec eslint src/pages/blog/index.astro src/components/blog/BlogCard.astro src/components/blog/ArticleHero.astro
-```bash
+
+````bash
 pnpm exec eslint src/pages/blog/topics/[slug].astro src/pages/blog/index.astro src/components/blog/BlogCard.astro src/components/blog/ArticleHero.astro
 
 Quote the bracketed route path in shells that use zsh glob expansion.
@@ -166,13 +173,14 @@ Run:
 ```bash
 pnpm exec eslint src/pages/radio-podcasts/topics/[slug].astro src/components/radio/MediaCard.astro
 pnpm test src/__tests__/taxonomy.test.ts --run
-```
+````
 
 ---
 
 ### Task 5: Full verification and regression pass
 
 **Files:**
+
 - Test: `src/__tests__/taxonomy.test.ts`
 - Test: `src/__tests__/utils.test.ts`
 - Verify: all files changed by Tasks 1-4

@@ -10,7 +10,16 @@ interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' 
   variant?: 'default' | 'card';
 }
 
-export function Radio({ ref, label, description, error, variant = 'default', className, id, ...props }: RadioProps) {
+export function Radio({
+  ref,
+  label,
+  description,
+  error,
+  variant = 'default',
+  className,
+  id,
+  ...props
+}: RadioProps) {
   const generatedId = useId();
   const radioId = id || generatedId;
 
@@ -32,7 +41,7 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
           )}
         >
           {/* Radio indicator with checkmark inside */}
-          <div className="relative flex items-center justify-center mt-0.5 shrink-0">
+          <div className="relative mt-0.5 flex shrink-0 items-center justify-center">
             <input
               ref={ref}
               type="radio"
@@ -74,16 +83,12 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
 
           {/* Content */}
           {(label || description) && (
-            <div className="flex-1 grid gap-0.5">
-              {label && (
-                <span className="text-sm font-semibold text-foreground">
-                  {label}
-                </span>
-              )}
+            <div className="grid flex-1 gap-0.5">
+              {label && <span className="text-foreground text-sm font-semibold">{label}</span>}
               {description && (
                 <span
                   id={`${radioId}-description`}
-                  className="text-xs text-foreground-subtle leading-normal"
+                  className="text-foreground-subtle text-xs leading-normal"
                 >
                   {description}
                 </span>
@@ -92,9 +97,7 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
           )}
         </label>
 
-        {error && (
-          <p className="mt-2 text-sm text-destructive">{error}</p>
-        )}
+        {error && <p className="text-destructive mt-2 text-sm">{error}</p>}
       </div>
     );
   }
@@ -111,7 +114,7 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
         )}
       >
         {/* Custom radio visual */}
-        <div className="relative flex items-center justify-center mt-0.5 shrink-0">
+        <div className="relative mt-0.5 flex shrink-0 items-center justify-center">
           <input
             ref={ref}
             type="radio"
@@ -149,15 +152,11 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
         {/* Label and description */}
         {(label || description) && (
           <div className="grid gap-0.5 leading-tight">
-            {label && (
-              <span className="text-sm font-medium text-foreground">
-                {label}
-              </span>
-            )}
+            {label && <span className="text-foreground text-sm font-medium">{label}</span>}
             {description && (
               <span
                 id={`${radioId}-description`}
-                className="text-xs text-foreground-subtle leading-normal"
+                className="text-foreground-subtle text-xs leading-normal"
               >
                 {description}
               </span>
@@ -166,9 +165,7 @@ export function Radio({ ref, label, description, error, variant = 'default', cla
         )}
       </label>
 
-      {error && (
-        <p className="mt-2 text-sm text-destructive pl-[30px]">{error}</p>
-      )}
+      {error && <p className="text-destructive mt-2 pl-[30px] text-sm">{error}</p>}
     </div>
   );
 }

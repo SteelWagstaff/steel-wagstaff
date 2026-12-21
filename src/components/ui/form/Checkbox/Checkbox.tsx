@@ -8,7 +8,15 @@ interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'typ
   error?: string;
 }
 
-export function Checkbox({ ref, label, description, error, className, id, ...props }: CheckboxProps) {
+export function Checkbox({
+  ref,
+  label,
+  description,
+  error,
+  className,
+  id,
+  ...props
+}: CheckboxProps) {
   const generatedId = useId();
   const checkboxId = id || generatedId;
 
@@ -23,7 +31,7 @@ export function Checkbox({ ref, label, description, error, className, id, ...pro
         )}
       >
         {/* Custom checkbox visual */}
-        <div className="relative flex items-center justify-center mt-0.5">
+        <div className="relative mt-0.5 flex items-center justify-center">
           <input
             ref={ref}
             type="checkbox"
@@ -69,15 +77,11 @@ export function Checkbox({ ref, label, description, error, className, id, ...pro
         {/* Label and description */}
         {(label || description) && (
           <div className="grid gap-0.5 leading-tight">
-            {label && (
-              <span className="text-sm font-medium text-foreground">
-                {label}
-              </span>
-            )}
+            {label && <span className="text-foreground text-sm font-medium">{label}</span>}
             {description && (
               <span
                 id={`${checkboxId}-description`}
-                className="text-xs text-foreground-subtle leading-normal"
+                className="text-foreground-subtle text-xs leading-normal"
               >
                 {description}
               </span>
@@ -86,9 +90,7 @@ export function Checkbox({ ref, label, description, error, className, id, ...pro
         )}
       </label>
 
-      {error && (
-        <p className="mt-2 text-sm text-destructive pl-[30px]">{error}</p>
-      )}
+      {error && <p className="text-destructive mt-2 pl-[30px] text-sm">{error}</p>}
     </div>
   );
 }

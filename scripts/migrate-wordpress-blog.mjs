@@ -44,7 +44,11 @@ const BLOG_ASSETS_DIR = join(PROJECT_ROOT, 'src/content/blog/en/images');
 const MISSING_MEDIA_REPORT = join(PROJECT_ROOT, 'scripts/missing-media-report.json');
 
 const EXCLUDED_CATEGORIES = new Set([
-  'Mix Tapes', 'Radio Shows', 'Spotify Playlists', 'from tumblr', "What I'm Listening To",
+  'Mix Tapes',
+  'Radio Shows',
+  'Spotify Playlists',
+  'from tumblr',
+  "What I'm Listening To",
 ]);
 
 const WP_NS = 'http://wordpress.org/export/1.2/';
@@ -230,15 +234,34 @@ function transformPost(item, attachmentById, attachmentByBasename, td) {
   const imagePath = resolveFeaturedImage(thumbnailId, attachmentById, attachmentByBasename, slug);
   const imageAlt = title;
 
-  const frontmatter = buildFrontmatter({ title, publishedAt, tags, imagePath, imageAlt, spotifyUrl });
+  const frontmatter = buildFrontmatter({
+    title,
+    publishedAt,
+    tags,
+    imagePath,
+    imageAlt,
+    spotifyUrl,
+  });
 
   return {
     slug,
     output: `${frontmatter}\n\n${markdown}\n`,
-    missingImages: missingImages.map((url) => ({ slug, title, type: 'inline-image', originalUrl: url })),
-    missingFeaturedImage: thumbnailId && !imagePath
-      ? { slug, title, type: 'featured-image', thumbnailId, originalUrl: attachmentById.get(thumbnailId)?.url ?? 'unknown' }
-      : null,
+    missingImages: missingImages.map((url) => ({
+      slug,
+      title,
+      type: 'inline-image',
+      originalUrl: url,
+    })),
+    missingFeaturedImage:
+      thumbnailId && !imagePath
+        ? {
+            slug,
+            title,
+            type: 'featured-image',
+            thumbnailId,
+            originalUrl: attachmentById.get(thumbnailId)?.url ?? 'unknown',
+          }
+        : null,
   };
 }
 
@@ -291,7 +314,9 @@ async function main() {
 
   console.log('🗺  Building attachment maps...');
   const { attachmentById, attachmentByBasename } = buildAttachmentMaps(doc);
-  console.log(`   Found ${attachmentById.size} attachments, ${attachmentByBasename.size} local media files`);
+  console.log(
+    `   Found ${attachmentById.size} attachments, ${attachmentByBasename.size} local media files`
+  );
 
   console.log('⚙️  Building Turndown converter...');
   const td = buildTurndownService();
@@ -325,7 +350,10 @@ async function main() {
     if (SLUG_ALLOWLIST && !forced) continue;
 
     const { slug, output, missingImages, missingFeaturedImage } = transformPost(
-      item, attachmentById, attachmentByBasename, td
+      item,
+      attachmentById,
+      attachmentByBasename,
+      td
     );
 
     if (!slug) {
@@ -352,7 +380,9 @@ async function main() {
   console.log('\n✅ Migration complete:');
   console.log(`   Posts written:  ${processed}`);
   console.log(`   Posts skipped:  ${skipped} (excluded categories)`);
-  console.log(`   Missing media:  ${missingMediaItems.length} (see scripts/missing-media-report.json)`);
+  console.log(
+    `   Missing media:  ${missingMediaItems.length} (see scripts/missing-media-report.json)`
+  );
 }
 
 main().catch((err) => {

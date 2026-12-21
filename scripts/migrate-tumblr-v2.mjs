@@ -25,7 +25,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_POSTS = path.resolve(__dirname, '../../tumblr/posts/html');
 const SOURCE_MEDIA = path.resolve(__dirname, '../../tumblr/media');
 const DEST_CONTENT = path.resolve(__dirname, '../src/content/commonplace');
-const DEST_MEDIA   = path.resolve(__dirname, '../public/commonplace-media');
+const DEST_MEDIA = path.resolve(__dirname, '../public/commonplace-media');
 
 // ─── Shared JSDOM entity decoder ─────────────────────────────────────────────
 
@@ -71,7 +71,7 @@ function extractTimestamp(doc) {
 
 function extractTags(doc) {
   return Array.from(doc.querySelectorAll('span.tag'))
-    .map(el => decodeEntities(el.innerHTML).trim())
+    .map((el) => decodeEntities(el.innerHTML).trim())
     .filter(Boolean);
 }
 
@@ -84,13 +84,15 @@ function detectPostType(doc) {
     b.querySelector('embed[src*=".mp3"]') ||
     b.querySelector('embed[src*=".m4a"]') ||
     b.querySelector('audio')
-  ) return 'audio';
+  )
+    return 'audio';
   if (
     b.querySelector('iframe[src*="youtube"], iframe[src*="vimeo"]') ||
     b.querySelector('embed[type*="video"]') ||
     b.querySelector('embed[src*=".mp4"]') ||
     b.querySelector('embed[src*="mov"]')
-  ) return 'video';
+  )
+    return 'video';
   if (b.querySelector('img')) return 'photo';
   return 'text'; // refined to 'quote' later if attribution found
 }
@@ -98,9 +100,7 @@ function detectPostType(doc) {
 // ─── Media URL extraction ─────────────────────────────────────────────────────
 
 function extractAudioUrl(doc) {
-  const embed = doc.querySelector(
-    'embed[type*="audio"], embed[src*=".mp3"], embed[src*=".m4a"]'
-  );
+  const embed = doc.querySelector('embed[type*="audio"], embed[src*=".mp3"], embed[src*=".m4a"]');
   if (embed) return (embed.getAttribute('src') || '').replace(/['";\s]+$/, '');
   const audio = doc.querySelector('audio[src]');
   if (audio) return audio.getAttribute('src') || '';
@@ -126,7 +126,7 @@ function extractVideoTitle(doc) {
 /** Returns array of media basenames from all <img> elements (local only). */
 function extractAllImageFilenames(doc) {
   return Array.from(doc.querySelectorAll('img'))
-    .map(img => {
+    .map((img) => {
       const src = img.getAttribute('src') || '';
       if (src.startsWith('http')) return null; // skip external
       return path.basename(src);
@@ -180,7 +180,7 @@ function htmlToMarkdown(html) {
   // Blockquotes
   h = h.replace(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, content) => {
     const lines = htmlToMarkdown(content).split('\n');
-    return lines.map(l => `> ${l}`).join('\n') + '\n';
+    return lines.map((l) => `> ${l}`).join('\n') + '\n';
   });
   // Links — keep text
   h = h.replace(/<a[^>]*>(.*?)<\/a>/gis, '$1');
@@ -189,7 +189,7 @@ function htmlToMarkdown(html) {
   // Decode entities
   h = decodeEntities(h);
   // Normalise whitespace
-  h = h.replace(/^[ \t]+/gm, '');  // strip leading whitespace from HTML indentation
+  h = h.replace(/^[ \t]+/gm, ''); // strip leading whitespace from HTML indentation
   h = h.replace(/\n{3,}/g, '\n\n');
   return h.trim();
 }
@@ -224,7 +224,7 @@ function findAttributionHtml(doc) {
  */
 function parseAttributionParts(attrHtml) {
   if (!attrHtml) return { workTitle: null, author: '' };
-  const emMatch  = attrHtml.match(/<(?:em|i)>(.*?)<\/(?:em|i)>/i);
+  const emMatch = attrHtml.match(/<(?:em|i)>(.*?)<\/(?:em|i)>/i);
   const quoteMatch = attrHtml.match(/[\u201c"](.*?)[\u201d"]/);
   const clean = decodeEntities(attrHtml.replace(/<[^>]+>/g, '')).replace(/^[—–\s]+/, '');
   const author = clean.split(',')[0].trim();
@@ -287,7 +287,9 @@ function buildTitle(doc, type, relevantText) {
   if (attrHtml) {
     const { workTitle, author } = parseAttributionParts(attrHtml);
     if (workTitle && author) return `\u201c${workTitle}\u201d, ${author}`;
-    const full = decodeEntities(attrHtml.replace(/<[^>]+>/g, '')).replace(/^[—–\s]+/, '').trim();
+    const full = decodeEntities(attrHtml.replace(/<[^>]+>/g, ''))
+      .replace(/^[—–\s]+/, '')
+      .trim();
     if (full && full.length < 120) return full;
     if (author) return author;
   }
@@ -300,7 +302,10 @@ function buildTitle(doc, type, relevantText) {
 
   // 5. Relevant text fallback — strip markdown markers so they don't appear in titles
   if (relevantText) {
-    const flat = relevantText.replace(/[*_#>`]/g, '').replace(/\s+/g, ' ').trim();
+    const flat = relevantText
+      .replace(/[*_#>`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
     const words = flat.split(' ');
     let title = '';
     for (const w of words) {
@@ -337,7 +342,7 @@ function extractContent(doc, type) {
   // text / quote: full body minus footer, media, and h1 (h1 becomes the title field)
   const bodyClone = doc.body.cloneNode(true);
   for (const sel of ['#footer', 'link', 'style', 'img', 'embed', 'iframe', 'h1']) {
-    bodyClone.querySelectorAll(sel).forEach(el => el.remove());
+    bodyClone.querySelectorAll(sel).forEach((el) => el.remove());
   }
   const bodyHtml = bodyClone.innerHTML;
   const md = htmlToMarkdown(bodyHtml);
@@ -348,17 +353,18 @@ function extractContent(doc, type) {
 
 async function migrate() {
   fs.mkdirSync(DEST_CONTENT, { recursive: true });
-  fs.mkdirSync(DEST_MEDIA,   { recursive: true });
+  fs.mkdirSync(DEST_MEDIA, { recursive: true });
 
   // Clean slate
-  const existing = fs.readdirSync(DEST_CONTENT).filter(f => f.endsWith('.md'));
+  const existing = fs.readdirSync(DEST_CONTENT).filter((f) => f.endsWith('.md'));
   console.log(`Deleting ${existing.length} existing entries…`);
   for (const f of existing) fs.unlinkSync(path.join(DEST_CONTENT, f));
 
-  const htmlFiles = fs.readdirSync(SOURCE_POSTS).filter(f => f.endsWith('.html'));
+  const htmlFiles = fs.readdirSync(SOURCE_POSTS).filter((f) => f.endsWith('.html'));
   console.log(`Found ${htmlFiles.length} posts to migrate.\n`);
 
-  let processed = 0, errors = 0;
+  let processed = 0,
+    errors = 0;
 
   for (const filename of htmlFiles) {
     try {
@@ -367,8 +373,8 @@ async function migrate() {
       const { document: doc } = new JSDOM(rawHtml).window;
 
       const publishedAt = extractTimestamp(doc);
-      const tags        = extractTags(doc);
-      let   type        = detectPostType(doc);
+      const tags = extractTags(doc);
+      let type = detectPostType(doc);
 
       // ── Media ──────────────────────────────────────────────────────────
       let imageUrl = null;
@@ -412,16 +418,15 @@ async function migrate() {
       // ── Markdown body ──────────────────────────────────────────────────
       let mdBody = bodyMarkdown;
       if (type === 'photo' && galleryImages.length > 1) {
-        const gallery = galleryImages.map(img => `![](/${img})`).join('\n\n');
+        const gallery = galleryImages.map((img) => `![](/${img})`).join('\n\n');
         mdBody = bodyMarkdown.trim() ? `${gallery}\n\n${bodyMarkdown}` : gallery;
       }
 
       // ── Frontmatter ────────────────────────────────────────────────────
       // Truncate title to schema max (300 chars) at a word boundary
       const rawTitle = (title || 'Untitled').trim();
-      const safeTitle = rawTitle.length <= 280
-        ? rawTitle
-        : rawTitle.substring(0, 280).replace(/\s+\S*$/, '') + '…';
+      const safeTitle =
+        rawTitle.length <= 280 ? rawTitle : rawTitle.substring(0, 280).replace(/\s+\S*$/, '') + '…';
       const frontmatter = {
         title: safeTitle,
         type,
@@ -430,10 +435,10 @@ async function migrate() {
         draft: false,
         locale: 'en',
       };
-      if (source)   frontmatter.source    = source;
-      if (type === 'photo'  && imageUrl) frontmatter.image    = imageUrl;
-      if (type === 'audio'  && imageUrl) frontmatter.audioUrl = imageUrl;
-      if (type === 'video'  && imageUrl) frontmatter.videoUrl = imageUrl;
+      if (source) frontmatter.source = source;
+      if (type === 'photo' && imageUrl) frontmatter.image = imageUrl;
+      if (type === 'audio' && imageUrl) frontmatter.audioUrl = imageUrl;
+      if (type === 'video' && imageUrl) frontmatter.videoUrl = imageUrl;
 
       // js-yaml handles URLs and special characters safely (Bug 5 fix)
       const yamlStr = yaml.dump(frontmatter, {
@@ -444,11 +449,7 @@ async function migrate() {
       });
 
       const fileContent = `---\n${yamlStr}---\n\n${mdBody.trim()}\n`;
-      fs.writeFileSync(
-        path.join(DEST_CONTENT, `${postId}.md`),
-        fileContent,
-        'utf-8'
-      );
+      fs.writeFileSync(path.join(DEST_CONTENT, `${postId}.md`), fileContent, 'utf-8');
       processed++;
       if (processed % 100 === 0) console.log(`  ${processed}/${htmlFiles.length}…`);
     } catch (err) {
@@ -460,7 +461,7 @@ async function migrate() {
   console.log(`\nDone! Processed: ${processed}, Errors: ${errors}`);
 }
 
-migrate().catch(err => {
+migrate().catch((err) => {
   console.error('Fatal:', err);
   process.exit(1);
 });

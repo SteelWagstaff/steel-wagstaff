@@ -1,4 +1,16 @@
-import { useState, useId, useCallback, useRef, useEffect, Children, isValidElement, cloneElement, type ReactNode, type ReactElement, type KeyboardEvent } from 'react';
+import {
+  useState,
+  useId,
+  useCallback,
+  useRef,
+  useEffect,
+  Children,
+  isValidElement,
+  cloneElement,
+  type ReactNode,
+  type ReactElement,
+  type KeyboardEvent,
+} from 'react';
 import { cn } from '@/lib/cn';
 import { ChevronDown } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -59,7 +71,7 @@ export function VerticalTabs({
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const activeTabId = isControlled ? value : internalValue;
-  const activeTabData = tabs.find(t => t.id === activeTabId);
+  const activeTabData = tabs.find((t) => t.id === activeTabId);
   const ActiveIcon = activeTabData?.icon;
 
   // Close dropdown with exit animation
@@ -72,13 +84,16 @@ export function VerticalTabs({
     }, 200); // Match animation duration
   }, [isDropdownOpen, isClosing]);
 
-  const handleTabChange = useCallback((id: string) => {
-    if (!isControlled) {
-      setInternalValue(id);
-    }
-    onChange?.(id);
-    closeDropdown();
-  }, [isControlled, onChange, closeDropdown]);
+  const handleTabChange = useCallback(
+    (id: string) => {
+      if (!isControlled) {
+        setInternalValue(id);
+      }
+      onChange?.(id);
+      closeDropdown();
+    },
+    [isControlled, onChange, closeDropdown]
+  );
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -112,92 +127,100 @@ export function VerticalTabs({
       setFocusedIndex(-1);
     } else {
       // Set initial focus to active tab
-      const activeIndex = tabs.findIndex(t => t.id === activeTabId);
+      const activeIndex = tabs.findIndex((t) => t.id === activeTabId);
       setFocusedIndex(activeIndex >= 0 ? activeIndex : 0);
     }
   }, [isDropdownOpen, tabs, activeTabId]);
 
-  const handleDropdownKeyDown = useCallback((e: KeyboardEvent<HTMLButtonElement | HTMLDivElement>) => {
-    if (!isDropdownOpen) {
-      if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        setIsDropdownOpen(true);
-      }
-      return;
-    }
-
-    switch (e.key) {
-      case 'ArrowDown':
-        e.preventDefault();
-        setFocusedIndex(prev => (prev < tabs.length - 1 ? prev + 1 : 0));
-        break;
-      case 'ArrowUp':
-        e.preventDefault();
-        setFocusedIndex(prev => (prev > 0 ? prev - 1 : tabs.length - 1));
-        break;
-      case 'Home':
-        e.preventDefault();
-        setFocusedIndex(0);
-        break;
-      case 'End':
-        e.preventDefault();
-        setFocusedIndex(tabs.length - 1);
-        break;
-      case 'Enter':
-      case ' ':
-        e.preventDefault();
-        if (focusedIndex >= 0 && tabs[focusedIndex]) {
-          handleTabChange(tabs[focusedIndex].id);
-          triggerRef.current?.focus();
+  const handleDropdownKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLButtonElement | HTMLDivElement>) => {
+      if (!isDropdownOpen) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          setIsDropdownOpen(true);
         }
-        break;
-      case 'Tab':
-        closeDropdown();
-        break;
-    }
-  }, [isDropdownOpen, tabs, focusedIndex, handleTabChange, closeDropdown]);
-
-  const handleDesktopKeyDown = useCallback((e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    let newIndex: number;
-
-    switch (e.key) {
-      case 'ArrowUp':
-        e.preventDefault();
-        newIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
-        break;
-      case 'ArrowDown':
-        e.preventDefault();
-        newIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
-        break;
-      case 'Home':
-        e.preventDefault();
-        newIndex = 0;
-        break;
-      case 'End':
-        e.preventDefault();
-        newIndex = tabs.length - 1;
-        break;
-      default:
         return;
-    }
-
-    const newTab = tabs[newIndex];
-    if (newTab) {
-      if (!isControlled) {
-        setInternalValue(newTab.id);
       }
-      onChange?.(newTab.id);
-      // Focus the new tab button
-      const tabButton = document.getElementById(`vtab-${generatedId}-${newTab.id}`);
-      tabButton?.focus();
-    }
-  }, [tabs, generatedId, isControlled, onChange]);
+
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          setFocusedIndex((prev) => (prev < tabs.length - 1 ? prev + 1 : 0));
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          setFocusedIndex((prev) => (prev > 0 ? prev - 1 : tabs.length - 1));
+          break;
+        case 'Home':
+          e.preventDefault();
+          setFocusedIndex(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          setFocusedIndex(tabs.length - 1);
+          break;
+        case 'Enter':
+        case ' ':
+          e.preventDefault();
+          if (focusedIndex >= 0 && tabs[focusedIndex]) {
+            handleTabChange(tabs[focusedIndex].id);
+            triggerRef.current?.focus();
+          }
+          break;
+        case 'Tab':
+          closeDropdown();
+          break;
+      }
+    },
+    [isDropdownOpen, tabs, focusedIndex, handleTabChange, closeDropdown]
+  );
+
+  const handleDesktopKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+      let newIndex: number;
+
+      switch (e.key) {
+        case 'ArrowUp':
+          e.preventDefault();
+          newIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
+          break;
+        case 'ArrowDown':
+          e.preventDefault();
+          newIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
+          break;
+        case 'Home':
+          e.preventDefault();
+          newIndex = 0;
+          break;
+        case 'End':
+          e.preventDefault();
+          newIndex = tabs.length - 1;
+          break;
+        default:
+          return;
+      }
+
+      const newTab = tabs[newIndex];
+      if (newTab) {
+        if (!isControlled) {
+          setInternalValue(newTab.id);
+        }
+        onChange?.(newTab.id);
+        // Focus the new tab button
+        const tabButton = document.getElementById(`vtab-${generatedId}-${newTab.id}`);
+        tabButton?.focus();
+      }
+    },
+    [tabs, generatedId, isControlled, onChange]
+  );
 
   // Process children to add visibility control - render only once
   const contentPanels = Children.map(children, (child) => {
     if (!isValidElement(child)) return null;
 
-    const tabContentId = (child.props as Record<string, unknown>)?.['data-tab-content'] as string | undefined;
+    const tabContentId = (child.props as Record<string, unknown>)?.['data-tab-content'] as
+      | string
+      | undefined;
     if (!tabContentId) return child;
 
     const isActive = tabContentId === activeTabId;
@@ -287,9 +310,7 @@ export function VerticalTabs({
             className={cn(
               'w-10 h-10 rounded-xl shrink-0 flex items-center justify-center',
               'transition-all duration-200',
-              isActive
-                ? 'bg-brand-100 dark:bg-brand-900/40'
-                : 'bg-secondary'
+              isActive ? 'bg-brand-100 dark:bg-brand-900/40' : 'bg-secondary'
             )}
           >
             <div
@@ -304,13 +325,11 @@ export function VerticalTabs({
         )}
 
         {/* Label & Description */}
-        <div className="flex-1 min-w-0 py-0.5">
+        <div className="min-w-0 flex-1 py-0.5">
           <span
             className={cn(
               'block font-medium transition-colors duration-150',
-              isActive
-                ? 'text-foreground'
-                : 'text-foreground-secondary group-hover:text-foreground'
+              isActive ? 'text-foreground' : 'text-foreground-secondary group-hover:text-foreground'
             )}
           >
             {tab.label}
@@ -333,9 +352,7 @@ export function VerticalTabs({
         <div
           className={cn(
             'w-1 rounded-full transition-all duration-200 shrink-0',
-            isActive
-              ? 'h-8 bg-brand-500'
-              : 'h-0 group-hover:h-4 group-hover:bg-brand-500/25'
+            isActive ? 'h-8 bg-brand-500' : 'h-0 group-hover:h-4 group-hover:bg-brand-500/25'
           )}
         />
       </button>
@@ -345,7 +362,7 @@ export function VerticalTabs({
   return (
     <div className={cn('w-full', className)}>
       {/* Mobile: Custom Dropdown (hidden on lg+) */}
-      <div className="lg:hidden mb-[var(--space-heading-gap)]" ref={dropdownRef}>
+      <div className="mb-[var(--space-heading-gap)] lg:hidden" ref={dropdownRef}>
         <div className="relative">
           {/* Trigger Button */}
           <button
@@ -366,14 +383,12 @@ export function VerticalTabs({
             )}
           >
             {ActiveIcon && (
-              <ActiveIcon className="h-5 w-5 text-brand-500 shrink-0" strokeWidth={2} />
+              <ActiveIcon className="text-brand-500 h-5 w-5 shrink-0" strokeWidth={2} />
             )}
-            <div className="flex-1 min-w-0 text-left">
-              <span className="font-semibold text-foreground block">
-                {activeTabData?.label}
-              </span>
+            <div className="min-w-0 flex-1 text-left">
+              <span className="text-foreground block font-semibold">{activeTabData?.label}</span>
               {activeTabData?.description && (
-                <span className="text-foreground-muted text-xs truncate block">
+                <span className="text-foreground-muted block truncate text-xs">
                   {activeTabData.description}
                 </span>
               )}
@@ -391,11 +406,7 @@ export function VerticalTabs({
           {(isDropdownOpen || isClosing) && mobileVariant === 'dropdown' && (
             <>
               {/* Backdrop - click to close */}
-              <div
-                className="fixed inset-0 z-40"
-                onClick={closeDropdown}
-                aria-hidden="true"
-              />
+              <div className="fixed inset-0 z-40" onClick={closeDropdown} aria-hidden="true" />
               {/* Panel */}
               <div
                 id={`vtab-dropdown-${generatedId}`}
@@ -441,15 +452,15 @@ export function VerticalTabs({
               )}
             >
               {/* Drag Handle */}
-              <div className="sticky top-0 flex justify-center py-3 bg-background z-10">
-                <div className="w-10 h-1 rounded-full bg-border" />
+              <div className="bg-background sticky top-0 z-10 flex justify-center py-3">
+                <div className="bg-border h-1 w-10 rounded-full" />
               </div>
               {/* Header */}
               <div className="px-4 pb-2">
-                <h3 className="text-sm font-medium text-foreground-muted">Select Tab</h3>
+                <h3 className="text-foreground-muted text-sm font-medium">Select Tab</h3>
               </div>
               {/* Options */}
-              <div className="px-2 pb-4 flex flex-col gap-1">
+              <div className="flex flex-col gap-1 px-2 pb-4">
                 {tabs.map((tab, index) => renderMobileOption(tab, index, true))}
               </div>
             </div>
@@ -461,7 +472,7 @@ export function VerticalTabs({
       <div className="grid grid-cols-1 lg:grid-cols-12 lg:gap-[var(--space-stack-lg)]">
         {/* Desktop Tab List Sidebar (hidden on mobile) */}
         <div
-          className="hidden lg:flex lg:col-span-4 flex-col gap-1"
+          className="hidden flex-col gap-1 lg:col-span-4 lg:flex"
           role="tablist"
           aria-orientation="vertical"
           aria-label="Vertical tabs"
@@ -511,10 +522,7 @@ export function VerticalTabs({
                   {tab.label}
                 </span>
                 {tab.description && (
-                  <span className={cn(
-                    'text-foreground-muted mt-1 text-sm',
-                    Icon ? 'pl-7' : ''
-                  )}>
+                  <span className={cn('text-foreground-muted mt-1 text-sm', Icon ? 'pl-7' : '')}>
                     {tab.description}
                   </span>
                 )}
@@ -524,9 +532,7 @@ export function VerticalTabs({
         </div>
 
         {/* Content Area - single render, works for both mobile and desktop */}
-        <div className="col-span-1 lg:col-span-8">
-          {contentPanels}
-        </div>
+        <div className="col-span-1 lg:col-span-8">{contentPanels}</div>
       </div>
     </div>
   );

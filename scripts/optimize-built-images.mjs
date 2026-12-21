@@ -9,11 +9,13 @@ const optimizedBlogRoot = path.join(root, 'public', '_optimized-images', 'blog-m
 
 async function getHtmlFiles(directory) {
   const entries = await fs.readdir(directory, { withFileTypes: true });
-  const files = await Promise.all(entries.map(async (entry) => {
-    const entryPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) return getHtmlFiles(entryPath);
-    return entry.name.endsWith('.html') ? [entryPath] : [];
-  }));
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const entryPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) return getHtmlFiles(entryPath);
+      return entry.name.endsWith('.html') ? [entryPath] : [];
+    })
+  );
 
   return files.flat(1);
 }
@@ -36,14 +38,16 @@ async function getImageUrls(fileName) {
   const originalPath = path.join(publicBlogRoot, fileName);
   const optimizedPath = path.join(optimizedBlogRoot, fileName);
   const hasOriginal = await imageExists(originalPath);
-  const hasOptimized = await Promise.all([640, 1280].map(async (width) => {
-    const basePath = path.join(optimizedBlogRoot, `${parsed.name}-${width}`);
-    return {
-      width,
-      avif: await imageExists(`${basePath}.avif`),
-      webp: await imageExists(`${basePath}.webp`),
-    };
-  }));
+  const hasOptimized = await Promise.all(
+    [640, 1280].map(async (width) => {
+      const basePath = path.join(optimizedBlogRoot, `${parsed.name}-${width}`);
+      return {
+        width,
+        avif: await imageExists(`${basePath}.avif`),
+        webp: await imageExists(`${basePath}.webp`),
+      };
+    })
+  );
 
   if (!hasOriginal || !hasOptimized.some(({ avif, webp }) => avif || webp)) return null;
 
@@ -52,7 +56,10 @@ async function getImageUrls(fileName) {
   const sources = ['avif', 'webp'].flatMap((format) => {
     const entries = hasOptimized
       .filter((output) => output[format])
-      .map(({ width }) => `/_optimized-images/blog-media/${encodePathSegment(`${parsed.name}-${width}.${format}`)} ${width}w`)
+      .map(
+        ({ width }) =>
+          `/_optimized-images/blog-media/${encodePathSegment(`${parsed.name}-${width}.${format}`)} ${width}w`
+      )
       .join(', ');
 
     return entries ? [`<source type="image/${format}" srcset="${entries}" sizes="100vw">`] : [];
@@ -78,19 +85,22 @@ async function rewriteFile(filePath) {
 
     const rewrittenTag = tag.replace(
       sourceMatch[0],
-      `src=${quote}${imageUrls.originalUrl}${quote}`,
+      `src=${quote}${imageUrls.originalUrl}${quote}`
     );
     const picture = `<picture>${imageUrls.sources.join('')}\n${rewrittenTag}\n</picture>`;
     html = `${html.slice(0, match.index)}${picture}${html.slice(match.index + tag.length)}`;
     imageCount += 1;
   }
 
-  html = html.replace(/\bhref=(['"])\.\/images\/([^'"?#]+)(?:[?#][^'" ]*)?\1/gi, (match, quote, fileName) => {
-    const originalPath = path.join(publicBlogRoot, fileName);
-    if (!existsSync(originalPath)) return match;
-    linkCount += 1;
-    return `href=${quote}/blog-media/${encodePathSegment(fileName)}${quote}`;
-  });
+  html = html.replace(
+    /\bhref=(['"])\.\/images\/([^'"?#]+)(?:[?#][^'" ]*)?\1/gi,
+    (match, quote, fileName) => {
+      const originalPath = path.join(publicBlogRoot, fileName);
+      if (!existsSync(originalPath)) return match;
+      linkCount += 1;
+      return `href=${quote}/blog-media/${encodePathSegment(fileName)}${quote}`;
+    }
+  );
 
   if (imageCount || linkCount) await fs.writeFile(filePath, html);
   return { imageCount, linkCount };

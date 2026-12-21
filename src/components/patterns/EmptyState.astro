@@ -33,17 +33,15 @@ const {
 ---
 
 <div class={cn('flex flex-col items-center justify-center text-center py-12 px-4', className)}>
-  <div class="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center text-foreground-muted mb-4">
+  <div
+    class="bg-secondary text-foreground-muted mb-4 flex h-12 w-12 items-center justify-center rounded-xl"
+  >
     <Icon name={icon} size="lg" />
   </div>
-  <h3 class="text-base font-semibold text-foreground mb-1">{title}</h3>
-  {description && (
-    <p class="text-sm text-foreground-muted max-w-sm mb-4">{description}</p>
-  )}
-  {actionLabel && (
-    <Button variant="secondary" size="sm" href={actionHref}>
-      {actionLabel}
-    </Button>
-  )}
+  <h3 class="text-foreground mb-1 text-base font-semibold">{title}</h3>
+  {description && <p class="text-foreground-muted mb-4 max-w-sm text-sm">{description}</p>}
+  {actionLabel && <Button variant="secondary" size="sm" href={actionHref}>
+    {actionLabel}
+  </Button>}
   <slot />
 </div>

@@ -33,7 +33,9 @@ function getMdFiles(directory) {
   if (!fs.existsSync(directory)) return [];
   return fs
     .readdirSync(directory, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx')))
+    .filter(
+      (entry) => entry.isFile() && (entry.name.endsWith('.md') || entry.name.endsWith('.mdx'))
+    )
     .map((entry) => path.join(directory, entry.name));
 }
 
@@ -70,7 +72,11 @@ function extractImage(inner) {
     const srcMatch = m[1].match(/\bsrc="([^"]+)"/i);
     const altMatch = m[1].match(/\balt="([^"]*)"/i);
     if (srcMatch) {
-      return { alt: altMatch ? altMatch[1] : '', src: fixMalformedUrl(srcMatch[1]), trailingText: m[2].trim() };
+      return {
+        alt: altMatch ? altMatch[1] : '',
+        src: fixMalformedUrl(srcMatch[1]),
+        trailingText: m[2].trim(),
+      };
     }
   }
 
@@ -125,8 +131,12 @@ function main() {
   }
 
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
-  console.log(`${dryRun ? 'Would convert' : 'Converted'} shortcodes in ${report.changedFiles} files.`);
-  console.log(`Converted ${report.converted.length} shortcodes to <figure>; ${report.skippedNoImage.length} left untouched (no image reference).`);
+  console.log(
+    `${dryRun ? 'Would convert' : 'Converted'} shortcodes in ${report.changedFiles} files.`
+  );
+  console.log(
+    `Converted ${report.converted.length} shortcodes to <figure>; ${report.skippedNoImage.length} left untouched (no image reference).`
+  );
   console.log(`Report written to ${path.relative(projectRoot, reportPath)}`);
 }
 

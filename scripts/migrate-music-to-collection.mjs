@@ -19,7 +19,7 @@ if (!fs.existsSync(targetDir)) {
   fs.mkdirSync(targetDir, { recursive: true });
 }
 
-const files = fs.readdirSync(sourceDir).filter(f => f.endsWith('.md'));
+const files = fs.readdirSync(sourceDir).filter((f) => f.endsWith('.md'));
 console.log(`📦 Found ${files.length} music playlists to migrate\n`);
 
 let migratedCount = 0;
@@ -44,14 +44,17 @@ files.forEach((filename, index) => {
 
     // Parse YAML frontmatter (simple parser)
     const frontmatter = {};
-    frontmatterStr.split('\n').forEach(line => {
+    frontmatterStr.split('\n').forEach((line) => {
       const colonIndex = line.indexOf(':');
       if (colonIndex > 0) {
         const key = line.substring(0, colonIndex).trim();
         let value = line.substring(colonIndex + 1).trim();
 
         // Remove quotes if present
-        if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        if (
+          (value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))
+        ) {
           value = value.slice(1, -1);
         }
 
@@ -83,7 +86,10 @@ files.forEach((filename, index) => {
     const author = 'steel';
 
     // Generate description from body (remove Spotify link)
-    let description = body.trim().replace(/https:\/\/open\.spotify\.com\/[^\s)]+/g, '').trim();
+    let description = body
+      .trim()
+      .replace(/https:\/\/open\.spotify\.com\/[^\s)]+/g, '')
+      .trim();
     if (description.length > 500) {
       description = description.slice(0, 500);
     }
@@ -103,10 +109,12 @@ files.forEach((filename, index) => {
       `author: ${author}`,
       spotifyUrl ? `spotifyUrl: "${spotifyUrl}"` : '',
       spotifyEmbedId ? `spotifyEmbedId: "${spotifyEmbedId}"` : '',
-      `tags: [${tags.map(t => `"${t}"`).join(', ')}]`,
+      `tags: [${tags.map((t) => `"${t}"`).join(', ')}]`,
       `draft: false`,
       `locale: en`,
-    ].filter(Boolean).join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     const newContent = `---\n${newFrontmatter}\n---\n\n${description}\n`;
 

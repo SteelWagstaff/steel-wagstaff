@@ -13,24 +13,27 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 
 ## Recent Updates
 
-
 ### Tag System Improvements
+
 - **Tag Consolidation**: Consolidated to 48 unique tags in blog (60% reduction). Niche single-use tags merged into broader categories.
 - **Tag Standardization**: Unified tag casing and naming conventions (Title Case throughout)
 
 ### UX & Design Enhancements
+
 - **Homepage Standardization**: Applied consistent responsive paragraph styling across "Who I am", "What I do", and contact sections
-- **Blog Filter Enhancement**: 
+- **Blog Filter Enhancement**:
   - Added tag frequency counting to filter dropdown
   - Implemented frequency-based sorting (highest to lowest usage)
   - Dropdown now displays counts inline: `{tag} ({count})`
 - **Global Draft Filtering**: Enforced consistent draft post exclusion across all 13 collection pages (enforced in dev and production equally)
 
 ### Music & Content Creation
+
 - **Playlist Template System**: Created reusable template for "What I've Been Listening To" monthly playlists
 - **Spotify Integration**: Each playlist includes Spotify embed URL and embed ID for direct player integration
 
 ### Image Performance
+
 - **Pre-Deploy Optimization**: Homepage, shared profile, and Commonplace images are optimized with Sharp when image sources change
 - **Modern Formats**: Generates responsive AVIF and WebP variants at 640px and 1280px widths, with original images retained as fallbacks
 - **Responsive Delivery**: Images use `<picture>` sources, responsive `sizes`, lazy loading, and prioritized loading for the homepage profile image
@@ -115,10 +118,10 @@ Create markdown files in `src/content/blog/en/`:
 
 ```markdown
 ---
-title: "Post Title"
-description: "SEO description"
+title: 'Post Title'
+description: 'SEO description'
 publishedAt: 2026-04-28
-tags: ["tag1", "tag2"]
+tags: ['tag1', 'tag2']
 ---
 
 Your content here...
@@ -127,7 +130,6 @@ Your content here...
 ---
 
 ## Deployment
-
 
 ### Cloudflare Pages
 
@@ -150,12 +152,12 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ```css
 :root {
-  --brand-50:  oklch(97.5% 0.02 45);  /* lightest tint */
+  --brand-50: oklch(97.5% 0.02 45); /* lightest tint */
   --brand-100: oklch(94.8% 0.04 45);
   --brand-200: oklch(87.5% 0.08 45);
   --brand-300: oklch(77.8% 0.14 45);
   --brand-400: oklch(68.5% 0.19 40);
-  --brand-500: oklch(62.5% 0.22 38);  /* primary brand color */
+  --brand-500: oklch(62.5% 0.22 38); /* primary brand color */
   --brand-600: oklch(53.2% 0.19 38);
   --brand-700: oklch(45.5% 0.16 38);
   --brand-800: oklch(37.2% 0.13 38);
@@ -210,13 +212,13 @@ To opt out of dark mode, remove the `.dark { ... }` block from your theme file.
 
 Foreground tokens are documented with their contrast ratios inline. When customizing, maintain these minimums:
 
-| Token | Minimum ratio | Standard |
-|-------|:---:|:---:|
-| `--foreground` | 7:1 | WCAG AAA |
-| `--foreground-secondary` | 7:1 | WCAG AAA |
-| `--foreground-muted` | 4.5:1 | WCAG AA |
-| `--foreground-subtle` | 4.5:1 | WCAG AA |
-| Status `-foreground` tokens | 4.5:1 | WCAG AA (on their `-light` bg) |
+| Token                       | Minimum ratio |            Standard            |
+| --------------------------- | :-----------: | :----------------------------: |
+| `--foreground`              |      7:1      |            WCAG AAA            |
+| `--foreground-secondary`    |      7:1      |            WCAG AAA            |
+| `--foreground-muted`        |     4.5:1     |            WCAG AA             |
+| `--foreground-subtle`       |     4.5:1     |            WCAG AA             |
+| Status `-foreground` tokens |     4.5:1     | WCAG AA (on their `-light` bg) |
 
 ### Using Design Tokens
 
@@ -245,96 +247,96 @@ Astro Rocket includes 57 components across 7 categories. All UI components use [
 
 #### Form (`ui/form/`)
 
-| Component | Description |
-|-----------|-------------|
-| Button | Interactive button with primary, secondary, outline, ghost, destructive variants and loading state |
-| Input | Text input with label, hint, and error states |
-| Textarea | Multi-line text input |
-| Select | Dropdown selection |
-| Checkbox | Boolean toggle with indeterminate state |
-| Radio | Single selection from group |
-| Switch | Toggle switch input |
+| Component | Description                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Button    | Interactive button with primary, secondary, outline, ghost, destructive variants and loading state |
+| Input     | Text input with label, hint, and error states                                                      |
+| Textarea  | Multi-line text input                                                                              |
+| Select    | Dropdown selection                                                                                 |
+| Checkbox  | Boolean toggle with indeterminate state                                                            |
+| Radio     | Single selection from group                                                                        |
+| Switch    | Toggle switch input                                                                                |
 
 #### Data Display (`ui/data-display/`)
 
-| Component | Description |
-|-----------|-------------|
-| Card | Content container with variant, padding, and hover options |
-| Badge | Status labels and tags with contextual variants |
-| Avatar | User images with fallback |
-| AvatarGroup | Grouped avatar display with overlap |
-| Table | Styled data table |
-| Pagination | Page navigation controls |
-| Progress | Progress bar indicator |
-| Skeleton | Loading placeholders |
+| Component   | Description                                                |
+| ----------- | ---------------------------------------------------------- |
+| Card        | Content container with variant, padding, and hover options |
+| Badge       | Status labels and tags with contextual variants            |
+| Avatar      | User images with fallback                                  |
+| AvatarGroup | Grouped avatar display with overlap                        |
+| Table       | Styled data table                                          |
+| Pagination  | Page navigation controls                                   |
+| Progress    | Progress bar indicator                                     |
+| Skeleton    | Loading placeholders                                       |
 
 #### Feedback (`ui/feedback/`)
 
-| Component | Description |
-|-----------|-------------|
-| Alert | Contextual feedback messages (info, success, warning, error) |
-| Toast | Temporary notification messages |
-| Tooltip | Hover tooltips with positioning |
+| Component | Description                                                  |
+| --------- | ------------------------------------------------------------ |
+| Alert     | Contextual feedback messages (info, success, warning, error) |
+| Toast     | Temporary notification messages                              |
+| Tooltip   | Hover tooltips with positioning                              |
 
 #### Overlay (`ui/overlay/`)
 
-| Component | Description |
-|-----------|-------------|
-| Dialog | Modal overlay |
-| Dropdown | Menu with trigger |
-| Tabs | Horizontal tabbed content panels |
-| VerticalTabs | Vertical tab navigation |
-| Accordion | Collapsible content sections |
+| Component    | Description                      |
+| ------------ | -------------------------------- |
+| Dialog       | Modal overlay                    |
+| Dropdown     | Menu with trigger                |
+| Tabs         | Horizontal tabbed content panels |
+| VerticalTabs | Vertical tab navigation          |
+| Accordion    | Collapsible content sections     |
 
 #### Layout (`ui/layout/`)
 
-| Component | Description |
-|-----------|-------------|
+| Component | Description                     |
+| --------- | ------------------------------- |
 | Separator | Visual divider between sections |
 
 #### Primitives (`ui/primitives/`)
 
-| Component | Description |
-|-----------|-------------|
-| Icon | Unified icon component (Astro + React) powered by Iconify. Supports all [Lucide](https://lucide.dev) icons (`lucide:*`) and all [Simple Icons](https://simpleicons.org) brand icons (`simple-icons:*`). Includes shorthand names for common social and brand icons. Five size variants: `xs`, `sm`, `md`, `lg`, `xl`. |
+| Component | Description                                                                                                                                                                                                                                                                                                           |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Icon      | Unified icon component (Astro + React) powered by Iconify. Supports all [Lucide](https://lucide.dev) icons (`lucide:*`) and all [Simple Icons](https://simpleicons.org) brand icons (`simple-icons:*`). Includes shorthand names for common social and brand icons. Five size variants: `xs`, `sm`, `md`, `lg`, `xl`. |
 
 #### Content (`ui/content/`)
 
-| Component | Description |
-|-----------|-------------|
+| Component | Description                     |
+| --------- | ------------------------------- |
 | CodeBlock | Syntax-highlighted code display |
 
 #### Marketing (`ui/marketing/`)
 
-| Component | Description |
-|-----------|-------------|
-| Logo | Auto-generated monogram badge — renders the first letter of `siteConfig.name` on the active brand color. Five sizes: `sm`, `md`, `lg`, `xl`, `2xl`. No logo file required. |
-| CTA | Call-to-action sections with slot-based composition |
-| NpmCopyButton | NPM install command with copy-to-clipboard |
-| SocialProof | Testimonial and trust indicator cards |
-| TerminalDemo | Animated terminal demonstration (React) |
+| Component     | Description                                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logo          | Auto-generated monogram badge — renders the first letter of `siteConfig.name` on the active brand color. Five sizes: `sm`, `md`, `lg`, `xl`, `2xl`. No logo file required. |
+| CTA           | Call-to-action sections with slot-based composition                                                                                                                        |
+| NpmCopyButton | NPM install command with copy-to-clipboard                                                                                                                                 |
+| SocialProof   | Testimonial and trust indicator cards                                                                                                                                      |
+| TerminalDemo  | Animated terminal demonstration (React)                                                                                                                                    |
 
 ### Pattern Components (7)
 
-| Component | Description |
-|-----------|-------------|
-| ContactForm | Complete contact form with validation |
-| NewsletterForm | Email subscription form |
-| FormField | Reusable form field wrapper |
-| SearchInput | Search input with icon |
-| PasswordInput | Password input with visibility toggle |
-| StatCard | Statistics display card |
-| EmptyState | Empty state placeholder with icon and action |
+| Component      | Description                                  |
+| -------------- | -------------------------------------------- |
+| ContactForm    | Complete contact form with validation        |
+| NewsletterForm | Email subscription form                      |
+| FormField      | Reusable form field wrapper                  |
+| SearchInput    | Search input with icon                       |
+| PasswordInput  | Password input with visibility toggle        |
+| StatCard       | Statistics display card                      |
+| EmptyState     | Empty state placeholder with icon and action |
 
 ### Other Categories
 
-| Category | Count | Components |
-|----------|-------|------------|
-| Hero | 1 | Hero section with centered/split layouts, grid pattern, and typing effect |
-| Layout | 6 | Header (with scroll progress bar), Footer, ThemeToggle, ThemeSelector, ThemeSelectorDropdown, Analytics |
-| Blog | 4 | ArticleHero, BlogCard, ShareButtons, RelatedPosts |
-| Landing | 5 | Credibility, LighthouseScores, TechStack, FeatureTabs, and more |
-| SEO | 3 | SEO, JsonLd, Breadcrumbs |
+| Category | Count | Components                                                                                              |
+| -------- | ----- | ------------------------------------------------------------------------------------------------------- |
+| Hero     | 1     | Hero section with centered/split layouts, grid pattern, and typing effect                               |
+| Layout   | 6     | Header (with scroll progress bar), Footer, ThemeToggle, ThemeSelector, ThemeSelectorDropdown, Analytics |
+| Blog     | 4     | ArticleHero, BlogCard, ShareButtons, RelatedPosts                                                       |
+| Landing  | 5     | Credibility, LighthouseScores, TechStack, FeatureTabs, and more                                         |
+| SEO      | 3     | SEO, JsonLd, Breadcrumbs                                                                                |
 
 ### Usage Example
 
@@ -384,11 +386,11 @@ Create posts in `src/content/blog/[locale]/`:
 
 ```markdown
 ---
-title: "Your Post Title"
-description: "Brief description for SEO"
+title: 'Your Post Title'
+description: 'Brief description for SEO'
 publishedAt: 2026-01-30
-author: "Author Name"
-tags: ["astro", "tutorial"]
+author: 'Author Name'
+tags: ['astro', 'tutorial']
 locale: en
 ---
 
@@ -429,10 +431,7 @@ import SEO from '@/components/seo/SEO.astro';
 ---
 
 <head>
-  <SEO
-    title="Page Title"
-    description="Page description"
-  />
+  <SEO title="Page Title" description="Page description" />
 </head>
 ```
 
@@ -556,9 +555,9 @@ The floating header changes its appearance as the user scrolls. When the page is
 
 A thin 2px brand-coloured bar on the header edge that grows from left to right as the user scrolls, showing reading progress at a glance. Enable it with two props on the `<Header>` component:
 
-| Prop | Type | Default | What it does |
-|------|------|:-------:|--------------|
-| `showScrollProgress` | `boolean` | `false` | Renders the progress bar |
+| Prop                     | Type                  |  Default   | What it does                          |
+| ------------------------ | --------------------- | :--------: | ------------------------------------- |
+| `showScrollProgress`     | `boolean`             |  `false`   | Renders the progress bar              |
 | `scrollProgressPosition` | `'top'` \| `'bottom'` | `'bottom'` | Edge of the header where the bar sits |
 
 The bar is enabled by default on three page types: the **homepage** (above the floating header), the **blog index**, and **individual blog posts** (both below the solid bar header). Use `scrollProgressPosition="top"` on a floating capsule header and `'bottom'` on a solid bar header. The bar colour always matches `--color-brand-500` and updates instantly when the visitor switches themes.
@@ -571,21 +570,21 @@ Cards throughout the site lift slightly on hover (`-translate-y-1`) and gain a s
 
 The full animation library is defined in `src/styles/global.css`. These classes are used by components throughout the site:
 
-| Class | What it does |
-|-------|-------------|
-| `animate-fade-in` | Fades an element from transparent to visible (0.5s ease-out) |
-| `animate-slide-up` | Slides an element up from 12px below while fading in (0.5s ease-out) |
-| `animate-slide-down` | Slides an element down from 12px above while fading in (0.5s ease-out) |
-| `animate-dropdown-in` | Slides and scales a dropdown menu into view (0.2s spring) |
-| `animate-dropdown-out` | Collapses a dropdown menu out of view (0.15s) |
-| `animate-sheet-up` | Slides a bottom sheet up from off-screen (0.25s spring) |
-| `animate-menu-down` | Slides the mobile navigation drawer open (0.25s spring) |
-| `animate-tab-enter` | Crossfades tab panel content when switching tabs |
-| `animate-toast-in` | Slides a toast notification in from the right (350ms spring) |
-| `animate-tooltip-in` | Fades and scales a tooltip into view |
-| `animate-pulse` | Breathing pulse for skeleton loading states |
-| `animate-spin` | Continuous rotation for loading spinners |
-| `animate-shake` | Brief shake for error feedback (400ms) |
+| Class                  | What it does                                                           |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `animate-fade-in`      | Fades an element from transparent to visible (0.5s ease-out)           |
+| `animate-slide-up`     | Slides an element up from 12px below while fading in (0.5s ease-out)   |
+| `animate-slide-down`   | Slides an element down from 12px above while fading in (0.5s ease-out) |
+| `animate-dropdown-in`  | Slides and scales a dropdown menu into view (0.2s spring)              |
+| `animate-dropdown-out` | Collapses a dropdown menu out of view (0.15s)                          |
+| `animate-sheet-up`     | Slides a bottom sheet up from off-screen (0.25s spring)                |
+| `animate-menu-down`    | Slides the mobile navigation drawer open (0.25s spring)                |
+| `animate-tab-enter`    | Crossfades tab panel content when switching tabs                       |
+| `animate-toast-in`     | Slides a toast notification in from the right (350ms spring)           |
+| `animate-tooltip-in`   | Fades and scales a tooltip into view                                   |
+| `animate-pulse`        | Breathing pulse for skeleton loading states                            |
+| `animate-spin`         | Continuous rotation for loading spinners                               |
+| `animate-shake`        | Brief shake for error feedback (400ms)                                 |
 
 Animation delay utilities (`.delay-0` through `.delay-5`, in 50ms steps) let you stagger multiple elements into view.
 

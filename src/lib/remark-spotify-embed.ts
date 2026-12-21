@@ -58,7 +58,9 @@ export function remarkSpotifyEmbed() {
       });
 
       if (replacementCount > 0) {
-        console.log(`✅ Remark Spotify Embed: Replaced ${replacementCount} Spotify URL(s) with embeds`);
+        console.log(
+          `✅ Remark Spotify Embed: Replaced ${replacementCount} Spotify URL(s) with embeds`
+        );
       }
     } catch (e) {
       console.error('Error in remark-spotify-embed plugin:', e);

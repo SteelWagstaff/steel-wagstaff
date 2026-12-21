@@ -15,7 +15,7 @@ async function validateBlogFrontmatter() {
     invalid_date: [],
     missing_locale: [],
     non_array_tags: [],
-    other: []
+    other: [],
   };
 
   let valid = 0;
@@ -72,7 +72,7 @@ async function validateBlogFrontmatter() {
       valid++;
     } else {
       console.log(`❌ ${path.basename(filepath)}`);
-      errors.forEach(e => console.log(`   ⚠️  ${e}`));
+      errors.forEach((e) => console.log(`   ⚠️  ${e}`));
     }
   }
 
@@ -84,32 +84,32 @@ async function validateBlogFrontmatter() {
 
   if (issues.missing_title.length > 0) {
     console.log(`\n🔴 Missing title (${issues.missing_title.length}):`);
-    issues.missing_title.forEach(f => console.log(`   ${path.basename(f)}`));
+    issues.missing_title.forEach((f) => console.log(`   ${path.basename(f)}`));
   }
 
   if (issues.missing_publishedAt.length > 0) {
     console.log(`\n🔴 Missing publishedAt (${issues.missing_publishedAt.length}):`);
-    issues.missing_publishedAt.forEach(f => console.log(`   ${path.basename(f)}`));
+    issues.missing_publishedAt.forEach((f) => console.log(`   ${path.basename(f)}`));
   }
 
   if (issues.invalid_date.length > 0) {
     console.log(`\n🟡 Invalid date format (${issues.invalid_date.length}):`);
-    issues.invalid_date.forEach(f => console.log(`   ${path.basename(f)}`));
+    issues.invalid_date.forEach((f) => console.log(`   ${path.basename(f)}`));
   }
 
   if (issues.missing_locale.length > 0) {
     console.log(`\n🔴 Missing locale (${issues.missing_locale.length}):`);
-    issues.missing_locale.forEach(f => console.log(`   ${path.basename(f)}`));
+    issues.missing_locale.forEach((f) => console.log(`   ${path.basename(f)}`));
   }
 
   if (issues.non_array_tags.length > 0) {
     console.log(`\n🟡 Tags not in array format (${issues.non_array_tags.length}):`);
-    issues.non_array_tags.forEach(f => console.log(`   ${path.basename(f)}`));
+    issues.non_array_tags.forEach((f) => console.log(`   ${path.basename(f)}`));
   }
 
   if (issues.other.length > 0) {
     console.log(`\n🔴 Other issues (${issues.other.length}):`);
-    issues.other.forEach(f => console.log(`   ${f}`));
+    issues.other.forEach((f) => console.log(`   ${f}`));
   }
 }
 

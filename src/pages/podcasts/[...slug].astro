@@ -39,9 +39,12 @@ if (episode.data.podcast === 'Off the Chain') {
 >
   <article class="mx-auto max-w-3xl px-6 py-12">
     <!-- Header -->
-    <header class="mb-12 border-b border-border pb-8">
+    <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">
-        <a href={backLink} class="text-sm text-foreground-muted hover:text-foreground transition-colors">
+        <a
+          href={backLink}
+          class="text-foreground-muted hover:text-foreground text-sm transition-colors"
+        >
           ← Back to {backText}
         </a>
 
@@ -51,25 +54,21 @@ if (episode.data.podcast === 'Off the Chain') {
               {episode.data.podcast}
             </Badge>
           </a>
-          {episode.data.episode && (
-            <span class="text-sm text-foreground-muted">
-              Episode {episode.data.episode}
-            </span>
-          )}
+          {episode.data.episode && <span class="text-foreground-muted text-sm">
+            Episode {episode.data.episode}
+          </span>}
         </div>
 
-        <h1 class="font-display text-4xl md:text-5xl font-bold text-foreground">
+        <h1 class="font-display text-foreground text-4xl font-bold md:text-5xl">
           {episode.data.title}
         </h1>
 
-        {episode.data.description && (
-          <p class="text-lg text-foreground-muted">
-            {episode.data.description}
-          </p>
-        )}
+        {episode.data.description && <p class="text-foreground-muted text-lg">
+          {episode.data.description}
+        </p>}
 
         <div class="flex flex-wrap items-center gap-4 pt-4">
-          <time class="text-sm text-foreground-muted">
+          <time class="text-foreground-muted text-sm">
             {new Intl.DateTimeFormat('en-US', {
               year: 'numeric',
               month: 'long',
@@ -77,47 +76,38 @@ if (episode.data.podcast === 'Off the Chain') {
             }).format(episode.data.publishedAt)}
           </time>
 
-          {episode.data.duration && (
-            <span class="text-sm text-foreground-muted flex items-center gap-1">
-              <Icon name="clock" size="sm" />
-              {episode.data.duration}
-            </span>
-          )}
+          {episode.data.duration && <span
+            class="text-foreground-muted flex items-center gap-1 text-sm"
+          >
+            <Icon name="clock" size="sm" />
+            {episode.data.duration}
+          </span>}
 
-          {episode.data.tags?.length > 0 && (
-            <div class="flex flex-wrap gap-2">
-              {episode.data.tags.map((tag) => (
-                <a href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}>
-                  <Badge variant="subtle" size="sm">
-                    {tag}
-                  </Badge>
-                </a>
-              ))}
-            </div>
-          )}
+          {episode.data.tags?.length > 0 && <div class="flex flex-wrap gap-2">
+            {episode.data.tags.map((tag) => <a
+              href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}
+            >
+              <Badge variant="subtle" size="sm">
+                {tag}
+              </Badge>
+            </a>)}
+          </div>}
         </div>
       </div>
     </header>
 
     <!-- Audio Player -->
-    {episode.data.audioUrl && (
-      <div class="mb-12">
-        <Card>
-          <audio
-            controls
-            class="w-full"
-            preload="metadata"
-            style="accent-color: rgb(59, 130, 246);"
-          >
-            <source src={episode.data.audioUrl} type="audio/mpeg" />
-            Your browser does not support the audio element.
-          </audio>
-        </Card>
-      </div>
-    )}
+    {episode.data.audioUrl && <div class="mb-12">
+      <Card>
+        <audio controls class="w-full" preload="metadata" style="accent-color: rgb(59, 130, 246)">
+          <source src={episode.data.audioUrl} type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+      </Card>
+    </div>}
 
     <!-- Content -->
-    <div class="prose prose-sm max-w-none dark:prose-invert">
+    <div class="prose prose-sm dark:prose-invert max-w-none">
       <Content />
     </div>
   </article>

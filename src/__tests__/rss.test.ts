@@ -176,8 +176,7 @@ describe('RSS items', () => {
       url: 'https://example.com',
       name: 'Steel Wagstaff',
     });
-    const count = (category: string) =>
-      items.filter((item) => item.category === category).length;
+    const count = (category: string) => items.filter((item) => item.category === category).length;
 
     expect(items).toHaveLength(MAX_RSS_ITEMS);
     expect(count('Commonplace')).toBe(MAX_RSS_COMMONPLACE_ITEMS);

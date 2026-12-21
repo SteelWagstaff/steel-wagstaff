@@ -14,7 +14,7 @@ console.log('🔧 Tumblr Import Quality Repair\n');
 // HTML entity decoder - handles all common entities
 const decodeHtmlEntities = (text) => {
   if (!text) return '';
-  
+
   const entities = {
     '&amp;': '&',
     '&lt;': '<',
@@ -112,20 +112,23 @@ const generateDescription = (content, quoteText) => {
 const parseFrontmatter = (fmStr) => {
   const fm = {};
   const lines = fmStr.split('\n');
-  
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const colonIndex = line.indexOf(':');
-    
+
     if (colonIndex > 0) {
       const key = line.substring(0, colonIndex).trim();
       let value = line.substring(colonIndex + 1).trim();
-      
+
       // Handle quoted values
-      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
         value = value.slice(1, -1);
       }
-      
+
       // Handle arrays
       if (value.startsWith('[') && value.endsWith(']')) {
         try {
@@ -138,14 +141,14 @@ const parseFrontmatter = (fmStr) => {
       }
     }
   }
-  
+
   return fm;
 };
 
 // Serialize frontmatter
 const serializeFrontmatter = (fm) => {
   const lines = [];
-  
+
   Object.entries(fm).forEach(([key, value]) => {
     if (Array.isArray(value)) {
       lines.push(`${key}: ${JSON.stringify(value)}`);
@@ -157,7 +160,7 @@ const serializeFrontmatter = (fm) => {
       lines.push(`${key}: ${value}`);
     }
   });
-  
+
   return lines.join('\n');
 };
 
@@ -179,9 +182,20 @@ const repairPost = (filename, filePath) => {
     const changes = [];
 
     // 1. Decode HTML entities in all fields
-    const fieldsToClean = ['quote_text', 'quote_source', 'photo_alt', 'title', 'description', 'content'];
-    fieldsToClean.forEach(field => {
-      if (fm[field] && typeof fm[field] === 'string' && /&[a-z]+;|&#\d+;|&#x[a-f0-9]+;/i.test(fm[field])) {
+    const fieldsToClean = [
+      'quote_text',
+      'quote_source',
+      'photo_alt',
+      'title',
+      'description',
+      'content',
+    ];
+    fieldsToClean.forEach((field) => {
+      if (
+        fm[field] &&
+        typeof fm[field] === 'string' &&
+        /&[a-z]+;|&#\d+;|&#x[a-f0-9]+;/i.test(fm[field])
+      ) {
         const original = fm[field];
         fm[field] = decodeHtmlEntities(fm[field]);
         if (fm[field] !== original) {
@@ -232,7 +246,7 @@ const repairPost = (filename, filePath) => {
 };
 
 // Main processing
-const files = fs.readdirSync(sourceDir).filter(f => f.endsWith('.md'));
+const files = fs.readdirSync(sourceDir).filter((f) => f.endsWith('.md'));
 console.log(`📦 Processing ${files.length} Tumblr posts\n`);
 
 let stats = {
@@ -251,7 +265,7 @@ files.forEach((filename, idx) => {
 
   if (result.status === 'repaired') {
     stats.repaired++;
-    result.changes.forEach(change => {
+    result.changes.forEach((change) => {
       stats.changeTypes[change] = (stats.changeTypes[change] || 0) + 1;
     });
 
@@ -273,8 +287,12 @@ console.log('\n');
 console.log('✅ Repair Complete!\n');
 console.log('📊 Repair Statistics:');
 console.log(`   Total posts processed: ${stats.total}`);
-console.log(`   Repaired: ${stats.repaired} (${((stats.repaired / stats.total) * 100).toFixed(1)}%)`);
-console.log(`   Already clean: ${stats.clean} (${((stats.clean / stats.total) * 100).toFixed(1)}%)`);
+console.log(
+  `   Repaired: ${stats.repaired} (${((stats.repaired / stats.total) * 100).toFixed(1)}%)`
+);
+console.log(
+  `   Already clean: ${stats.clean} (${((stats.clean / stats.total) * 100).toFixed(1)}%)`
+);
 console.log(`   Errors: ${stats.errors} (${((stats.errors / stats.total) * 100).toFixed(1)}%)`);
 
 console.log('\n📝 Changes Applied:');

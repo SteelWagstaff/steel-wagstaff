@@ -26,35 +26,14 @@ const {
   data-success-message={successMessage}
 >
   <!-- Name + Email side by side on sm+ -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <Input
-      label="Name"
-      name="name"
-      type="text"
-      required
-      autocomplete="name"
-    />
-    <Input
-      label="Email"
-      name="email"
-      type="email"
-      required
-      autocomplete="email"
-    />
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <Input label="Name" name="name" type="text" required autocomplete="name" />
+    <Input label="Email" name="email" type="email" required autocomplete="email" />
   </div>
 
-  <Input
-    label="Subject"
-    name="subject"
-    type="text"
-  />
+  <Input label="Subject" name="subject" type="text" />
 
-  <Textarea
-    label="Message"
-    name="message"
-    required
-    rows={5}
-  />
+  <Textarea label="Message" name="message" required rows={5} />
 
   <!-- Honeypot field for spam protection -->
   <div class="hidden" aria-hidden="true">

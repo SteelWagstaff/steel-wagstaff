@@ -30,7 +30,7 @@ const MISSING_FILES = {
   '7207509598_0799cc8074_o.jpg': null,
   'Rakosi_radio.jpg': null,
   'back_of_dress.jpg': null,
-  '4707219428_d8f336f73b_b.jpg': null
+  '4707219428_d8f336f73b_b.jpg': null,
 };
 
 // Read URLs from file
@@ -71,7 +71,7 @@ for (const [filename, providedUrl] of Object.entries(MISSING_FILES)) {
   try {
     const cmd = `curl -s -o "${filepath}" "${url}"`;
     execSync(cmd);
-    
+
     if (fs.existsSync(filepath)) {
       const stats = fs.statSync(filepath);
       results.push(`✅ ${filename} (${(stats.size / 1024).toFixed(1)}KB)`);
@@ -87,11 +87,11 @@ for (const [filename, providedUrl] of Object.entries(MISSING_FILES)) {
 console.log('='.repeat(70));
 console.log('DOWNLOAD RESULTS');
 console.log('='.repeat(70));
-results.forEach(r => console.log(r));
+results.forEach((r) => console.log(r));
 console.log('='.repeat(70));
 console.log(`\n✨ Downloaded: ${downloaded}/${Object.keys(MISSING_FILES).length} files`);
 
 if (notFound.length > 0) {
   console.log(`\n⚠️  Still missing (${notFound.length}):`);
-  notFound.forEach(f => console.log(`   - ${f}`));
+  notFound.forEach((f) => console.log(`   - ${f}`));
 }

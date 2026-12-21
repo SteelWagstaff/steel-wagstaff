@@ -10,38 +10,57 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
   description="Curious human trying to do good things for good reasons."
   image="/og-default.svg"
   includePersonSchema={true}
->  
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+>
+  <section class="bg-background border-border relative z-10 border-t py-[var(--space-section-md)]">
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid gap-12 lg:grid-cols-2">
         <!-- Left Column: About Text -->
-        <div class="flex flex-col justify-center is-visible" data-reveal="">
-          <div class="flex flex-col gap-6 mb-6">
-            <span class="inline-flex items-center font-medium border transition-colors [&>svg]:shrink-0 [&>svg]:h-3 [&>svg]:w-3 bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 text-sm sm:text-xs py-1 gap-1.5 rounded-full shadow-sm px-3.5 sm:px-3 self-start">
+        <div class="is-visible flex flex-col justify-center" data-reveal="">
+          <div class="mb-6 flex flex-col gap-6">
+            <span
+              class="bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 inline-flex items-center gap-1.5 self-start rounded-full border px-3.5 py-1 text-sm font-medium shadow-sm transition-colors sm:px-3 sm:text-xs [&>svg]:h-3 [&>svg]:w-3 [&>svg]:shrink-0"
+            >
               Who I am
             </span>
-            <h1 class="font-display text-4xl md:text-5xl font-bold text-foreground">
+            <h1 class="font-display text-foreground text-4xl font-bold md:text-5xl">
               Steel Wagstaff<br />
               <span class="text-brand-500 text-3xl md:text-4xl">radically open maker</span>
             </h1>
           </div>
-          <div class="space-y-4 text-lg text-foreground-muted leading-relaxed">
-            <p>I'm an inveterately curious person trying to do good things for good reasons. I enjoy collaborating with diverse groups of people to address social problems without violence or domination. I try to ground my actions in generosity, mutual aid, and compassion.</p>
-            <p>We are all many selves, with overlapping, shifting interests, affinities, and affections. Some of my deepest, most enduring commitments include being a father, partner, and friend; reading and sharing poems (especially the work of <a href="https://theobjectivists.org/" class="text-brand-500 hover:underline">the Objectivists</a>); appreciating public libraries, international films, pub trivia, and music; and playing pickup soccer and basketball.</p>
+          <div class="text-foreground-muted space-y-4 text-lg leading-relaxed">
+            <p>
+              I'm an inveterately curious person trying to do good things for good reasons. I enjoy
+              collaborating with diverse groups of people to address social problems without
+              violence or domination. I try to ground my actions in generosity, mutual aid, and
+              compassion.
+            </p>
+            <p>
+              We are all many selves, with overlapping, shifting interests, affinities, and
+              affections. Some of my deepest, most enduring commitments include being a father,
+              partner, and friend; reading and sharing poems (especially the work of
+              <a href="https://theobjectivists.org/" class="text-brand-500 hover:underline"
+                >the Objectivists</a
+              >); appreciating public libraries, international films, pub trivia, and music; and
+              playing pickup soccer and basketball.
+            </p>
           </div>
         </div>
 
         <!-- Right Column: Profile Image -->
-        <div class="flex items-center justify-center is-visible" data-reveal="true" data-reveal-delay="1">
-          <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-brand-500/20">
-              <OptimizedImage
-                src="/steel_wagstaff.jpg" 
-                alt="Steel Wagstaff" 
-                class="w-full h-full object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                loading="eager"
-                fetchpriority="high"
-              />
+        <div
+          class="is-visible flex items-center justify-center"
+          data-reveal="true"
+          data-reveal-delay="1"
+        >
+          <div class="border-brand-500/20 overflow-hidden rounded-2xl border-4 shadow-xl">
+            <OptimizedImage
+              src="/steel_wagstaff.jpg"
+              alt="Steel Wagstaff"
+              class="h-full w-full object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              loading="eager"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </div>
@@ -49,49 +68,65 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
   </section>
 
   <!-- About Section -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+  <section
+    class="bg-background-secondary border-border relative z-10 border-t py-[var(--space-section-md)]"
+  >
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid gap-12 lg:grid-cols-2">
         <!-- Left Column: Profile Image -->
-        <div class="flex items-center justify-center is-visible" data-reveal>
-          <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-brand-500/20">
+        <div class="is-visible flex items-center justify-center" data-reveal>
+          <div class="border-brand-500/20 overflow-hidden rounded-2xl border-4 shadow-xl">
             <OptimizedImage
-              src="/pb_team.jpg" 
-              alt="the Pressbooks Team" 
-              class="w-full h-full object-cover"
+              src="/pb_team.jpg"
+              alt="the Pressbooks Team"
+              class="h-full w-full object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
         </div>
 
         <!-- Right Column: What I do -->
-        <div class="flex flex-col justify-center is-visible" data-reveal data-reveal-delay="1">
-        <div class="flex flex-col gap-6 mb-6">
-          <span class="inline-flex items-center font-medium border transition-colors [&>svg]:shrink-0 [&>svg]:h-3 [&>svg]:w-3 bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 text-sm sm:text-xs py-1 gap-1.5 rounded-full shadow-sm px-3.5 sm:px-3 self-start">
+        <div class="is-visible flex flex-col justify-center" data-reveal data-reveal-delay="1">
+          <div class="mb-6 flex flex-col gap-6">
+            <span
+              class="bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 inline-flex items-center gap-1.5 self-start rounded-full border px-3.5 py-1 text-sm font-medium shadow-sm transition-colors sm:px-3 sm:text-xs [&>svg]:h-3 [&>svg]:w-3 [&>svg]:shrink-0"
+            >
               My work
             </span>
-          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
-            What I do
-          </h2>
-        </div>  
-          <div class="space-y-4 text-lg text-foreground-muted leading-relaxed">
+            <h2 class="font-display text-foreground mb-6 text-3xl font-bold md:text-4xl">
+              What I do
+            </h2>
+          </div>
+          <div class="text-foreground-muted space-y-4 text-lg leading-relaxed">
             <p>
-              For nearly eight years, I worked as the product manager and customer experience lead for <a href="https://pressbooks.com" class="text-brand-500 hover:underline">Pressbooks</a>, 
-              a small Canadian company that makes open-source book publishing software.</p>
-              <p>I have also taught writing and literature to college students and incarcerated men, 
-              served as a faculty consultant and instructional designer at a large public university, built websites, worked as a land surveyor, cared for and tutored children, and worked as a cashier in a toy store.
+              For nearly eight years, I worked as the product manager and customer experience lead
+              for
+              <a href="https://pressbooks.com" class="text-brand-500 hover:underline">Pressbooks</a
+              >, a small Canadian company that makes open-source book publishing software.
+            </p>
+            <p>
+              I have also taught writing and literature to college students and incarcerated men,
+              served as a faculty consultant and instructional designer at a large public
+              university, built websites, worked as a land surveyor, cared for and tutored children,
+              and worked as a cashier in a toy store.
             </p>
             <p>Learn more about my professional work on GitHub or LinkedIn.</p>
             <div class="flex gap-4">
-            <a href="https://github.com/steelwagstaff" class="inline-flex items-center gap-2 text-brand-500 hover:text-brand-600 font-semibold transition-colors">
-              <Icon name="github" size="md" />
-              GitHub
-            </a>
-            <a href="https://linkedin.com/in/steel-wagstaff" class="inline-flex items-center gap-2 text-brand-500 hover:text-brand-600 font-semibold transition-colors">
-              <Icon name="linkedin" size="md" />
-              LinkedIn
-            </a>
-          </div>
+              <a
+                href="https://github.com/steelwagstaff"
+                class="text-brand-500 hover:text-brand-600 inline-flex items-center gap-2 font-semibold transition-colors"
+              >
+                <Icon name="github" size="md" />
+                GitHub
+              </a>
+              <a
+                href="https://linkedin.com/in/steel-wagstaff"
+                class="text-brand-500 hover:text-brand-600 inline-flex items-center gap-2 font-semibold transition-colors"
+              >
+                <Icon name="linkedin" size="md" />
+                LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -99,70 +134,102 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
   </section>
 
   <!-- Content Areas -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+  <section class="bg-background border-border relative z-10 border-t py-[var(--space-section-md)]">
     <div class="mx-auto max-w-5xl px-6">
-      <div class="flex flex-col items-center gap-4 text-center mb-12" data-reveal>
-          <span class="inline-flex items-center font-medium border transition-colors [&>svg]:shrink-0 [&>svg]:h-3 [&>svg]:w-3 bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 text-sm sm:text-xs py-1 gap-1.5 rounded-full shadow-sm px-3.5 sm:px-3">
-              Things I've Made
-            </span>
-          <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+      <div class="mb-12 flex flex-col items-center gap-4 text-center" data-reveal>
+        <span
+          class="bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-sm font-medium shadow-sm transition-colors sm:px-3 sm:text-xs [&>svg]:h-3 [&>svg]:w-3 [&>svg]:shrink-0"
+        >
+          Things I've Made
+        </span>
+        <h2 class="font-display text-foreground text-3xl font-bold md:text-4xl">
           Explore past projects
-          </h2>
-          <p class="text-lg text-foreground-muted max-w-2xl">
-          I love DIY projects and learning to make new things. Some of these creative projects are presented here, sorted into a few categories.
+        </h2>
+        <p class="text-foreground-muted max-w-2xl text-lg">
+          I love DIY projects and learning to make new things. Some of these creative projects are
+          presented here, sorted into a few categories.
         </p>
-        </div>  
-        
+      </div>
+
       <div class="grid gap-6 md:grid-cols-3" data-reveal data-reveal-delay="1">
         <!-- Radio + Podcasts -->
-        <a href="/radio-podcasts" class="block rounded-xl transition-all duration-200 ease-out bg-card border border-brand-500/30 shadow-lg hover:shadow-xl hover:border-brand-500/70 p-6 group">
-          <div class="flex flex-col h-full">
-            <div class="mb-4 w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500">
+        <a
+          href="/radio-podcasts"
+          class="bg-card border-brand-500/30 hover:border-brand-500/70 group block rounded-xl border p-6 shadow-lg transition-all duration-200 ease-out hover:shadow-xl"
+        >
+          <div class="flex h-full flex-col">
+            <div
+              class="from-brand-500/20 to-brand-500/5 text-brand-500 mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br"
+            >
               <Icon name="music" size="md" />
             </div>
-            <h3 class="text-xl font-semibold text-foreground mb-2 group-hover:text-brand-500 transition-colors">
+            <h3
+              class="text-foreground group-hover:text-brand-500 mb-2 text-xl font-semibold transition-colors"
+            >
               Radio + Podcasts
             </h3>
-            <p class="text-foreground-muted flex-1 mb-4">
-              Playlists, mixtapes, college radio shows, and episodes from two podcasts I made in grad school.
+            <p class="text-foreground-muted mb-4 flex-1">
+              Playlists, mixtapes, college radio shows, and episodes from two podcasts I made in
+              grad school.
             </p>
-            <span class="text-sm text-brand-500 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+            <span
+              class="text-brand-500 inline-flex items-center gap-1 text-sm font-semibold transition-transform group-hover:translate-x-1"
+            >
               Explore <Icon name="arrow-right" size="sm" />
             </span>
           </div>
         </a>
 
         <!-- Writing + Storytelling -->
-        <a href="/writing-storytelling" class="block rounded-xl transition-all duration-200 ease-out bg-card border border-brand-500/30 shadow-lg hover:shadow-xl hover:border-brand-500/70 p-6 group">
-          <div class="flex flex-col h-full">
-            <div class="mb-4 w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500">
+        <a
+          href="/writing-storytelling"
+          class="bg-card border-brand-500/30 hover:border-brand-500/70 group block rounded-xl border p-6 shadow-lg transition-all duration-200 ease-out hover:shadow-xl"
+        >
+          <div class="flex h-full flex-col">
+            <div
+              class="from-brand-500/20 to-brand-500/5 text-brand-500 mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br"
+            >
               <Icon name="book-open" size="md" />
             </div>
-            <h3 class="text-xl font-semibold text-foreground mb-2 group-hover:text-brand-500 transition-colors">
+            <h3
+              class="text-foreground group-hover:text-brand-500 mb-2 text-xl font-semibold transition-colors"
+            >
               Writing + Storytelling
             </h3>
-            <p class="text-foreground-muted flex-1 mb-4">
+            <p class="text-foreground-muted mb-4 flex-1">
               Stories, essays, and reflections on poetry, open education, and other sundry topics.
             </p>
-            <span class="text-sm text-brand-500 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+            <span
+              class="text-brand-500 inline-flex items-center gap-1 text-sm font-semibold transition-transform group-hover:translate-x-1"
+            >
               Explore <Icon name="arrow-right" size="sm" />
             </span>
           </div>
         </a>
 
         <!-- The Commonplace -->
-        <a href="/commonplace" class="block rounded-xl transition-all duration-200 ease-out bg-card border border-accent/30 shadow-lg hover:shadow-xl hover:border-accent/70 p-6 group">
-          <div class="flex flex-col h-full">
-            <div class="mb-4 w-12 h-12 rounded-xl bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center text-accent">
+        <a
+          href="/commonplace"
+          class="bg-card border-accent/30 hover:border-accent/70 group block rounded-xl border p-6 shadow-lg transition-all duration-200 ease-out hover:shadow-xl"
+        >
+          <div class="flex h-full flex-col">
+            <div
+              class="from-accent/20 to-accent/5 text-accent mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br"
+            >
               <Icon name="bookmark" size="md" />
             </div>
-            <h3 class="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">
+            <h3
+              class="text-foreground group-hover:text-accent mb-2 text-xl font-semibold transition-colors"
+            >
               The Commonplace
             </h3>
-            <p class="text-foreground-muted flex-1 mb-4">
-              A digital commonplace book filled with words, images, videos, and songs worth remembering.
+            <p class="text-foreground-muted mb-4 flex-1">
+              A digital commonplace book filled with words, images, videos, and songs worth
+              remembering.
             </p>
-            <span class="text-sm text-accent font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+            <span
+              class="text-accent inline-flex items-center gap-1 text-sm font-semibold transition-transform group-hover:translate-x-1"
+            >
               Explore <Icon name="arrow-right" size="sm" />
             </span>
           </div>
@@ -172,33 +239,57 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
   </section>
 
   <!-- Contact Section -->
-  <section class="relative z-10 py-[var(--space-section-md)] bg-background border-t border-border">
+  <section class="bg-background border-border relative z-10 border-t py-[var(--space-section-md)]">
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid gap-12 lg:grid-cols-2">
         <!-- Left Column: About Text -->
-        <div class="flex flex-col justify-center is-visible" data-reveal="">
-          <div class="flex flex-col gap-6 mb-6">
-            <span class="inline-flex items-center font-medium border transition-colors [&>svg]:shrink-0 [&>svg]:h-3 [&>svg]:w-3 bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 text-sm sm:text-xs py-1 gap-1.5 rounded-full shadow-sm px-3.5 sm:px-3 self-start">
+        <div class="is-visible flex flex-col justify-center" data-reveal="">
+          <div class="mb-6 flex flex-col gap-6">
+            <span
+              class="bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400 inline-flex items-center gap-1.5 self-start rounded-full border px-3.5 py-1 text-sm font-medium shadow-sm transition-colors sm:px-3 sm:text-xs [&>svg]:h-3 [&>svg]:w-3 [&>svg]:shrink-0"
+            >
               Let's talk
             </span>
-             <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
+            <h2 class="font-display text-foreground mb-6 text-3xl font-bold md:text-4xl">
               Only connect!
             </h2>
           </div>
-        <div class="space-y-4 text-lg text-foreground-muted leading-relaxed">
-          <p>I make my home in <em>kalapuya iliʔi</em> (Eugene, Oregon) with <a href="https://teaching.uoregon.edu/about/tep-staff-directory#:~:text=in%20the%20UK.-,Laurel%20Bastian,-Associate%20Director" class="text-brand-500 hover:underline">Laurel Bastian</a>, our son, a small dog, and three chickens.</p>
-          <p>My most precious resource is my attention. I'm trying direct my attention and actions towards the things I love most. I am always happy to meet other people with similar orientations.</p>
-          <p>If you want to discuss poetry, educational publishing, open-source software, climate restoration, worker cooperatives or other forms of anarcho-syndicalism, non-violent social justice actions, developing "third spaces", socially engaged Buddhism, local or natural history, or just want to say hello, feel free to contact me. If you do, please use your own words. I'm only interested in friendships with other humans, not bots or agents.</p>
-        </div>
+          <div class="text-foreground-muted space-y-4 text-lg leading-relaxed">
+            <p>
+              I make my home in <em>kalapuya iliʔi</em> (Eugene, Oregon) with
+              <a
+                href="https://teaching.uoregon.edu/about/tep-staff-directory#:~:text=in%20the%20UK.-,Laurel%20Bastian,-Associate%20Director"
+                class="text-brand-500 hover:underline"
+                >Laurel Bastian</a
+              >, our son, a small dog, and three chickens.
+            </p>
+            <p>
+              My most precious resource is my attention. I'm trying direct my attention and actions
+              towards the things I love most. I am always happy to meet other people with similar
+              orientations.
+            </p>
+            <p>
+              If you want to discuss poetry, educational publishing, open-source software, climate
+              restoration, worker cooperatives or other forms of anarcho-syndicalism, non-violent
+              social justice actions, developing "third spaces", socially engaged Buddhism, local or
+              natural history, or just want to say hello, feel free to contact me. If you do, please
+              use your own words. I'm only interested in friendships with other humans, not bots or
+              agents.
+            </p>
+          </div>
         </div>
 
         <!-- Right Column: Flower Image -->
-        <div class="flex items-center justify-center is-visible" data-reveal="true" data-reveal-delay="1">
-          <div class="rounded-2xl overflow-hidden shadow-xl border-4 border-brand-500/20">
+        <div
+          class="is-visible flex items-center justify-center"
+          data-reveal="true"
+          data-reveal-delay="1"
+        >
+          <div class="border-brand-500/20 overflow-hidden rounded-2xl border-4 shadow-xl">
             <OptimizedImage
-              src="/spring_camas.jpg" 
-              alt="Spring camas" 
-              class="w-full h-full object-cover"
+              src="/spring_camas.jpg"
+              alt="Spring camas"
+              class="h-full w-full object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
@@ -206,6 +297,5 @@ import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
       </div>
     </div>
   </section>
-      <ConnectWithMe />
-
+  <ConnectWithMe />
 </LandingLayout>

@@ -23,13 +23,13 @@ if (!fs.existsSync(targetDir)) {
 const sanitizeYaml = (str) => {
   if (!str) return '';
   return str
-    .replace(/\\/g, '\\\\')      // backslashes first
-    .replace(/"/g, '\\"')         // double quotes
-    .replace(/\n/g, ' ')          // newlines
-    .replace(/\t/g, ' ');         // tabs
+    .replace(/\\/g, '\\\\') // backslashes first
+    .replace(/"/g, '\\"') // double quotes
+    .replace(/\n/g, ' ') // newlines
+    .replace(/\t/g, ' '); // tabs
 };
 
-const files = fs.readdirSync(sourceDir).filter(f => f.endsWith('.md'));
+const files = fs.readdirSync(sourceDir).filter((f) => f.endsWith('.md'));
 console.log(`📦 Found ${files.length} podcast episodes to migrate\n`);
 
 let migratedCount = 0;
@@ -54,14 +54,17 @@ files.forEach((filename, index) => {
 
     // Parse YAML frontmatter (simple parser)
     const frontmatter = {};
-    frontmatterStr.split('\n').forEach(line => {
+    frontmatterStr.split('\n').forEach((line) => {
       const colonIndex = line.indexOf(':');
       if (colonIndex > 0) {
         const key = line.substring(0, colonIndex).trim();
         let value = line.substring(colonIndex + 1).trim();
 
         // Remove quotes if present
-        if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        if (
+          (value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))
+        ) {
           value = value.slice(1, -1);
         }
 
@@ -78,7 +81,7 @@ files.forEach((filename, index) => {
     // Determine podcast name and extract episode number
     let podcast = 'Off the Chain'; // default
     let episode = index + 1;
-    
+
     // Extract episode number from filename (e.g., "episode-1-..." or "episode-10-...")
     const episodeMatch = filename.match(/episode-(\d+)/i);
     if (episodeMatch) {
@@ -112,10 +115,12 @@ files.forEach((filename, index) => {
       `podcast: "${podcast}"`,
       `episode: ${episode}`,
       audioUrl ? `audioUrl: "${audioUrl}"` : '',
-      `tags: [${tags.map(t => `"${t}"`).join(', ')}]`,
+      `tags: [${tags.map((t) => `"${t}"`).join(', ')}]`,
       `draft: false`,
       `locale: en`,
-    ].filter(Boolean).join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     const newContent = `---\n${newFrontmatter}\n---\n\n${sanitizeYaml(description)}\n`;
 

@@ -23,7 +23,7 @@ updates:
         update-types:
           - minor
           - patch
-    
+
     labels:
       - dependencies
       - dependabot

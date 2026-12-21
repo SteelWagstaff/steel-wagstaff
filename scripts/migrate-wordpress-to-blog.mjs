@@ -19,7 +19,7 @@ if (!fs.existsSync(targetDir)) {
   fs.mkdirSync(targetDir, { recursive: true });
 }
 
-const files = fs.readdirSync(sourceDir).filter(f => f.endsWith('.md'));
+const files = fs.readdirSync(sourceDir).filter((f) => f.endsWith('.md'));
 console.log(`📦 Found ${files.length} WordPress posts to migrate\n`);
 
 let migratedCount = 0;
@@ -44,21 +44,24 @@ files.forEach((filename, index) => {
 
     // Parse YAML frontmatter (simple parser)
     const frontmatter = {};
-    frontmatterStr.split('\n').forEach(line => {
+    frontmatterStr.split('\n').forEach((line) => {
       const colonIndex = line.indexOf(':');
       if (colonIndex > 0) {
         const key = line.substring(0, colonIndex).trim();
         let value = line.substring(colonIndex + 1).trim();
 
         // Remove quotes if present
-        if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        if (
+          (value.startsWith('"') && value.endsWith('"')) ||
+          (value.startsWith("'") && value.endsWith("'"))
+        ) {
           value = value.slice(1, -1);
         }
 
         // Handle arrays (simple case: [item1, item2])
         if (value.startsWith('[') && value.endsWith(']')) {
           const arrayStr = value.slice(1, -1);
-          frontmatter[key] = arrayStr.split(',').map(v => v.trim().replace(/^["']|["']$/g, ''));
+          frontmatter[key] = arrayStr.split(',').map((v) => v.trim().replace(/^["']|["']$/g, ''));
         } else {
           frontmatter[key] = value;
         }
@@ -69,18 +72,22 @@ files.forEach((filename, index) => {
     const sanitizeYaml = (str) => {
       if (!str) return '';
       return str
-        .replace(/\\/g, '\\\\')      // backslashes first
-        .replace(/"/g, '\\"')         // double quotes
-        .replace(/\n/g, ' ')          // newlines -> spaces
-        .replace(/\t/g, ' ')          // tabs -> spaces
-        .replace(/\r/g, '');          // carriage returns
+        .replace(/\\/g, '\\\\') // backslashes first
+        .replace(/"/g, '\\"') // double quotes
+        .replace(/\n/g, ' ') // newlines -> spaces
+        .replace(/\t/g, ' ') // tabs -> spaces
+        .replace(/\r/g, ''); // carriage returns
     };
 
     // Extract existing fields
     const title = (frontmatter.title || 'Untitled').toString();
     const date = frontmatter.date || new Date().toISOString().split('T')[0];
     const author = (frontmatter.author || 'steel').toString();
-    const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : (frontmatter.tags ? [frontmatter.tags] : []);
+    const tags = Array.isArray(frontmatter.tags)
+      ? frontmatter.tags
+      : frontmatter.tags
+        ? [frontmatter.tags]
+        : [];
 
     // Generate description from first paragraph of body
     let description = '';
@@ -102,7 +109,7 @@ files.forEach((filename, index) => {
       `description: "${sanitizeYaml(description)}"`,
       `publishedAt: ${date}`,
       `author: ${author}`,
-      `tags: [${tags.map(t => `"${t}"`).join(', ')}]`,
+      `tags: [${tags.map((t) => `"${t}"`).join(', ')}]`,
       `draft: false`,
       `locale: en`,
     ].join('\n');

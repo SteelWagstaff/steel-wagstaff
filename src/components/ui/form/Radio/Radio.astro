@@ -10,7 +10,16 @@ interface Props extends HTMLAttributes<'input'> {
   variant?: 'default' | 'card';
 }
 
-const { label, description, error, variant = 'default', class: className, id, disabled, ...attrs } = Astro.props;
+const {
+  label,
+  description,
+  error,
+  variant = 'default',
+  class: className,
+  id,
+  disabled,
+  ...attrs
+} = Astro.props;
 
 const radioId = id || generateId('radio');
 const isCard = variant === 'card';
@@ -33,7 +42,7 @@ const isCard = variant === 'card';
       )}
     >
       <!-- Radio indicator with checkmark inside -->
-      <div class="relative flex items-center justify-center mt-0.5 shrink-0">
+      <div class="relative mt-0.5 flex shrink-0 items-center justify-center">
         <input
           type="radio"
           id={radioId}
@@ -74,28 +83,20 @@ const isCard = variant === 'card';
       </div>
 
       <!-- Content -->
-      {(label || description) && (
-        <div class="flex-1 grid gap-0.5">
-          {label && (
-            <span class="text-sm font-semibold text-foreground">
-              {label}
-            </span>
-          )}
-          {description && (
-            <span
-              id={`${radioId}-description`}
-              class="text-xs text-foreground-subtle leading-normal"
-            >
-              {description}
-            </span>
-          )}
-        </div>
-      )}
+      {(label || description) && <div class="grid flex-1 gap-0.5">
+        {label && <span class="text-foreground text-sm font-semibold">
+          {label}
+        </span>}
+        {description && <span
+          id={`${radioId}-description`}
+          class="text-foreground-subtle text-xs leading-normal"
+        >
+          {description}
+        </span>}
+      </div>}
     </label>
 
-    {error && (
-      <p class="mt-2 text-sm text-destructive">{error}</p>
-    )}
+    {error && <p class="text-destructive mt-2 text-sm">{error}</p>}
   </div>
 ) : (
   <div class={cn('group', className)}>
@@ -108,7 +109,7 @@ const isCard = variant === 'card';
       )}
     >
       <!-- Custom radio visual -->
-      <div class="relative flex items-center justify-center mt-0.5 shrink-0">
+      <div class="relative mt-0.5 flex shrink-0 items-center justify-center">
         <input
           type="radio"
           id={radioId}
@@ -144,27 +145,19 @@ const isCard = variant === 'card';
       </div>
 
       <!-- Label and description -->
-      {(label || description) && (
-        <div class="grid gap-0.5 leading-tight">
-          {label && (
-            <span class="text-sm font-medium text-foreground">
-              {label}
-            </span>
-          )}
-          {description && (
-            <span
-              id={`${radioId}-description`}
-              class="text-xs text-foreground-subtle leading-normal"
-            >
-              {description}
-            </span>
-          )}
-        </div>
-      )}
+      {(label || description) && <div class="grid gap-0.5 leading-tight">
+        {label && <span class="text-foreground text-sm font-medium">
+          {label}
+        </span>}
+        {description && <span
+          id={`${radioId}-description`}
+          class="text-foreground-subtle text-xs leading-normal"
+        >
+          {description}
+        </span>}
+      </div>}
     </label>
 
-    {error && (
-      <p class="mt-2 text-sm text-destructive pl-[30px]">{error}</p>
-    )}
+    {error && <p class="text-destructive mt-2 pl-[30px] text-sm">{error}</p>}
   </div>
 )}

@@ -27,7 +27,11 @@ function download(url, destPath, redirectsLeft = 5) {
     const client = url.startsWith('https') ? https : http;
     client
       .get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (media-recovery-script)' } }, (res) => {
-        if ([301, 302, 307, 308].includes(res.statusCode) && res.headers.location && redirectsLeft > 0) {
+        if (
+          [301, 302, 307, 308].includes(res.statusCode) &&
+          res.headers.location &&
+          redirectsLeft > 0
+        ) {
           res.resume();
           download(res.headers.location, destPath, redirectsLeft - 1).then(resolve, reject);
           return;
@@ -73,8 +77,12 @@ async function main() {
   }
 
   fs.writeFileSync(resultPath, JSON.stringify({ downloaded, failed }, null, 2));
-  console.log(`\nDownloaded ${downloaded.filter((d) => d.status === 'downloaded').length} new files.`);
-  console.log(`Already present: ${downloaded.filter((d) => d.status === 'already-present').length}`);
+  console.log(
+    `\nDownloaded ${downloaded.filter((d) => d.status === 'downloaded').length} new files.`
+  );
+  console.log(
+    `Already present: ${downloaded.filter((d) => d.status === 'already-present').length}`
+  );
   console.log(`Failed: ${failed.length}`);
   console.log(`Report written to ${path.relative(projectRoot, resultPath)}`);
 }

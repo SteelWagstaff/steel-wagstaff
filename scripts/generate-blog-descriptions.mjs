@@ -30,7 +30,10 @@ function loadEnv() {
       const [key, ...rest] = line.split('=');
       // Real environment variables win over .env
       if (key && rest.length && process.env[key.trim()] === undefined) {
-        process.env[key.trim()] = rest.join('=').trim().replace(/^["']|["']$/g, '');
+        process.env[key.trim()] = rest
+          .join('=')
+          .trim()
+          .replace(/^["']|["']$/g, '');
       }
     }
   } catch {

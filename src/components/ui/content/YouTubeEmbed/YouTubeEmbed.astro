@@ -22,20 +22,19 @@ function extractYouTubeId(rawUrl: string): string | null {
 }
 
 const videoId = extractYouTubeId(url);
-const embedUrl = videoId
-  ? `https://www.youtube-nocookie.com/embed/${videoId}`
-  : null;
+const embedUrl = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : null;
 ---
 
-{embedUrl && (
-  <div class="youtube-embed-container relative w-full overflow-hidden rounded-lg" style="aspect-ratio: 16/9;">
-    <iframe
-      src={embedUrl}
-      title={title}
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-      loading="lazy"
-      class="absolute inset-0 h-full w-full border-0"
-    />
-  </div>
-)}
+{embedUrl && <div
+  class="youtube-embed-container relative w-full overflow-hidden rounded-lg"
+  style="aspect-ratio: 16/9"
+>
+  <iframe
+    src={embedUrl}
+    title={title}
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    loading="lazy"
+    class="absolute inset-0 h-full w-full border-0"
+  />
+</div>}

@@ -13,9 +13,7 @@ export interface CommonplaceCounts {
 }
 
 export function sortCommonplaceEntries(entries: CommonplaceEntry[]): CommonplaceEntry[] {
-  return [...entries].sort(
-    (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
-  );
+  return [...entries].sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
 }
 
 export function getCommonplacePageCount(totalItems: number): number {
@@ -92,7 +90,9 @@ export function getCommonplaceTagLabels(entries: CommonplaceEntry[]): Map<string
   return new Map(
     [...seen].map(([slug, variants]) => [
       slug,
-      [...variants].sort((a, b) => b[1] - a[1] || a[0].toLowerCase().localeCompare(b[0].toLowerCase()))[0][0],
+      [...variants].sort(
+        (a, b) => b[1] - a[1] || a[0].toLowerCase().localeCompare(b[0].toLowerCase())
+      )[0][0],
     ])
   );
 }
@@ -137,25 +137,32 @@ const HTML_ENTITY = /&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g;
 const SAFE_PROTOCOL = /^https?:\/\//i;
 
 const NAMED_ENTITIES: Record<string, string> = {
-  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
-  ndash: '\u2013', mdash: '\u2014', hellip: '\u2026',
-  lsquo: '\u2018', rsquo: '\u2019', ldquo: '\u201c', rdquo: '\u201d',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  ndash: '\u2013',
+  mdash: '\u2014',
+  hellip: '\u2026',
+  lsquo: '\u2018',
+  rsquo: '\u2019',
+  ldquo: '\u201c',
+  rdquo: '\u201d',
 };
 
 const escapeHtml = (value: string): string =>
-  value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function decodeEntities(value: string): string {
   return value.replace(HTML_ENTITY, (match, body: string) => {
     if (body[0] !== '#') return NAMED_ENTITIES[body.toLowerCase()] ?? match;
 
-    const code = body[1]?.toLowerCase() === 'x'
-      ? Number.parseInt(body.slice(2), 16)
-      : Number.parseInt(body.slice(1), 10);
+    const code =
+      body[1]?.toLowerCase() === 'x'
+        ? Number.parseInt(body.slice(2), 16)
+        : Number.parseInt(body.slice(1), 10);
 
     if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return match;
     try {
@@ -175,7 +182,7 @@ function decodeEntities(value: string): string {
  */
 function plainText(value: string): string {
   return decodeEntities(
-    value.replace(TAG, '').replace(TRUNCATED_TAG, '').replace(MARKDOWN_ESCAPE, '$1'),
+    value.replace(TAG, '').replace(TRUNCATED_TAG, '').replace(MARKDOWN_ESCAPE, '$1')
   ).replace(/\s+/g, ' ');
 }
 

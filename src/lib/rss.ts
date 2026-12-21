@@ -80,10 +80,7 @@ function audioEnclosure(url: string | undefined): RssEnclosure | undefined {
   return type ? { url, type } : undefined;
 }
 
-function commonplaceDescription(
-  entry: CollectionEntry<'commonplace'>,
-  siteUrl: string
-): string {
+function commonplaceDescription(entry: CollectionEntry<'commonplace'>, siteUrl: string): string {
   const { content, source, type, image } = entry.data;
   const parts: string[] = [];
 

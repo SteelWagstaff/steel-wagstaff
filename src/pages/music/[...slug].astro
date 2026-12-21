@@ -27,7 +27,7 @@ let backText: string;
 
 if (playlist.id.includes('show-')) {
   backLink = '/steels-magnolias';
-  backText = 'Steel\'s Magnolias';
+  backText = "Steel's Magnolias";
 } else if (playlist.data.tags?.includes('mixtape')) {
   backLink = '/music/mixtapes';
   backText = 'Mixtapes';
@@ -43,24 +43,25 @@ if (playlist.id.includes('show-')) {
 >
   <article class="mx-auto max-w-3xl px-6 py-12">
     <!-- Header -->
-    <header class="mb-12 border-b border-border pb-8">
+    <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">
-        <a href={backLink} class="text-sm text-foreground-muted hover:text-foreground transition-colors">
+        <a
+          href={backLink}
+          class="text-foreground-muted hover:text-foreground text-sm transition-colors"
+        >
           ← Back to {backText}
         </a>
 
-        <h1 class="font-display text-4xl md:text-5xl font-bold text-foreground">
+        <h1 class="font-display text-foreground text-4xl font-bold md:text-5xl">
           {playlist.data.title}
         </h1>
 
-        {playlist.data.description && (
-          <p class="text-lg text-foreground-muted">
-            {playlist.data.description}
-          </p>
-        )}
+        {playlist.data.description && <p class="text-foreground-muted text-lg">
+          {playlist.data.description}
+        </p>}
 
         <div class="flex flex-wrap items-center gap-4 pt-4">
-          <time class="text-sm text-foreground-muted">
+          <time class="text-foreground-muted text-sm">
             {new Intl.DateTimeFormat('en-US', {
               year: 'numeric',
               month: 'long',
@@ -68,82 +69,73 @@ if (playlist.id.includes('show-')) {
             }).format(playlist.data.publishedAt)}
           </time>
 
-          {playlist.data.tags?.length > 0 && (
-            <div class="flex flex-wrap gap-2">
-              {playlist.data.tags.map((tag) => (
-                <a href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}>
-                  <Badge variant="subtle">
-                    {tag}
-                  </Badge>
-                </a>
-              ))}
-            </div>
-          )}
+          {playlist.data.tags?.length > 0 && <div class="flex flex-wrap gap-2">
+            {playlist.data.tags.map((tag) => <a
+              href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}
+            >
+              <Badge variant="subtle">
+                {tag}
+              </Badge>
+            </a>)}
+          </div>}
         </div>
       </div>
     </header>
 
     <!-- Audio Player -->
-    {playlist.data.audioUrl && (
-      <div class="mb-12">
-        <Card>
-          <audio
-            controls
-            class="w-full"
-            preload="metadata"
-            style="accent-color: rgb(59, 130, 246);"
-          >
-            <source src={playlist.data.audioUrl} type="audio/mpeg" />
-            Your browser does not support the audio element.
-          </audio>
-        </Card>
-      </div>
-    )}
+    {playlist.data.audioUrl && <div class="mb-12">
+      <Card>
+        <audio controls class="w-full" preload="metadata" style="accent-color: rgb(59, 130, 246)">
+          <source src={playlist.data.audioUrl} type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+      </Card>
+    </div>}
 
-    {playlist.data.audioUrls && playlist.data.audioUrls.length > 0 && (
-      <div class="mb-12 flex flex-col gap-4">
-        {playlist.data.audioUrls.map((url, index) => (
-          <Card>
-            <p class="mb-2 text-sm font-medium text-foreground-muted">Part {index + 1}</p>
-            <audio
-              controls
-              class="w-full"
-              preload="metadata"
-              style="accent-color: rgb(59, 130, 246);"
-            >
-              <source src={url} type="audio/mpeg" />
-              Your browser does not support the audio element.
-            </audio>
-          </Card>
-        ))}
-      </div>
-    )}
+    {playlist.data.audioUrls && playlist.data.audioUrls.length > 0 && <div
+      class="mb-12 flex flex-col gap-4"
+    >
+      {playlist.data.audioUrls.map((url, index) => <Card>
+        <p class="text-foreground-muted mb-2 text-sm font-medium">Part {index + 1}</p>
+        <audio controls class="w-full" preload="metadata" style="accent-color: rgb(59, 130, 246)">
+          <source src={url} type="audio/mpeg" />
+          Your browser does not support the audio element.
+        </audio>
+      </Card>)}
+    </div>}
 
     <!-- Content -->
-    <div class="prose prose-sm max-w-none dark:prose-invert">
+    <div class="prose prose-sm dark:prose-invert max-w-none">
       <Content />
     </div>
 
     <!-- Spotify Embed -->
-    {(playlist.data.spotifyEmbedId || playlist.data.spotifyUrl) && (
-      <div class="mt-12">
-        {playlist.data.spotifyEmbedId && (
-          <SpotifyEmbed spotifyId={playlist.data.spotifyEmbedId} type="playlist" height="380px" />
-        )}
-        {!playlist.data.spotifyEmbedId && playlist.data.spotifyUrl && (() => {
+    {(playlist.data.spotifyEmbedId || playlist.data.spotifyUrl) && <div class="mt-12">
+      {playlist.data.spotifyEmbedId && <SpotifyEmbed
+        spotifyId={playlist.data.spotifyEmbedId}
+        type="playlist"
+        height="380px"
+      />}
+      {!playlist.data.spotifyEmbedId &&
+        playlist.data.spotifyUrl &&
+        (() => {
           const id = extractSpotifyId(playlist.data.spotifyUrl);
           const type = detectSpotifyType(playlist.data.spotifyUrl) || 'playlist';
           return id ? (
             <SpotifyEmbed spotifyId={id} type={type} height="380px" />
           ) : (
             <Card>
-              <a href={playlist.data.spotifyUrl} target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 font-medium">
+              <a
+                href={playlist.data.spotifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-500 hover:text-brand-600 font-medium"
+              >
                 Listen on Spotify →
               </a>
             </Card>
           );
         })()}
-      </div>
-    )}
+    </div>}
   </article>
 </PageLayout>

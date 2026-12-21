@@ -39,34 +39,35 @@ const {
 const getPreviewBlocks = (item: CollectionEntry<'commonplace'>) =>
   buildCommonplacePreview(item.data.content || item.body || '');
 
-const getTypeLabel = (type: string) => type === 'photo' ? 'Image' : type.charAt(0).toUpperCase() + type.slice(1);
-const getMediaUrl = (url: string) => /^https?:\/\//i.test(url) ? url : `/${url}`.replace(/^\/+/, '/');
+const getTypeLabel = (type: string) =>
+  type === 'photo' ? 'Image' : type.charAt(0).toUpperCase() + type.slice(1);
+const getMediaUrl = (url: string) =>
+  /^https?:\/\//i.test(url) ? url : `/${url}`.replace(/^\/+/, '/');
 const pageUrl = (page: number) => {
   if (tagFilter) return getCommonplaceTagHref(tagFilter, page);
   if (typeFilter) return `/commonplace/type/${typeFilter}/${page}`;
   return page === 1 ? '/commonplace' : `/commonplace/page/${page}`;
 };
 const isTypeActive = (type: CommonplaceType) => !tagFilter && typeFilter === type;
-const typeUrl = (type: CommonplaceType) => isTypeActive(type)
-  ? '/commonplace'
-  : `/commonplace/type/${type}/1`;
+const typeUrl = (type: CommonplaceType) =>
+  isTypeActive(type) ? '/commonplace' : `/commonplace/type/${type}/1`;
 
-const typeStats = ([
-  { type: 'text', label: 'Text', count: counts.text, color: 'text-brand-500' },
-  { type: 'photo', label: 'Images', count: counts.photo, color: 'text-brand-500' },
-  { type: 'video', label: 'Videos', count: counts.video, color: 'text-brand-500' },
-  { type: 'audio', label: 'Audio', count: counts.audio, color: 'text-brand-500' },
-] satisfies Array<{ type: CommonplaceType; label: string; count: number; color: string }>).sort(
-  (a, b) => b.count - a.count
-);
+const typeStats = (
+  [
+    { type: 'text', label: 'Text', count: counts.text, color: 'text-brand-500' },
+    { type: 'photo', label: 'Images', count: counts.photo, color: 'text-brand-500' },
+    { type: 'video', label: 'Videos', count: counts.video, color: 'text-brand-500' },
+    { type: 'audio', label: 'Audio', count: counts.audio, color: 'text-brand-500' },
+  ] satisfies Array<{ type: CommonplaceType; label: string; count: number; color: string }>
+).sort((a, b) => b.count - a.count);
 ---
 
 <div class="mx-auto max-w-6xl space-y-10 px-6 py-12">
   <header class="max-w-3xl">
-    <h1 class="mb-4 text-4xl font-bold text-foreground">
+    <h1 class="text-foreground mb-4 text-4xl font-bold">
       {tagFilter ? `Tagged #${tagLabel ?? tagFilter}` : 'The Commonplace'}
     </h1>
-    <p class="mb-4 text-lg leading-relaxed text-foreground-muted">
+    <p class="text-foreground-muted mb-4 text-lg leading-relaxed">
       {tagFilter ? (
         <>
           {totalItems} {totalItems === 1 ? 'entry' : 'entries'} collected under this tag.{' '}
@@ -75,142 +76,194 @@ const typeStats = ([
       ) : (
         <>
           Text, images, songs, and videos migrated from{' '}
-          <a href="https://steelwagstaff.tumblr.com/" class="text-brand-500 hover:underline">Tumblr</a>. Still a
-          work in progress.
+          <a href="https://steelwagstaff.tumblr.com/" class="text-brand-500 hover:underline"
+            >Tumblr</a
+          >. Still a work in progress.
         </>
       )}
     </p>
   </header>
 
-  <div class="grid grid-cols-2 gap-4 mb-4 md:grid-cols-4">
-    {typeStats.map((stat) => (
-      <a
-        href={typeUrl(stat.type)}
-        class:list={[
-          'rounded-lg border border-border bg-background-secondary p-4 transition-colors hover:border-brand-500',
-          typeFilter === stat.type && 'border-brand-700 bg-brand-700 text-white hover:border-brand-800 hover:bg-brand-800',
-        ]}
+  <div class="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+    {typeStats.map((stat) => <a
+      href={typeUrl(stat.type)}
+      class:list={[
+        'border-border bg-background-secondary hover:border-brand-500 rounded-lg border p-4 transition-colors',
+        typeFilter === stat.type &&
+          'border-brand-700 bg-brand-700 hover:border-brand-800 hover:bg-brand-800 text-white',
+      ]}
+    >
+      <p class:list={['text-2xl font-bold', typeFilter === stat.type ? 'text-white' : stat.color]}>
+        {stat.count}
+      </p>
+      <p
+        class:list={['text-md', typeFilter === stat.type ? 'text-white' : 'text-foreground-muted']}
       >
-        <p class:list={['text-2xl font-bold', typeFilter === stat.type ? 'text-white' : stat.color]}>{stat.count}</p>
-        <p class:list={['text-md', typeFilter === stat.type ? 'text-white' : 'text-foreground-muted']}>{stat.label}</p>
-      </a>
-    ))}
+        {stat.label}
+      </p>
+    </a>)}
   </div>
 
   <section class="space-y-6">
     <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <h2 class="text-2xl font-bold text-foreground">
-        {tagFilter ? `#${tagLabel ?? tagFilter}` : typeFilter ? getTypeLabel(typeFilter) : 'All Posts'}
+      <h2 class="text-foreground text-2xl font-bold">
+        {tagFilter
+          ? `#${tagLabel ?? tagFilter}`
+          : typeFilter
+            ? getTypeLabel(typeFilter)
+            : 'All Posts'}
       </h2>
-      <p class="text-sm text-foreground-muted">
-        {totalItems} entries / Page {currentPage} of {totalPages} 
+      <p class="text-foreground-muted text-sm">
+        {totalItems} entries / Page {currentPage} of {totalPages}
       </p>
     </div>
     <nav class="flex items-center justify-between" aria-label="Commonplace pagination">
       {currentPage > 1 ? (
-        <a href={pageUrl(currentPage - 1)} class="text-sm font-medium text-brand-500 hover:underline">← Newer posts</a>
-      ) : <span />}
+        <a
+          href={pageUrl(currentPage - 1)}
+          class="text-brand-500 text-sm font-medium hover:underline"
+          >← Newer posts</a
+        >
+      ) : (
+        <span />
+      )}
       {currentPage < totalPages ? (
-        <a href={pageUrl(currentPage + 1)} class="text-sm font-medium text-brand-500 hover:underline">Older posts →</a>
-      ) : <span />}
+        <a
+          href={pageUrl(currentPage + 1)}
+          class="text-brand-500 text-sm font-medium hover:underline"
+          >Older posts →</a
+        >
+      ) : (
+        <span />
+      )}
     </nav>
 
     <div class="columns-1 gap-6 md:columns-2">
       {items.map((item) => {
         const preview = getPreviewBlocks(item);
-        return (
-          <article class="group mb-6 break-inside-avoid overflow-hidden rounded-lg border border-border bg-background transition-colors hover:border-brand-500">
-            <div class="flex flex-col gap-4 p-5">
-              {item.data.type === 'photo' && item.data.image && (
-                <div class="w-full overflow-hidden rounded-md bg-background-secondary">
-                  <OptimizedImage
-                    src={`/${item.data.image}`.replace(/^\/+/, '/')}
-                    alt={item.data.imageAlt || commonplaceTitle(item.data.title) || 'Commonplace image'}
-                    class="block h-auto w-full"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    loading="lazy"
+        return <article
+          class="group border-border bg-background hover:border-brand-500 mb-6 break-inside-avoid overflow-hidden rounded-lg border transition-colors"
+        >
+          <div class="flex flex-col gap-4 p-5">
+            {item.data.type === 'photo' && item.data.image && <div
+              class="bg-background-secondary w-full overflow-hidden rounded-md"
+            >
+              <OptimizedImage
+                src={`/${item.data.image}`.replace(/^\/+/, '/')}
+                alt={item.data.imageAlt || commonplaceTitle(item.data.title) || 'Commonplace image'}
+                class="block h-auto w-full"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+              />
+            </div>}
+
+            <div class="min-w-0 flex-1">
+              <div class="mb-2 flex items-start gap-2">
+                {commonplaceTitle(item.data.title) ? (
+                  <h3 class="line-clamp-3 text-lg font-semibold">
+                    <a
+                      href={getCommonplaceEntryHref(item)}
+                      class="text-foreground hover:text-brand-500 transition-colors"
+                    >
+                      {commonplaceTitle(item.data.title)}
+                    </a>
+                  </h3>
+                ) : (
+                  <h3 class="line-clamp-3 text-lg font-semibold">
+                    <a
+                      href={getCommonplaceEntryHref(item)}
+                      class="text-foreground-muted hover:text-brand-500 transition-colors"
+                    >
+                      {getTypeLabel(item.data.type)} post
+                    </a>
+                  </h3>
+                )}
+              </div>
+
+              {item.data.type === 'video' && item.data.videoUrl && <div
+                class="bg-background-secondary mb-4 aspect-video overflow-hidden rounded-md"
+              >
+                <iframe
+                  src={item.data.videoUrl}
+                  title={commonplaceTitle(item.data.title) || 'Commonplace video'}
+                  class="h-full w-full"
+                  loading="lazy"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>}
+
+              {preview.map((block) =>
+                block.type === 'hr' ? (
+                  <hr class="border-border my-4" />
+                ) : (
+                  <p
+                    class="text-md text-foreground-muted leading-relaxed whitespace-pre-line"
+                    set:html={block.html}
                   />
-                </div>
+                )
               )}
 
-              <div class="min-w-0 flex-1">
-                <div class="mb-2 flex items-start gap-2">
-                  {commonplaceTitle(item.data.title) ? (
-                    <h3 class="line-clamp-3 text-lg font-semibold">
-                      <a
-                        href={getCommonplaceEntryHref(item)}
-                        class="text-foreground transition-colors hover:text-brand-500"
-                      >
-                        {commonplaceTitle(item.data.title)}
-                      </a>
-                    </h3>
-                  ) : (
-                    <h3 class="line-clamp-3 text-lg font-semibold">
-                      <a
-                        href={getCommonplaceEntryHref(item)}
-                        class="text-foreground-muted transition-colors hover:text-brand-500"
-                      >
-                        {getTypeLabel(item.data.type)} post
-                      </a>
-                    </h3>
-                  )}
-                </div>
+              {item.data.type === 'audio' && item.data.audioUrl && <audio
+                controls
+                preload="none"
+                class="mt-3 w-full"
+                src={getMediaUrl(item.data.audioUrl)}
+              />}
 
-                {item.data.type === 'video' && item.data.videoUrl && (
-                  <div class="mb-4 aspect-video overflow-hidden rounded-md bg-background-secondary">
-                    <iframe
-                      src={item.data.videoUrl}
-                      title={commonplaceTitle(item.data.title) || 'Commonplace video'}
-                      class="h-full w-full"
-                      loading="lazy"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen
-                    ></iframe>
-                  </div>
-                )}
-
-                {preview.map((block) =>
-                  block.type === 'hr' ? (
-                    <hr class="my-4 border-border" />
-                  ) : (
-                    <p
-                      class="whitespace-pre-line text-md leading-relaxed text-foreground-muted"
-                      set:html={block.html}
-                    />
-                  )
-                )}
-
-                {item.data.type === 'audio' && item.data.audioUrl && (
-                  <audio controls preload="none" class="mt-3 w-full" src={getMediaUrl(item.data.audioUrl)} />
-                )}
-
-                <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-foreground-subtle">
-                  <span class="rounded-full bg-background-secondary px-2.5 py-1 font-medium">
-                    {getTypeLabel(item.data.type)}
-                  </span>
-                  <time datetime={item.data.publishedAt.toISOString()}>
-                    {item.data.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-                  </time>
-                  {item.data.source && (
-                    <span>via <Fragment set:html={renderCommonplaceSource(item.data.source)} /></span>
-                  )}
-                </div>
-
-                <CommonplaceTags tags={item.data.tags} sharedTags={sharedTags} />
+              <div class="text-foreground-subtle mt-4 flex flex-wrap items-center gap-2 text-xs">
+                <span class="bg-background-secondary rounded-full px-2.5 py-1 font-medium">
+                  {getTypeLabel(item.data.type)}
+                </span>
+                <time datetime={item.data.publishedAt.toISOString()}>
+                  {item.data.publishedAt.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+                {item.data.source && <span
+                  >via <Fragment set:html={renderCommonplaceSource(item.data.source)}
+                /></span>}
               </div>
+
+              <CommonplaceTags tags={item.data.tags} sharedTags={sharedTags} />
             </div>
-          </article>
-        );
+          </div>
+        </article>;
       })}
     </div>
 
-    <nav class="flex items-center justify-between border-t border-border pt-6" aria-label="Commonplace pagination">
+    <nav
+      class="border-border flex items-center justify-between border-t pt-6"
+      aria-label="Commonplace pagination"
+    >
       {currentPage > 1 ? (
-        <a href={pageUrl(currentPage - 1)} class="text-sm font-medium text-brand-500 hover:underline">← Newer posts</a>
-      ) : <span />}
+        <a
+          href={pageUrl(currentPage - 1)}
+          class="text-brand-500 text-sm font-medium hover:underline"
+          >← Newer posts</a
+        >
+      ) : (
+        <span />
+      )}
       {currentPage < totalPages ? (
-        <a href={pageUrl(currentPage + 1)} class="text-sm font-medium text-brand-500 hover:underline">Older posts →</a>
-      ) : <span />}
+        <a
+          href={pageUrl(currentPage + 1)}
+          class="text-brand-500 text-sm font-medium hover:underline"
+          >Older posts →</a
+        >
+      ) : (
+        <span />
+      )}
     </nav>
   </section>
 </div>

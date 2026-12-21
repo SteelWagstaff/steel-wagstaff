@@ -52,82 +52,93 @@ const description = source || title || 'From The Commonplace.';
   <article class="mx-auto max-w-3xl px-6 py-12">
     <a
       href="/commonplace"
-      class="mb-8 inline-block text-sm font-medium text-brand-500 hover:underline"
+      class="text-brand-500 mb-8 inline-block text-sm font-medium hover:underline"
     >
       &larr; The Commonplace
     </a>
 
     <header class="mb-8">
-      <div class="mb-3 flex flex-wrap items-center gap-2 text-xs text-foreground-subtle">
-        <span class="rounded-full bg-background-secondary px-2.5 py-1 font-medium">{typeLabel}</span>
+      <div class="text-foreground-subtle mb-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="bg-background-secondary rounded-full px-2.5 py-1 font-medium">{
+          typeLabel
+        }</span>
         <time datetime={publishedAt.toISOString()}>
-          {publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          {publishedAt.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })}
         </time>
-        {source && (
-          <span>via <Fragment set:html={renderCommonplaceSource(source)} /></span>
-        )}
+        {source && <span>via <Fragment set:html={renderCommonplaceSource(source)} /></span>}
       </div>
-      <h1 class="text-3xl font-bold leading-tight text-foreground sm:text-4xl">{displayTitle}</h1>
+      <h1 class="text-foreground text-3xl leading-tight font-bold sm:text-4xl">{displayTitle}</h1>
       <CommonplaceTags tags={tags} sharedTags={sharedTags} size="md" />
     </header>
 
-    {type === 'photo' && imageSrc && (
-      <div class="mb-8 overflow-hidden rounded-lg bg-background-secondary">
-        <OptimizedImage
-          src={imageSrc}
-          alt={imageAlt || displayTitle}
-          class="block h-auto w-full"
-          sizes="(max-width: 768px) 100vw, 768px"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-    )}
-
-    {type === 'video' && videoUrl && (
-      <div class="mb-8 aspect-video overflow-hidden rounded-lg bg-background-secondary">
-        <iframe
-          src={videoUrl}
-          title={displayTitle}
-          class="h-full w-full"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      </div>
-    )}
-
-    {type === 'audio' && audioUrl && (
-      <audio
-        controls
-        class="mb-8 w-full"
-        src={audioUrl.startsWith('http') ? audioUrl : `/${audioUrl}`.replace(/^\/+/, '/')}
+    {type === 'photo' && imageSrc && <div
+      class="bg-background-secondary mb-8 overflow-hidden rounded-lg"
+    >
+      <OptimizedImage
+        src={imageSrc}
+        alt={imageAlt || displayTitle}
+        class="block h-auto w-full"
+        sizes="(max-width: 768px) 100vw, 768px"
+        loading="eager"
+        fetchpriority="high"
       />
-    )}
+    </div>}
 
-    <div class="prose prose-lg max-w-none dark:prose-invert">
+    {type === 'video' && videoUrl && <div
+      class="bg-background-secondary mb-8 aspect-video overflow-hidden rounded-lg"
+    >
+      <iframe
+        src={videoUrl}
+        title={displayTitle}
+        class="h-full w-full"
+        loading="lazy"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+          web-share;
+        "
+        allowfullscreen
+      ></iframe>
+    </div>}
+
+    {type === 'audio' && audioUrl && <audio
+      controls
+      class="mb-8 w-full"
+      src={audioUrl.startsWith('http') ? audioUrl : `/${audioUrl}`.replace(/^\/+/, '/')}
+    />}
+
+    <div class="prose prose-lg dark:prose-invert max-w-none">
       <Content />
     </div>
 
-    <nav class="mt-12 grid gap-4 border-t border-border pt-6 sm:grid-cols-2" aria-label="Adjacent posts">
+    <nav
+      class="border-border mt-12 grid gap-4 border-t pt-6 sm:grid-cols-2"
+      aria-label="Adjacent posts"
+    >
       {newer ? (
         <a href={getCommonplaceEntryHref(newer)} class="group">
-          <span class="text-xs text-foreground-subtle">&larr; Newer</span>
-          <span class="mt-1 block font-medium text-foreground group-hover:text-brand-500">
+          <span class="text-foreground-subtle text-xs">&larr; Newer</span>
+          <span class="text-foreground group-hover:text-brand-500 mt-1 block font-medium">
             {commonplaceTitle(newer.data.title) || 'Untitled'}
           </span>
         </a>
       ) : (
         <span />
       )}
-      {older && (
-        <a href={getCommonplaceEntryHref(older)} class="group sm:text-right">
-          <span class="text-xs text-foreground-subtle">Older &rarr;</span>
-          <span class="mt-1 block font-medium text-foreground group-hover:text-brand-500">
-            {commonplaceTitle(older.data.title) || 'Untitled'}
-          </span>
-        </a>
-      )}
+      {older && <a href={getCommonplaceEntryHref(older)} class="group sm:text-right">
+        <span class="text-foreground-subtle text-xs">Older &rarr;</span>
+        <span class="text-foreground group-hover:text-brand-500 mt-1 block font-medium">
+          {commonplaceTitle(older.data.title) || 'Untitled'}
+        </span>
+      </a>}
     </nav>
   </article>
 </PageLayout>
