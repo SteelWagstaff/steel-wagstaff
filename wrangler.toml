@@ -6,3 +6,7 @@ compatibility_date = "2026-01-31"
 
 [assets]
 directory = "./dist"
+
+# Required by `wrangler preview` (used for non-production branch builds).
+# Empty is fine: assets and compatibility settings stay at the top level.
+[previews]
