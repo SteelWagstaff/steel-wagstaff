@@ -73,7 +73,7 @@ pnpm build      # Build for production
 pnpm preview    # Preview production build
 pnpm check      # Run type checker
 pnpm lint       # Run ESLint
-pnpm format     # Format code with Prettier
+pnpm format     # Format code with oxfmt
 pnpm images:optimize  # Regenerate optimized AVIF/WebP assets after image changes
 ```
 

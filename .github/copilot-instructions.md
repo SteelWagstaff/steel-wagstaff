@@ -215,12 +215,12 @@ Optional GitHub Discussions comments at bottom of posts:
 - `pnpm test:e2e` — Run Playwright E2E tests
 - `pnpm lint` — ESLint code quality checks
 - `pnpm lint:fix` — Auto-fix ESLint issues
-- `pnpm format` — Format with Prettier
+- `pnpm format` — Format with oxfmt
 - `pnpm check` — Astro type checker
 
 ### Code Quality
 - ESLint configured in `eslint.config.js`
-- Prettier for code formatting (`.prettierrc`)
+- oxfmt for code formatting (`.oxfmtrc.json`; `src/content/` is excluded)
 - Astro type checker via `pnpm check`
 - Maintain full type coverage in strict mode
 
@@ -247,7 +247,7 @@ Optional GitHub Discussions comments at bottom of posts:
 - `pnpm test:e2e` — Run Playwright E2E tests
 - `pnpm lint` — Run ESLint
 - `pnpm lint:fix` — Fix ESLint issues
-- `pnpm format` — Format code with Prettier
+- `pnpm format` — Format code with oxfmt
 - `pnpm check` — Run Astro type checker
 
 ### Deployment Options
