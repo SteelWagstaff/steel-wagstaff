@@ -58,7 +58,9 @@ export function mediaUrl(src: string): string {
 /** The absolute URL Cloudflare should resize, or undefined if it can't be resized. */
 function resizeSource(src: string): string | undefined {
   const url = mediaUrl(src);
-  if (url.startsWith(MEDIA_ORIGIN))
+  // Compare with the trailing slash so a host like media.steelwagstaff.info.example.com
+  // doesn't count as ours.
+  if (url.startsWith(`${MEDIA_ORIGIN}/`))
     return RESIZABLE.test(url.split(/[?#]/, 1)[0]) ? url : undefined;
   if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) return undefined;
 

@@ -38,6 +38,7 @@ describe('imageSrcset', () => {
     expect(imageSrcset('/blog-media/animated.gif')).toBeUndefined();
     expect(imageSrcset('/blog-media/paper.pdf')).toBeUndefined();
     expect(imageSrcset('https://example.com/a.jpg')).toBeUndefined();
+    expect(imageSrcset(`${MEDIA}.example.com/blog-media/a.jpg`)).toBeUndefined();
   });
 
   it('falls back to the original when there is no srcset', () => {
