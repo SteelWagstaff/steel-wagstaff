@@ -7,13 +7,14 @@
  * public/.
  *
  * Responsive sizes come from Cloudflare Image Transformations on the site's
- * zone: `/cdn-cgi/image/<options>/<source>` resizes on the fly and picks AVIF or
+ * zone: `/cdn-cgi/image/<options>/<source>` resizes on the fly (each width is a
+ * separate transformation against the monthly allowance) and picks AVIF or
  * WebP per browser, so no resized copies are generated or stored.
  */
 
 export const SITE_ORIGIN = 'https://steelwagstaff.info';
 export const MEDIA_ORIGIN = 'https://media.steelwagstaff.info';
-export const IMAGE_WIDTHS = [640, 1280] as const;
+export const IMAGE_WIDTHS = [320, 640, 1280] as const;
 
 const REMOTE_FOLDERS = ['commonplace-media/', 'blog-media/'];
 const RESIZABLE = /\.(jpe?g|png|webp|avif)$/i;
