@@ -60,6 +60,10 @@ const typeStats = (
     { type: 'audio', label: 'Audio', count: counts.audio, color: 'text-brand-500' },
   ] satisfies Array<{ type: CommonplaceType; label: string; count: number; color: string }>
 ).sort((a, b) => b.count - a.count);
+
+// Load the first photo eagerly only when it is near the top of the page.
+const firstPhoto = items.findIndex((item) => item.data.type === 'photo' && item.data.image);
+const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
 ---
 
 <div class="mx-auto max-w-6xl space-y-10 px-6 py-12">
@@ -139,8 +143,10 @@ const typeStats = (
     </nav>
 
     <div class="columns-1 gap-6 md:columns-2">
-      {items.map((item) => {
+      {items.map((item, index) => {
         const preview = getPreviewBlocks(item);
+        // The first photo is usually the largest thing above the fold.
+        const isLead = index === firstPhotoIndex;
         return <article
           class="group border-border bg-background hover:border-brand-500 mb-6 break-inside-avoid overflow-hidden rounded-lg border transition-colors"
         >
@@ -152,8 +158,9 @@ const typeStats = (
                 src={`/${item.data.image}`.replace(/^\/+/, '/')}
                 alt={item.data.imageAlt || commonplaceTitle(item.data.title) || 'Commonplace image'}
                 class="block h-auto w-full"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                loading="lazy"
+                sizes="(max-width: 767px) calc(100vw - 90px), (max-width: 1151px) calc(50vw - 78px), 500px"
+                loading={isLead ? 'eager' : 'lazy'}
+                fetchpriority={isLead ? 'high' : 'auto'}
               />
             </div>}
 
