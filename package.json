@@ -71,7 +71,7 @@
     "pagefind": "^1.6.0",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "wrangler": "^4.176.0"
