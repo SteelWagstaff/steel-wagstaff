@@ -15,7 +15,7 @@ imageAlt: Reading Recommendations from Friends [September 2016]
 
 I've been on a reading kick lately and I decided to crowdsource some recommendations to some friends on social media earlier this week. The question I posed was simple: "Knowing me as you do, what would you recommend I read next? One rule: no fiction, unless it's life changing or the best thing you've ever read." I got all kinds of great suggestions, so I thought I'd put a semi-permanent post up here to keep track of them all, and to have a place for interested friends from the thread to see all of them in one place.
 
-### Reading Recommendations from Friends
+## Reading Recommendations from Friends
 
 Here's the list of suggestions I got from friends (last names removed for privacy): 
 
@@ -40,7 +40,7 @@ Here's the list of suggestions I got from friends (last names removed for priv
 
 * * *
 
-### What I've Read Most Recently
+## What I've Read Most Recently
 
 For those who are curious, here's a list of what I've read so far this month:
 

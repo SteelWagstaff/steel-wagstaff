@@ -75,14 +75,13 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       {tagFilter ? (
         <>
           {totalItems} {totalItems === 1 ? 'entry' : 'entries'} collected under this tag.{' '}
-          <a href="/commonplace" class="text-brand-500 hover:underline">Back to everything</a>.
+          <a href="/commonplace" class="text-link">Back to everything</a>.
         </>
       ) : (
         <>
           Text, images, songs, and videos migrated from{' '}
-          <a href="https://steelwagstaff.tumblr.com/" class="text-brand-500 hover:underline"
-            >Tumblr</a
-          >. Still a work in progress.
+          <a href="https://steelwagstaff.tumblr.com/" class="text-link">Tumblr</a>. Still a work in
+          progress.
         </>
       )}
     </p>
@@ -125,7 +124,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       {currentPage > 1 ? (
         <a
           href={pageUrl(currentPage - 1)}
-          class="text-brand-500 text-sm font-medium hover:underline"
+          class="text-brand-500 dark:text-brand-400 text-sm font-medium hover:underline"
           >← Newer posts</a
         >
       ) : (
@@ -134,7 +133,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       {currentPage < totalPages ? (
         <a
           href={pageUrl(currentPage + 1)}
-          class="text-brand-500 text-sm font-medium hover:underline"
+          class="text-brand-500 dark:text-brand-400 text-sm font-medium hover:underline"
           >Older posts →</a
         >
       ) : (
@@ -256,7 +255,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       {currentPage > 1 ? (
         <a
           href={pageUrl(currentPage - 1)}
-          class="text-brand-500 text-sm font-medium hover:underline"
+          class="text-brand-500 dark:text-brand-400 text-sm font-medium hover:underline"
           >← Newer posts</a
         >
       ) : (
@@ -265,7 +264,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       {currentPage < totalPages ? (
         <a
           href={pageUrl(currentPage + 1)}
-          class="text-brand-500 text-sm font-medium hover:underline"
+          class="text-brand-500 dark:text-brand-400 text-sm font-medium hover:underline"
           >Older posts →</a
         >
       ) : (

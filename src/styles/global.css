@@ -1145,3 +1145,23 @@
 .dark .hero-btn-learn:hover {
   background-color: rgba(255, 255, 255, 0.9) !important;
 }
+
+/* -----------------------------------------------------------------------------
+   Links in running text
+   Underlined, not just coloured, so they stand out without relying on colour
+   (WCAG 1.4.1), and a lighter green in dark mode to keep 4.5:1 contrast.
+   ----------------------------------------------------------------------------- */
+@utility text-link {
+  color: var(--color-brand-500);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:where(.dark, .dark *) {
+    color: var(--color-brand-400);
+  }
+}

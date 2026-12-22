@@ -14,9 +14,9 @@ locale: en
 
 This week Dave and Steel were joined once again by their old friend Spencer to discuss the perils and joys of home ownership, what cities of the future will look like, share some fantastic ideas for small talk (laying the heat when you next play Uno, gold-plated donuts, and Bigfoot hunting), share great music from Coldplay, Cake, Clem Snide, The Shins, The Fruit Bats, and Vajra, and Book Wisdom from Leo Tolstoy's epic novel War and Peace.
 
-### Links
+## Links
 
-### [Cities of the Future](https://www.youtube.com/watch?v=21TmsT1qsPo)
+## [Cities of the Future](https://www.youtube.com/watch?v=21TmsT1qsPo)
 
 - [Futurama: The 1939 World’s Fair in NYC](https://en.wikipedia.org/wiki/Futurama_\(New_York_World%27s_Fair\))
     - Thanks to The Institute for the Future, [you can become a foresight practitioner](https://www.iftf.org/what-we-do/foresight-tools/foresightstudio/) \[just $4500 for governmental employees!\]
@@ -27,16 +27,16 @@ This week Dave and Steel were joined once again by their old friend Spencer to d
     - Elon Musk’s [Hyperloop](https://en.wikipedia.org/wiki/Hyperloop)
     - [Technology Ages in Reverse](https://www.wired.com/2012/12/worlds-not-ending-but-technologys-aging-backwards/). According to one view of the future, 500 years from now our cities are more likely to look like they did during the American Revolution than what they look like now.
 
-### Small Talk
+## Small Talk
 
 - Some members of the Atlanta Hawks [lay the heat with uno](https://www.nytimes.com/2016/01/13/sports/basketball/for-some-atlanta-hawks-a-revved-up-game-of-uno-is-diversion-no-1.html?ref=sports&_r=0) \[Dave\]
 - The latest in NYC degustation: [a $100 gold donut](https://www.grubstreet.com/2016/01/manila-social-club-gold-cristal-doughnut.html) \[Spencer\]
     - Rick Dyer, the man who [displayed ‘Hank’, the taxidermied ‘Bigfoot’ he hunted, shot and killed and then set up in a display case in his van, which he drove to Walmart parking lots around the country](https://www.texasmonthly.com/articles/rick-dyers-believe-it-or-not/). \[Steel\]
 
-### Unchained Melodies: Old Buddy, Old Pal Edition
+## Unchained Melodies: Old Buddy, Old Pal Edition
 
 https://www.youtube.com/playlist?list=PLcPWWK79NBW0R5HuDPOGyX5wgPFP0AHS6
 
-### Book Wisdom
+## Book Wisdom
 
 Spencer shared passages from Volume III, Part I, Chapter I of Leo Tolstoy's _[War and Peace](https://www.online-literature.com/tolstoy/war_and_peace/50/)_.

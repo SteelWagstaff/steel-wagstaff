@@ -113,7 +113,7 @@ You can also use all-in-one website builder tools which bundle design with domai
 
 For almost everyone who is new to web development and wants to build a basic information site (with the ability to blog), I’d recommend using WordPress, which you can [download from their website](https://wordpress.org/download/) and install in just a few minutes ([they promise a 5-minute install](https://codex.wordpress.org/Installing_WordPress), but that may be a little optimistic for most first time users). Many people are already familiar with WordPress through wordpress.com, which is a commercial software-as-a-service instance of WordPress where users can build basic free websites and let someone else handle hosting and server configuration. After I became curious about CMSes after a few years of building my own websites with pure HTML/CSS, I started on the .com version of [WordPress](https://steelwagstaff.wordpress.com/) before eventually moving on to the WordPress-powered self-hosted site that I now maintain at [https://steelwagstaff.info](https://steelwagstaff.info./). Wordress.com is certainly a nice gateway for new website builders, but going the self-hosted WordPress.org route provides you with lots more flexibility and no additional costs (apart from hosting and domain registration). Here’s a quick comparison of the two methods:
 
-#### WordPress.com
+### WordPress.com
 
 You go to wordpress.com, register an available second-level domain (EXAMPLE.wordpress.com) and build your website. Wordpress.com is actually a big multisite network administered by someone else, so you’re constrained in what you can install and change. They have a bunch of already installed and configured tools and plugins that you can use to make your site look the way you want it to, but if you want to move beyond the fairly narrow range of themes and configuration options, you’ll have to begin paying for a premium account, and some things just aren’t permitted or allowed because of how the multisite is configured.
 
@@ -121,7 +121,7 @@ You go to wordpress.com, register an available second-level domain (EXAMPLE.word
 
 **Cons:** Your domain has to end with wordpress.com (doesn’t always convey the right professional image). If you want to do more than a few basic customizations, you have to start paying.
 
-#### WordPress.org
+### WordPress.org
 
 You download the WordPress software and install on your web host. Once you’ve set up your database and configured the installation, you can then create content, select a theme, and install and configure plugins. The range of possibilities with WordPress is quite vast.
 
