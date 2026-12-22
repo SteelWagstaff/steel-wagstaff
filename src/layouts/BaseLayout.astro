@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import { Font } from 'astro:assets';
 import SEO from '@/components/seo/SEO.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import Analytics from '@/components/layout/Analytics.astro';
@@ -68,6 +69,11 @@ if (includeProfessionalServiceSchema) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Fonts: preload the Latin files every page uses first -->
+    <Font cssVariable="--font-body" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-heading" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-code" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href={siteConfig.branding.favicon.svg} />

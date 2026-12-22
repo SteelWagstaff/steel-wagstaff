@@ -1,4 +1,4 @@
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
@@ -8,8 +8,44 @@ import { remarkSpotifyEmbed } from './src/lib/remark-spotify-embed.ts';
 import { remarkCommonplaceBreaks } from './src/lib/remark-commonplace-breaks.ts';
 import { rehypeMedia } from './src/lib/rehype-media.ts';
 
+// Fonts come from the installed Fontsource packages. Astro preloads them and
+// generates metric-matched fallbacks, so text doesn't jump when they arrive.
+const npmFonts = fontProviders.npm({ remote: false });
+
 export default defineConfig({
   output: 'static',
+  fonts: [
+    {
+      provider: npmFonts,
+      name: 'Gentium Plus',
+      cssVariable: '--font-body',
+      options: { package: '@fontsource/gentium-plus' },
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['serif'],
+    },
+    {
+      provider: npmFonts,
+      name: 'Outfit Variable',
+      cssVariable: '--font-heading',
+      options: { package: '@fontsource-variable/outfit' },
+      weights: ['100 900'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      provider: npmFonts,
+      name: 'JetBrains Mono Variable',
+      cssVariable: '--font-code',
+      options: { package: '@fontsource-variable/jetbrains-mono' },
+      weights: ['100 800'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['monospace'],
+    },
+  ],
   site: 'https://steelwagstaff.info',
 
   // Astro 7 defaults to 'jsx', which strips whitespace between inline

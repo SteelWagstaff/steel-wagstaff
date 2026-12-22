@@ -28,7 +28,8 @@ describe('mediaUrl', () => {
 describe('imageSrcset', () => {
   it('builds resized versions of R2 images', () => {
     expect(imageSrcset('/commonplace-media/1.jpg')).toBe(
-      `${RESIZE}/width=640,quality=75,format=auto/${MEDIA}/commonplace-media/1.jpg 640w, ` +
+      `${RESIZE}/width=320,quality=75,format=auto/${MEDIA}/commonplace-media/1.jpg 320w, ` +
+        `${RESIZE}/width=640,quality=75,format=auto/${MEDIA}/commonplace-media/1.jpg 640w, ` +
         `${RESIZE}/width=1280,quality=75,format=auto/${MEDIA}/commonplace-media/1.jpg 1280w`
     );
   });
