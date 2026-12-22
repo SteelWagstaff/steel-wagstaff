@@ -49,9 +49,9 @@ const getEpisodeUrl = (id: string) => {
       <div class="text-foreground-muted space-y-6">
         <p>
           After 70+ episodes of
-          <a href="/off-the-chain" class="text-brand hover:underline">Off the Chain</a>, Dave and I
-          retired the show and started making a new music-themed podcast called Theme Songs, which
-          ran from August 2017–March 2018.
+          <a href="/off-the-chain" class="text-link">Off the Chain</a>, Dave and I retired the show
+          and started making a new music-themed podcast called Theme Songs, which ran from August
+          2017–March 2018.
         </p>
         <p>
           We typically invited old friends on the show as guests, giving us an excuse to catch up
@@ -91,11 +91,11 @@ const getEpisodeUrl = (id: string) => {
                     {episode.data.episode && <div class="text-foreground-muted mb-2 text-xs">
                       Episode {episode.data.episode}
                     </div>}
-                    <h3
+                    <h2
                       class="font-display text-foreground group-hover:text-brand line-clamp-2 text-lg font-bold transition-colors"
                     >
                       {episode.data.title}
-                    </h3>
+                    </h2>
                   </div>
                   <Icon
                     name="play-circle"

@@ -6,6 +6,8 @@ compatibility_date = "2026-01-31"
 
 [assets]
 directory = "./dist"
+# Serve dist/404.html, with a 404 status, for paths that don't exist.
+not_found_handling = "404-page"
 
 # Required by `wrangler preview` (used for non-production branch builds).
 # Empty is fine: assets and compatibility settings stay at the top level.

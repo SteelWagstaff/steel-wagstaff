@@ -6,6 +6,8 @@ import { resolveMusicImage } from '@/lib/music-image-resolver';
 import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
 
 interface Props {
+  /** Heading level for the title: h3 under a section heading, h2 directly under the page title. */
+  headingLevel?: 'h2' | 'h3';
   title: string;
   href: string;
   publishedAt: Date;
@@ -29,7 +31,9 @@ const {
   groupLabel,
   groupSlug,
   episode,
+  headingLevel = 'h3',
 } = Astro.props;
+const Heading = headingLevel;
 
 const resolvedImage = resolveMusicImage(image);
 ---
@@ -55,9 +59,9 @@ const resolvedImage = resolveMusicImage(image);
       )}
     </div>}
     <div class="p-4">
-      <h3 class="group-hover:text-primary line-clamp-2 font-semibold transition-colors">
+      <Heading class="group-hover:text-primary line-clamp-2 font-semibold transition-colors">
         {title}
-      </h3>
+      </Heading>
       {description && <p class="text-muted-foreground mt-2 line-clamp-2 text-sm">{description}</p>}
     </div>
   </a>

@@ -69,6 +69,7 @@ const getGrouping = (entry: MediaEntry) => {
       {entries.map(({ entry, source }) => {
         const grouping = getGrouping({ entry, source });
         return <MediaCard
+          headingLevel="h2"
           title={entry.data.title}
           href={`/${source}/${getSlug(entry.id)}`}
           publishedAt={entry.data.publishedAt}

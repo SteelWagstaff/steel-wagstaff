@@ -102,7 +102,7 @@ const getSlug = (id: string) => id.replace('en/', '');
         {playlistsAll.length > 6 && <div class="mt-6">
           <a
             href="/music/playlists"
-            class="border-brand-500 text-brand-500 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+            class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
           >
             See All Playlists
           </a>
@@ -136,7 +136,7 @@ const getSlug = (id: string) => id.replace('en/', '');
         {mixtapesAll.length > 6 && <div class="mt-6">
           <a
             href="/music/mixtapes"
-            class="border-brand-500 text-brand-500 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+            class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
           >
             See All Mixtapes
           </a>
@@ -152,11 +152,10 @@ const getSlug = (id: string) => id.replace('en/', '');
         </h2>
         <p class="text-muted-foreground mb-6">
           For several months in 2012, I hosted Steel's Magnolias, a weekly music show on
-          <a href="https://wsum.org/" class="text-brand-500 hover:underline">WSUM</a> (91.7FM in
-          Madison), the University of Wisconsin-Madison's student radio station. On each episode I'd
-          play an hour or two of music organized around a single shared theme. Sadly, I had to stop
-          making the show when I started a full-time job at the university. You can listen to old
-          episodes below:
+          <a href="https://wsum.org/" class="text-link">WSUM</a> (91.7FM in Madison), the University
+          of Wisconsin-Madison's student radio station. On each episode I'd play an hour or two of
+          music organized around a single shared theme. Sadly, I had to stop making the show when I
+          started a full-time job at the university. You can listen to old episodes below:
         </p>
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {steelsMagnolias.map((item) => {
@@ -176,7 +175,7 @@ const getSlug = (id: string) => id.replace('en/', '');
         {steelsMagnoliasAll.length > 6 && <div class="mt-6">
           <a
             href="/steels-magnolias"
-            class="border-brand-500 text-brand-500 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+            class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
           >
             See All Episodes
           </a>
@@ -195,12 +194,11 @@ const getSlug = (id: string) => id.replace('en/', '');
         <p class="text-muted-foreground mb-6">
           In January 2015 I started making a Off the Chain with Dave & Steel, a DIY podcast with my
           old college roommate
-          <a href="https://asknursedave.blogspot.com/" class="text-brand-500 hover:underline"
-            >Dave Jenson</a
-          >. We ran it as a ramshackle variety show, with regular segments dedicated to things Dave
-          loves (action movies, incredible feats of human endurance, children’s books), things I
-          love (terrible haircuts, unusual names, documentary films) and things we both love
-          (sports, music, & literature).
+          <a href="https://asknursedave.blogspot.com/" class="text-link">Dave Jenson</a>. We ran it
+          as a ramshackle variety show, with regular segments dedicated to things Dave loves (action
+          movies, incredible feats of human endurance, children’s books), things I love (terrible
+          haircuts, unusual names, documentary films) and things we both love (sports, music, &
+          literature).
         </p>
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {offTheChain.map((item) => {
@@ -245,7 +243,7 @@ const getSlug = (id: string) => id.replace('en/', '');
         {offTheChainAll.length > 6 && <div class="mt-6">
           <a
             href="/off-the-chain"
-            class="border-brand-500 text-brand-500 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+            class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
           >
             See All Episodes
           </a>
@@ -308,7 +306,7 @@ const getSlug = (id: string) => id.replace('en/', '');
         {themeSongsAll.length > 6 && <div class="mt-6">
           <a
             href="/theme-songs"
-            class="border-brand-500 text-brand-500 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+            class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
           >
             See All Episodes
           </a>

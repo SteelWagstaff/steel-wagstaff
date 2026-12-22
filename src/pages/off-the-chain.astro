@@ -49,16 +49,15 @@ const getEpisodeUrl = (id: string) => {
       <div class="text-foreground-muted space-y-6">
         <p>
           In January 2015 I started making Off the Chain with my old college roommate
-          <a href="https://asknursedave.blogspot.com/" class="text-brand hover:underline"
-            >Dave Jenson</a
-          >. We ran it as a ramshackle variety show, with regular segments dedicated to things Dave
-          loves (action movies, incredible feats of human endurance, children's books), things I
-          love (terrible haircuts, unusual names, documentary films) and things we both love
-          (sports, music, & literature).
+          <a href="https://asknursedave.blogspot.com/" class="text-link">Dave Jenson</a>. We ran it
+          as a ramshackle variety show, with regular segments dedicated to things Dave loves (action
+          movies, incredible feats of human endurance, children's books), things I love (terrible
+          haircuts, unusual names, documentary films) and things we both love (sports, music, &
+          literature).
         </p>
         <p>
           We released 70+ episodes over the course of about two years before retiring the show to
-          start <a href="/theme-songs" class="text-brand hover:underline">Theme Songs</a>.
+          start <a href="/theme-songs" class="text-link">Theme Songs</a>.
         </p>
       </div>
     </div>
@@ -93,11 +92,11 @@ const getEpisodeUrl = (id: string) => {
                     {episode.data.episode && <div class="text-foreground-muted mb-2 text-xs">
                       Episode {episode.data.episode}
                     </div>}
-                    <h3
+                    <h2
                       class="font-display text-foreground group-hover:text-brand line-clamp-2 text-lg font-bold transition-colors"
                     >
                       {episode.data.title}
-                    </h3>
+                    </h2>
                   </div>
                   <Icon
                     name="play-circle"
