@@ -1,0 +1,17 @@
+---
+import { imageAttributes } from '@/lib/media';
+import { urlForImage } from '@/sanity/lib/url-for-image';
+
+const { asset, alt } = Astro.props.node;
+const image = imageAttributes(urlForImage(asset).url());
+---
+
+<img
+  src={image.src}
+  srcset={image.srcset}
+  sizes="(max-width: 768px) 100vw, 768px"
+  alt={alt ?? ''}
+  loading="lazy"
+  decoding="async"
+  class="my-8 h-auto w-full rounded-lg"
+/>

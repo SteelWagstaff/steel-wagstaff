@@ -1,6 +1,6 @@
 ---
 import BlogCard from './BlogCard.astro';
-import { getCollection } from 'astro:content';
+import { getBlogEntries } from '@/lib/content';
 import { getReadingTime } from '@/lib/utils';
 
 interface Props {
@@ -12,10 +12,8 @@ interface Props {
 
 const { currentSlug, tags, locale = 'en', maxPosts = 3 } = Astro.props;
 
-// Get all published posts in the same locale
-const allPosts = await getCollection('blog', ({ data }) => {
-  return data.locale === locale && data.draft !== true;
-});
+// Published posts from Markdown and Sanity, in the same locale
+const allPosts = (await getBlogEntries()).filter((post) => post.data.locale === locale);
 
 // Filter to find posts with matching tags
 const relatedPosts = allPosts

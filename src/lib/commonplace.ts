@@ -1,8 +1,9 @@
-import type { CollectionEntry } from 'astro:content';
+import type { CommonplaceEntry } from '@/sanity/lib/normalize';
+
+export type { CommonplaceEntry };
 
 export const COMMONPLACE_PAGE_SIZE = 25;
 
-export type CommonplaceEntry = CollectionEntry<'commonplace'>;
 export type CommonplaceType = CommonplaceEntry['data']['type'];
 
 export interface CommonplaceCounts {

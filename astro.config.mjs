@@ -7,6 +7,12 @@ import { unified } from '@astrojs/markdown-remark';
 import { remarkSpotifyEmbed } from './src/lib/remark-spotify-embed.ts';
 import { remarkCommonplaceBreaks } from './src/lib/remark-commonplace-breaks.ts';
 import { rehypeMedia } from './src/lib/rehype-media.ts';
+import react from '@astrojs/react';
+import sanity from '@sanity/astro';
+import { loadEnv } from 'vite';
+
+// astro.config runs before Astro loads .env, so read the Sanity settings here.
+const env = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
 
 // Fonts come from the installed Fontsource packages. Astro preloads them and
 // generates metric-matched fallbacks, so text doesn't jump when they arrive.
@@ -89,6 +95,19 @@ export default defineConfig({
         optional: true,
         default: '',
       }),
+      // Sanity is optional: without a project ID only Markdown content is built.
+      PUBLIC_SANITY_PROJECT_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default: '',
+      }),
+      PUBLIC_SANITY_DATASET: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default: 'production',
+      }),
     },
   },
 
@@ -96,7 +115,20 @@ export default defineConfig({
     layout: 'constrained',
   },
 
-  integrations: [mdx(), sitemap(), icon()],
+  integrations: [
+    react(),
+    sanity({
+      projectId: env.PUBLIC_SANITY_PROJECT_ID || 'missing-project-id',
+      dataset: env.PUBLIC_SANITY_DATASET || 'production',
+      apiVersion: '2026-09-24',
+      useCdn: false,
+      studioBasePath: '/studio',
+      studioRouterHistory: 'hash',
+    }),
+    mdx(),
+    sitemap(),
+    icon(),
+  ],
 
   vite: {
     plugins: [tailwindcss()],

@@ -1,5 +1,7 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getCommonplaceEntries } from '@/lib/content';
+import PortableText from '@/components/sanity/PortableText.astro';
 import PageLayout from '@/layouts/PageLayout.astro';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 import CommonplaceTags from '@/components/commonplace/CommonplaceTags.astro';
@@ -8,7 +10,6 @@ import {
   getCommonplaceSharedTags,
   commonplaceTitle,
   renderCommonplaceSource,
-  sortCommonplaceEntries,
   type CommonplaceEntry,
 } from '@/lib/commonplace';
 
@@ -20,11 +21,7 @@ interface Props {
 }
 
 export async function getStaticPaths() {
-  const allItems = sortCommonplaceEntries(
-    await getCollection('commonplace', ({ data }) => {
-      return !data.draft && data.locale === 'en';
-    })
-  );
+  const allItems = await getCommonplaceEntries();
   const sharedTags = getCommonplaceSharedTags(allItems);
 
   return allItems.map((entry, index) => ({
@@ -39,7 +36,8 @@ export async function getStaticPaths() {
 }
 
 const { entry, sharedTags, newer, older } = Astro.props;
-const { Content } = await render(entry);
+// Sanity entries carry Portable Text instead of a Markdown body.
+const Content = entry.portableText ? undefined : (await render(entry)).Content;
 
 const { title, type, publishedAt, source, image, imageAlt, audioUrl, videoUrl, tags } = entry.data;
 const displayTitle = commonplaceTitle(title) || 'Commonplace';
@@ -121,7 +119,7 @@ const description = source || title || 'From The Commonplace.';
     />}
 
     <div class="prose prose-lg dark:prose-invert max-w-none">
-      <Content />
+      {Content ? <Content /> : <PortableText value={entry.portableText} />}
     </div>
 
     <nav

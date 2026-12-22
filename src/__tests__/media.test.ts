@@ -41,6 +41,13 @@ describe('imageSrcset', () => {
     expect(imageSrcset(`${MEDIA}.example.com/blog-media/a.jpg`)).toBeUndefined();
   });
 
+  it('resizes Sanity images with its own CDN parameters', () => {
+    const sanity = 'https://cdn.sanity.io/images/p1/production/abc-1200x800.jpg';
+    expect(imageSrcset(sanity)).toBe(
+      [320, 640, 1280].map((w) => `${sanity}?w=${w}&q=75&auto=format&fit=max ${w}w`).join(', ')
+    );
+  });
+
   it('falls back to the original when there is no srcset', () => {
     expect(imageAttributes('/blog-media/animated.gif')).toEqual({
       src: `${MEDIA}/blog-media/animated.gif`,

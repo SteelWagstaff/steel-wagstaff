@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { getBlogEntries, getCommonplaceEntries } from '@/lib/content';
 import type { APIContext } from 'astro';
 import siteConfig from '@/config/site.config';
 import { buildRssItems } from '@/lib/rss';
@@ -24,9 +25,9 @@ function formatRfc822Date(date: Date): string {
 
 export async function GET(context: APIContext) {
   const [posts, playlists, commonplace] = await Promise.all([
-    getCollection('blog'),
+    getBlogEntries(),
     getCollection('music'),
-    getCollection('commonplace'),
+    getCommonplaceEntries(),
   ]);
 
   const site = context.site?.toString() ?? siteConfig.url;

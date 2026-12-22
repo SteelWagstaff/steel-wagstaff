@@ -1,12 +1,12 @@
 ---
 import BlogLayout from '@/layouts/BlogLayout.astro';
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import { getBlogEntries } from '@/lib/content';
+import PortableText from '@/components/sanity/PortableText.astro';
 import { getReadingTime } from '@/lib/utils';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => {
-    return data.locale === 'en' && data.draft !== true;
-  });
+  const posts = await getBlogEntries();
 
   return posts.map((post) => ({
     params: { slug: post.id.replace('en/', '') },
@@ -15,7 +15,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+// Sanity posts carry Portable Text instead of a Markdown body.
+const Content = post.portableText ? undefined : (await render(post)).Content;
 ---
 
 <BlogLayout
@@ -31,5 +32,5 @@ const { Content } = await render(post);
   tags={post.data.tags}
   slug={post.id}
 >
-  <Content />
+  {Content ? <Content /> : <PortableText value={post.portableText} />}
 </BlogLayout>

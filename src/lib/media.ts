@@ -10,6 +10,8 @@
  * zone: `/cdn-cgi/image/<options>/<source>` resizes on the fly (each width is a
  * separate transformation against the monthly allowance) and picks AVIF or
  * WebP per browser, so no resized copies are generated or stored.
+ *
+ * Images uploaded to Sanity are resized by Sanity's own image CDN instead.
  */
 
 export const SITE_ORIGIN = 'https://steelwagstaff.info';
@@ -71,15 +73,21 @@ function resizeSource(src: string): string | undefined {
   return RESIZABLE.test(path) ? `${SITE_ORIGIN}/${encodePath(path)}` : undefined;
 }
 
-/** A Cloudflare-resized URL for the image at the given width. */
+/** Images uploaded to Sanity, which its CDN resizes from URL parameters. */
+const SANITY_IMAGES = 'https://cdn.sanity.io/images/';
+
+/** A resized URL for the image at the given width. */
 export function resizedImageUrl(src: string, width: number): string | undefined {
+  if (src.startsWith(SANITY_IMAGES)) {
+    return `${src.split(/[?#]/, 1)[0]}?w=${width}&q=75&auto=format&fit=max`;
+  }
   const source = resizeSource(src);
   return source && `${SITE_ORIGIN}/cdn-cgi/image/width=${width},quality=75,format=auto/${source}`;
 }
 
 /** A srcset of resized versions, or undefined if the image can't be resized. */
 export function imageSrcset(src: string): string | undefined {
-  if (!resizeSource(src)) return undefined;
+  if (!src.startsWith(SANITY_IMAGES) && !resizeSource(src)) return undefined;
   return IMAGE_WIDTHS.map((width) => `${resizedImageUrl(src, width)} ${width}w`).join(', ');
 }
 

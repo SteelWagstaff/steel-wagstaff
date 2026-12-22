@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCommonplaceEntries } from '@/lib/content';
 import PageLayout from '@/layouts/PageLayout.astro';
 import CommonplaceArchive from '@/components/commonplace/CommonplaceArchive.astro';
 import {
@@ -7,15 +7,10 @@ import {
   getCommonplacePageEntries,
   getCommonplaceCounts,
   getCommonplaceSharedTags,
-  sortCommonplaceEntries,
 } from '@/lib/commonplace';
 
 export async function getStaticPaths() {
-  const allItems = sortCommonplaceEntries(
-    await getCollection('commonplace', ({ data }) => {
-      return !data.draft && data.locale === 'en';
-    })
-  );
+  const allItems = await getCommonplaceEntries();
   const totalPages = getCommonplacePageCount(allItems.length);
   const sharedTags = getCommonplaceSharedTags(allItems);
 
