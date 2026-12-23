@@ -121,6 +121,9 @@ const podcasts = defineCollection({
   }),
 });
 
+// A Tumblr blog. The URL is left out when the post no longer exists.
+const tumblrBlog = z.object({ name: z.string(), url: z.url().optional() });
+
 // Commonplace collection — Quotations, photos, videos, and audio from tumblr
 const commonplace = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/commonplace' }),
@@ -132,6 +135,8 @@ const commonplace = defineCollection({
     image: z.string().optional(), // For photos - URL string, not asset import
     imageAlt: z.string().optional(),
     link: z.url().optional(), // Page the entry is about, or where its image came from
+    // For reposts: the blog it came from, and the original poster if that was someone else
+    repost: z.object({ from: tumblrBlog, original: tumblrBlog.optional() }).optional(),
     audioUrl: z.string().optional(), // For audio files
     audioEmbedUrl: z.url().optional(), // For Spotify and SoundCloud players
     videoUrl: z.string().optional(), // For videos

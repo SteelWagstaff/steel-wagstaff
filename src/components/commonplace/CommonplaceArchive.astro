@@ -11,6 +11,7 @@ import {
 import { buildCommonplacePreview } from '@/lib/commonplace-preview';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 import CommonplaceTags from '@/components/commonplace/CommonplaceTags.astro';
+import RepostCredit from '@/components/commonplace/RepostCredit.astro';
 import { formatDate } from '@/lib/utils';
 
 interface Props {
@@ -248,6 +249,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
                 <time datetime={item.data.publishedAt.toISOString()}>
                   {formatDate(item.data.publishedAt, 'short')}
                 </time>
+                {item.data.repost && <RepostCredit repost={item.data.repost} />}
                 {item.data.source && <span
                   >via <Fragment set:html={renderCommonplaceSource(item.data.source)}
                 /></span>}
