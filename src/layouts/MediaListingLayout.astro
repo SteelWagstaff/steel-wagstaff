@@ -17,9 +17,11 @@ interface Props {
   badge: string;
   icon: ComponentProps<typeof Icon>['name'];
   entries: ComponentProps<typeof MediaGrid>['entries'];
+  /** Address of an RSS feed to link to. */
+  feed?: string;
 }
 
-const { title, description, heading, tagline, badge, icon, entries } = Astro.props;
+const { title, description, heading, tagline, badge, icon, entries, feed } = Astro.props;
 const hasIntro = Astro.slots.has('default');
 ---
 
@@ -37,7 +39,10 @@ const hasIntro = Astro.slots.has('default');
 
     <h1 slot="title">{heading}</h1>
 
-    <p slot="description">{tagline}</p>
+    <p slot="description">
+      {tagline}
+      {feed && <> {' '}<a href={feed} class="text-link">Follow by RSS</a>. </>}
+    </p>
   </Hero>
 
   {hasIntro && <section class="bg-background border-border border-t py-[var(--space-section-md)]">

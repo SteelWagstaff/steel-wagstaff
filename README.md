@@ -156,6 +156,7 @@ New entries appear in the feeds automatically, in full. Tumblr reposts are left 
 
 - `/rss.xml`: the 200 newest blog posts, playlists and commonplace entries
 - `/blog/rss.xml`: the 50 newest blog posts
+- `/music/rss.xml`: the 100 newest playlists and mixtapes
 - `/commonplace/rss.xml`: the 250 newest commonplace entries
 
 Change the limits in `src/config/rss.config.ts`.
