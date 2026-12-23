@@ -30,4 +30,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW0DaiYjq-YfPgCYYOoeX5HP
 
 ### Book Wisdom
 
-This week's passage was chosen by Dave and comes from Flannery O'Connor's first novel [Wise Blood](https://www.amazon.com/Wise-Blood-Novel-FSG-Classics/dp/0374530637). Featured image for the post by [Tom Marcello]https:s://www.flickr.com/photos/11447043@N00/359987461) [![https:ps://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.pnghttps:tps://creativecommons.org/licenses/by-sa/2.0/ "Attribution-ShareAlike License")
+This week's passage was chosen by Dave and comes from Flannery O'Connor's first novel [Wise Blood](https://www.amazon.com/Wise-Blood-Novel-FSG-Classics/dp/0374530637). Featured image for the post by [Tom Marcello](https://www.flickr.com/photos/11447043@N00/359987461) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))

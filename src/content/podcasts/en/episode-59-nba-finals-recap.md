@@ -18,7 +18,7 @@ In this week's episode Steel and Dave are joined by their old friend Spencer. It
 
 - City of Meridian, Idaho's POOP SCOOT 5K Run [Poster](https://www.meridiancity.org/uploadedFiles/Departments/Public_Works/PWW%20Poop%20Scoot%20Poster%2004012015%20SD\(1\).pdf)
     
-    <figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2016/06/IMG_5703.jpg" alt="poop scoot fun run registration number" width="900" /><figcaption>Poop Scoot Fun Run!</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/poop-scoot-fun-run.jpg" alt="poop scoot fun run registration number" width="900" /><figcaption>Poop Scoot Fun Run!</figcaption></figure>
     
     ### Favorite Bench Guys
     
@@ -27,7 +27,7 @@ In this week's episode Steel and Dave are joined by their old friend Spencer. It
 - <figure class="align-none"><img src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3443.png&w=350&h=254" alt="Sasha Kaun" width="350" /><figcaption>Generic dad Sasha Kaun</figcaption></figure>
 - Channing Frye (because his face is 50% skinnier than the rest of his team
     
-    <figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2016/06/Screen-Shot-2016-06-30-at-9.55.01-AM.png" alt="Cavs team photo" width="1147" /><figcaption>Channing Frye is not like the others</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/Screen-Shot-2016-06-30-at-9.55.01-AM.png" alt="Cavs team photo" width="1147" /><figcaption>Channing Frye is not like the others</figcaption></figure>
 - Mysterious but radical [Warriors employee?/superfan?/all-around awesome dude](https://www.instagram.com/p/3icetHGPiq/)
 
 ### Post-Finals NBA Stuff

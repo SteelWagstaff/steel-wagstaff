@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 31: Men&#039;s Hair Care Tips, The Apocalypse, Unchained Melodies: Apocalypse Now Edition, and The Circle"
+title: "Episode 31: Men's Hair Care Tips, The Apocalypse, Unchained Melodies: Apocalypse Now Edition, and The Circle"
 publishedAt: 2015-09-04
 author: steel
 podcast: "Off the Chain"
 episode: 31
 audioUrl: "https://media.steelwagstaff.info/episode_031.mp3"
 image: "/podcast-media/5571367765_055a522a1b_b_apocalypse.jpg"
-imageAlt: "Episode 31: Men&#039;s Hair Care Tips, The Apocalypse, Unchained Melodies: Apocalypse Now Edition, and The Circle"
+imageAlt: "Episode 31: Men's Hair Care Tips, The Apocalypse, Unchained Melodies: Apocalypse Now Edition, and The Circle"
 tags: []
 draft: false
 locale: en
@@ -101,4 +101,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW3WeqzL5Gfj8oQT9VXttJ-E
 
 This week's edition of Book Wisdom comes from Dave Eggers' satire of the new media and tech industries, _[The Circle](https://knopfdoubleday.com/book/232010/the-circle/)_.
 
-Photo by [Abode of Chaos](https://www.flickr.com/photos/40936370@N00/5571367765) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Photo by [Abode of Chaos](https://www.flickr.com/photos/40936370@N00/5571367765) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

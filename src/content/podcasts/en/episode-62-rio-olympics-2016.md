@@ -21,7 +21,7 @@ This week Dave and Steel are joined by Steel's old friend Jack Bangerter to talk
 Mastery of these three topics are sure to make you the center of any late summer social gathering you might be lucky enough to attend. You're welcome.
 
 - Edible Crayons! Examples [here](https://www.amazon.com/Wee-Can-Too-Organic-Crayons/dp/B005PO4PM0), [here](https://www.youtube.com/watch?v=H7iYr9Xbivc) and [here](https://www.mommypotamus.com/how-to-make-crayons/) \[Dave\]
-- The battle over the "[demonic chipmunk](https://www.clarionledger.com/story/news/politics/2016/07/19/scomiss-hughes-gunn/87283634/)" in the Mississippi legislature. UPDATE: The Mississippi Supreme Court is [on the case]https:s://blogs.wsj.com/law/2016/07/19/state-high-court-considers-case-of-the-demon-chipmunk/)! \[Steel\]
+- The battle over the "[demonic chipmunk](https://www.clarionledger.com/story/news/politics/2016/07/19/scomiss-hughes-gunn/87283634/)" in the Mississippi legislature. UPDATE: The Mississippi Supreme Court is [on the case](https://blogs.wsj.com/law/2016/07/19/state-high-court-considers-case-of-the-demon-chipmunk/)! \[Steel\]
 - [Metallic hydrogen](https://www.extremetech.com/extreme/233474-scientists-are-closing-in-on-turning-hydrogen-into-a-metal) and superconductor possibilities \[Jack\]
 
 ### The 2016 Summer Olympic Games
@@ -46,7 +46,7 @@ Mastery of these three topics are sure to make you the center of any late summer
 - Mongolian wrestler celebrating too early, gives up penalty point, and loses bronze medal. [Coaches strip to protest](https://www.usatoday.com/story/sports/olympics/rio-2016/2016/08/21/mongolian-wrestling-coaches-go-nuts-strip-down-after-unfavorable-decision/89076210/). Crowd cheers “Mongolia, Mongolia” \[Steel\]
 - Dutch gymnast [faceplants on high bar](https://www.youtube.com/watch?v=_ffk7qTC0IM). Gets up and nails rest of routine. Heroic. \[Steel\]
 - Frank “The Gorilla Hulk” Molinaro--the most ‘jersey shore’ US athlete in Olympic history, [got bitten while wrestling](https://www.youtube.com/watch?v=8ZEfwcjBquU). He narrowly lost out on a Bronze medal to an Italian guy (born in Cuba) also named Frank (heart breaker) \[Steel\].
-- Tangriev from Uzbekistan was brilliant in [+100kg men’s judo](https://stream.nbcolympics.com/judo-womens-over-78kg-mens-over-100kg-semifinals-medal-matches) in both matches. (57:42 and 1:43:22) [78 kilo women’s judo bronze B]https:s://stream.nbcolympics.com/judo-womens-under-78kg-mens-under-100kg-semifinals-medal-matches) was a breathtaking defeat \[Jack\].
+- Tangriev from Uzbekistan was brilliant in [+100kg men’s judo](https://stream.nbcolympics.com/judo-womens-over-78kg-mens-over-100kg-semifinals-medal-matches) in both matches. (57:42 and 1:43:22) [78 kilo women’s judo bronze B](https://stream.nbcolympics.com/judo-womens-under-78kg-mens-under-100kg-semifinals-medal-matches) was a breathtaking defeat \[Jack\].
 
 ### Unchained Melodies: Olympic Anthem Replacements Edition
 

@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 35: We&#039;ve Got You Covered!"
+title: "Episode 35: We've Got You Covered!"
 publishedAt: 2015-10-09
 author: steel
 podcast: "Off the Chain"
 episode: 35
 audioUrl: "https://media.steelwagstaff.info/episode_035.mp3"
 image: "/podcast-media/3988357319_c98698ac56_b_county-fair.jpg"
-imageAlt: "Episode 35: We&#039;ve Got You Covered!"
+imageAlt: "Episode 35: We've Got You Covered!"
 tags: []
 draft: false
 locale: en
@@ -30,4 +30,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW0VyUX-MUmQRzjs6Suy67In
 
 This week's book wisdom was provided by [Brian Teare](https://www.brianteare.net/)'s poem "[When we are on the right track, we are surprised by joy](https://www.poets.org/poetsorg/poem/when-we-are-right-track-we-are-rewarded-joy)"
 
-Featured image by [Robert Bejil Productions](https://www.flickr.com/photos/28618109@N05/3988357319) [![]https:s://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)https:ps://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [Robert Bejil Productions](https://www.flickr.com/photos/28618109@N05/3988357319) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

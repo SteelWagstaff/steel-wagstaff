@@ -10,7 +10,7 @@ tags:
 draft: false
 slug: "70924836671"
 locale: en
-audioUrl: https://www.dubyakaygee.com/BMA/BMAepisode07.mp3
+unavailable: true
 ---
 
 Malcolm X from the Black Media Archives Podcast. Such a dynamic, compelling speaker he was.

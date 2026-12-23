@@ -23,4 +23,4 @@ or standing on the sea of glass
 our words move towards  
 each other
 
-– from *Poems and Transpositions *(1980)
+– from *Poems and Transpositions* (1980)

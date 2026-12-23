@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "174119696222"
 locale: en
-audioUrl: https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=4176657470&ts=1778955079&t=03be8fb1f6071cfe75975a79b24448729c4cb166
+audioEmbedUrl: "https://bandcamp.com/EmbeddedPlayer/size=large/tracklist=false/artwork=small/track=4176657470/"
 ---
 
 Nice rainy day early summer soundtrack music for work today.

@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "50012205419"
 locale: en
-audioUrl: https://citizeninsanemedia.com/Foxygen%20-%20No%20Destruction.mp3
+audioEmbedUrl: "https://open.spotify.com/embed/track/3q207jNwy7nvJcJhitFbld"
 ---
 
 “There’s no need to be an asshole, / you’re not in Brooklyn anymore.” Best line I’ve heard in a while.

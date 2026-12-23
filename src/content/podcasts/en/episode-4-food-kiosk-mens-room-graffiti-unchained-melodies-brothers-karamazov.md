@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 4: Food Kiosk, Men&#039;s Room Graffiti, Unchained Melodies, and the Brothers Karamazov"
+title: "Episode 4: Food Kiosk, Men's Room Graffiti, Unchained Melodies, and the Brothers Karamazov"
 publishedAt: 2015-02-20
 author: steel
 podcast: "Off the Chain"
 episode: 4
 audioUrl: "https://media.steelwagstaff.info/episode_004.mp3"
 image: "/podcast-media/graffiti.jpg"
-imageAlt: "Episode 4: Food Kiosk, Men&#039;s Room Graffiti, Unchained Melodies, and the Brothers Karamazov"
+imageAlt: "Episode 4: Food Kiosk, Men's Room Graffiti, Unchained Melodies, and the Brothers Karamazov"
 tags: []
 draft: false
 locale: en

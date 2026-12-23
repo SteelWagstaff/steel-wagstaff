@@ -16,7 +16,7 @@ It took Steel three weeks to get this episode edited (which explains all the Val
 
 ## Links
 
-![Off the Chain Hall of Fame](https://otc.awesomecity.org/wp-content/uploads/sites/8/2017/03/OTC-HOF-01.png)
+![Off the Chain Hall of Fame](/podcast-media/OTC-HOF-01.png)
 
  
 
@@ -43,4 +43,4 @@ https://open.spotify.com/user/steelwagstaff/playlist/0ocbz4IiJBos3ExVlaJCJa
 
 Steel read a passage from David Foenikos' hilarious satirical novel _[The Erotic Potential of My Wife](https://www.saqibooks.co.uk/book/erotic-potential-wife/)_ \[thanks to Ewa Miernowska for the recommendation!\].
 
-Featured image by [Jan David Hanrath](https://www.flickr.com/photos/56868860@N00/149718410) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by-nd/2.0/ "Attribution-NoDerivs License")
+Featured image by [Jan David Hanrath](https://www.flickr.com/photos/56868860@N00/149718410) ([CC BY-ND 2.0](https://creativecommons.org/licenses/by-nd/2.0/))

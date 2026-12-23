@@ -6,6 +6,7 @@ import {
   commonplaceTitle,
   getCommonplaceEntryHref,
   getCommonplaceTagHref,
+  hasOwnTitle,
   linkHost,
   renderCommonplaceSource,
 } from '@/lib/commonplace';
@@ -168,27 +169,20 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
             </div>}
 
             <div class="min-w-0 flex-1">
-              <div class="mb-2 flex items-start gap-2">
-                {commonplaceTitle(item.data.title) ? (
-                  <h3 class="line-clamp-3 text-lg font-semibold">
-                    <a
-                      href={getCommonplaceEntryHref(item)}
-                      class="text-foreground hover:text-brand-500 transition-colors"
-                    >
-                      {commonplaceTitle(item.data.title)}
-                    </a>
-                  </h3>
-                ) : (
-                  <h3 class="line-clamp-3 text-lg font-semibold">
-                    <a
-                      href={getCommonplaceEntryHref(item)}
-                      class="text-foreground-muted hover:text-brand-500 transition-colors"
-                    >
-                      {getTypeLabel(item.data.type)} post
-                    </a>
-                  </h3>
-                )}
-              </div>
+              {hasOwnTitle(item) ? (
+                <h3 class="mb-2 line-clamp-3 text-lg font-semibold">
+                  <a
+                    href={getCommonplaceEntryHref(item)}
+                    class="text-foreground hover:text-brand-500 transition-colors"
+                  >
+                    {commonplaceTitle(item.data.title)}
+                  </a>
+                </h3>
+              ) : (
+                <h3 class="sr-only">
+                  {commonplaceTitle(item.data.title) || `${getTypeLabel(item.data.type)} post`}
+                </h3>
+              )}
 
               {item.data.type === 'video' && item.data.videoUrl && <div
                 class="bg-background-secondary mb-4 aspect-video overflow-hidden rounded-md"
@@ -237,6 +231,10 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
                 allow="autoplay; clipboard-write; encrypted-media"
               />}
 
+              {item.data.unavailable && <p class="text-foreground-muted mt-3 text-sm italic">
+                The {item.data.type === 'audio' ? 'recording' : 'video'} is no longer available.
+              </p>}
+
               {item.data.link && item.data.type !== 'photo' && <p class="mt-3 text-sm">
                 <a href={item.data.link} class="text-link" rel="noopener noreferrer">
                   {linkHost(item.data.link)}
@@ -247,9 +245,11 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
                 <span class="bg-background-secondary rounded-full px-2.5 py-1 font-medium">
                   {getTypeLabel(item.data.type)}
                 </span>
-                <time datetime={item.data.publishedAt.toISOString()}>
-                  {formatDate(item.data.publishedAt, 'short')}
-                </time>
+                <a href={getCommonplaceEntryHref(item)} class="text-link">
+                  <time datetime={item.data.publishedAt.toISOString()}>
+                    {formatDate(item.data.publishedAt, 'short')}
+                  </time>
+                </a>
                 {item.data.repost && <RepostCredit repost={item.data.repost} />}
                 {item.data.source && <span
                   >via <Fragment set:html={renderCommonplaceSource(item.data.source)}

@@ -10,6 +10,7 @@ tags:
 draft: false
 slug: "121023888202"
 locale: en
+audioEmbedUrl: "https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fannabsavage%2Fsets%2Fep1-1"
 ---
 
 This slays me. Utterly.

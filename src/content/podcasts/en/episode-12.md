@@ -88,4 +88,4 @@ https://www.youtube.com/watch?v=g1JBwPHr1SQ
 
 ### Book Wisdom
 
-This week's passage came from the recently deceased Uruguayan writer [Eduardo Galeano](https://america.aljazeera.com/articles/2015/4/13/eduardo-galeano-global-soccer-latin-america.html)'s classic _[Soccer in Sun and Shadow]https:s://www.amazon.com/Soccer-Sun-Shadow-Eduardo-Galeano/dp/1568584946)_.
+This week's passage came from the recently deceased Uruguayan writer [Eduardo Galeano](https://america.aljazeera.com/articles/2015/4/13/eduardo-galeano-global-soccer-latin-america.html)'s classic _[Soccer in Sun and Shadow](https://www.amazon.com/Soccer-Sun-Shadow-Eduardo-Galeano/dp/1568584946)_.

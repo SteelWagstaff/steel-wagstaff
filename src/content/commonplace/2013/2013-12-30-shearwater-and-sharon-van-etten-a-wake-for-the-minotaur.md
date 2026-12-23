@@ -10,7 +10,7 @@ tags:
 draft: false
 slug: "71636956612"
 locale: en
-audioUrl: https://grooveshark.com/s/A+Wake+For+The+Minotaur/6GJgak?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/2RrnP2RSU9e44Cr5bUSg8z"
 ---
 
 Shearwater and Sharon Van Etten, “A Wake for the Minotaur”

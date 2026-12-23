@@ -6,7 +6,7 @@ tags: []
 draft: false
 slug: "24204917452"
 locale: en
-audioUrl: https://www.ihaarecords.com/bridgetown/Mandarin%20Dynasty%20-%20Perpendicular%20Crosstalk.mp3
+audioEmbedUrl: "https://open.spotify.com/embed/track/3a828LTpqEUjNxAtTxNL0E"
 ---
 
 Mandarin Dynasty, “Perpendicular Crosstalk," Perpindicular Crosstalk (*[Bridgetown #60](http://www.bridgetownrecords.info/))*. Such a rad song. Nice job, Mike.

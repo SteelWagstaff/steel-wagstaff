@@ -22,7 +22,7 @@ Our sincerest congratulations to [Amanda Miranda Panda](https://www.boiseweekly.
 
 ### OTC Vacations
 
-- A picture of Dave's family's van: ![img024](https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2015/05/img024.jpg)
+- A picture of Dave's family's van: ![A blue Dodge Ram van parked in the woods behind a family sitting at a picnic table](/podcast-media/img024.jpg)
 - [The Hagia Sophia](https://www.hagiasophia.com/), in [Istanbul](https://travel.nationalgeographic.com/travel/city-guides/istanbul-turkey/) \[Steel's dream vacation\]
 - [Machu Picchu](https://travel.nationalgeographic.com/travel/world-heritage/machu-picchu/) \[Dave's dream vacation\]
 
@@ -31,9 +31,9 @@ Our sincerest congratulations to [Amanda Miranda Panda](https://www.boiseweekly.
 - Christopher McDougall's book _[Born to Run](https://www.chrismcdougall.com/born-to-run/)_, which features the Tarahumara Indians of northern Mexico.
 - Some photos from Arianne's trip to visit the Tarahumara people in 2006:
     
-    <figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2015/05/IMG_0339.jpg" alt="IMG_0339" width="800" /><figcaption>A landscape in the Tarahumara's native homeland.</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/IMG_0339.jpg" alt="A steep, wooded canyon below a rocky mountain peak" width="800" /><figcaption>A landscape in the Tarahumara's native homeland.</figcaption></figure>
     
-    <figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2015/05/100_0152_412.jpg" alt="100_0152_412" width="800" /><figcaption>A Tarahumara male. Notice the colorful shirt and plain white skirt, well suited for running.</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/100_0152_412.jpg" alt="A man in a white hat, bright blue shirt and white skirt sitting on a green road sign" width="800" /><figcaption>A Tarahumara male. Notice the colorful shirt and plain white skirt, well suited for running.</figcaption></figure>
 - Aron Ralston's [story](https://www.sptimes.com/2003/05/03/news_pf/Worldandnation/To_save_his_life__hik.shtml), as reported by the _St. Petersburg Times_.
 
 ### Unchained Melodies

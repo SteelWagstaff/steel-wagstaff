@@ -6,7 +6,7 @@ tags: []
 draft: false
 slug: "142254455327"
 locale: en
-audioUrl: https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=1749561478&ts=1778759549&t=ddb2c2a0a758554b8cb69c8b5a13a2242235b1bc
+audioEmbedUrl: "https://bandcamp.com/EmbeddedPlayer/size=large/tracklist=false/artwork=small/track=1749561478/"
 ---
 
 Listen/purchase: [Jonathan by Adrianne Lenker and Buck Meek](http://buckandanne.bandcamp.com/track/jonathan)

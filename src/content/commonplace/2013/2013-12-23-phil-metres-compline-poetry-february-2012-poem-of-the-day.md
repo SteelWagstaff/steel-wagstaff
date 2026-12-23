@@ -9,7 +9,7 @@ tags:
 draft: false
 slug: "70902000743"
 locale: en
-audioUrl: https://www.poetryfoundation.org/download-file?file=/audio/Compline_by_Philip_Metres.mp3
+audioUrl: "https://web.archive.org/web/20150910111938if_/https://www.poetryfoundation.org/download-file?file=/audio/Compline_by_Philip_Metres.mp3"
 ---
 
-Phil Metres, “Compline" *Poetry *[February 2012]. Poem of the day yesterday, and rightly so!
+Phil Metres, “Compline" *Poetry* [February 2012]. Poem of the day yesterday, and rightly so!

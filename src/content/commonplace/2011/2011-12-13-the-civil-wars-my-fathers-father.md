@@ -1,12 +1,12 @@
 ---
 title: The Civil Wars - My Father's Father
-type: video
+type: audio
 publishedAt: "2011-12-13T20:37:00.000Z"
 tags: []
 draft: false
 slug: "14173613923"
 locale: en
-videoUrl: https://player.vimeo.com/video/33541261
+audioEmbedUrl: "https://open.spotify.com/embed/track/3MIJwpyBlU6Bs0M47SmpOu"
 ---
 
 The Civil Wars, “My Father’s Father”

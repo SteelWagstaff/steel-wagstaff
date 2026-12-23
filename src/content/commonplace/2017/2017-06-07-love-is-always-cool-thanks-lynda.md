@@ -16,4 +16,4 @@ repost:
     url: "https://thenearsightedmonkey.tumblr.com/post/161259110639/dear-students-i-was-a-kid-growing-up-in-a"
 ---
 
-Love *is *always cool. Thanks Lynda.
+Love *is* always cool. Thanks Lynda.

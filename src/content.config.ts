@@ -146,6 +146,7 @@ const commonplace = defineCollection({
     audioUrl: z.string().optional(), // For audio files
     audioEmbedUrl: z.url().optional(), // For Spotify and SoundCloud players
     videoUrl: z.string().optional(), // For videos
+    unavailable: z.boolean().default(false), // The video or audio is gone for good
     publishedAt: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

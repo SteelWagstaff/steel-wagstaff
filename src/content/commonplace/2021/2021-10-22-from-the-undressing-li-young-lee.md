@@ -53,4 +53,4 @@ and you sing the name of life.
 
 Call everyone of you to the feast.
 
-– Li-Young Lee, from *[The Undressing](https://wwnorton.com/books/The-Undressing/). *[Read the full poem](https://aprweb.org/poems/the-undressing).
+– Li-Young Lee, from *[The Undressing](https://wwnorton.com/books/The-Undressing/).* [Read the full poem](https://aprweb.org/poems/the-undressing).

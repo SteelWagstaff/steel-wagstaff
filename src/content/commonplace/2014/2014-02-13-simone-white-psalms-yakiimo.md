@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "76535722762"
 locale: en
-audioUrl: https://grooveshark.com/s/Your+Stop/2WdDJw?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/1mlcD2dhzEHsnprjGWy8mG"
 ---
 
 Simone White, “Psalms” *Yakiimo*

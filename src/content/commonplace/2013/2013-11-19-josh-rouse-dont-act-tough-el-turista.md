@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "67487245140"
 locale: en
-audioUrl: https://grooveshark.com/s/Don+t+Act+Tough/66r88g?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/3NCffqXQrQXMGSgl5AST2I"
 ---
 
 Josh Rouse, “Don’t Act Tough" *El Turista*

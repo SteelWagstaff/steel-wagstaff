@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "83036772550"
 locale: en
-audioUrl: https://grooveshark.com/s/Donkey/2va1wM?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/61XSi0ALdZKrb0ZDgL9Y6Y"
 ---
 
 Ola Podrida, “Donkey”

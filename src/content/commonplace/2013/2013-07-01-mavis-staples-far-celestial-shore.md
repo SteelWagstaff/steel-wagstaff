@@ -11,4 +11,4 @@ locale: en
 videoUrl: https://www.youtube.com/embed/zvrLPIC3xwc
 ---
 
-Mavis Staples, “Far Celestial Shore” from the brand new *One True Vine *record. Excellent.
+Mavis Staples, “Far Celestial Shore” from the brand new *One True Vine* record. Excellent.

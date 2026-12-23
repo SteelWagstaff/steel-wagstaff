@@ -7,7 +7,7 @@ tags:
 draft: false
 slug: "41702215088"
 locale: en
-audioUrl: https://download.kcrw.com/audio/1403464/tu_2013-01-25-204104.mp3
+audioEmbedUrl: "https://open.spotify.com/embed/track/5D3IIGXXVnvpGU4vVzOxdF"
 ---
 
 Richard Thompson, “Salford Sunday”

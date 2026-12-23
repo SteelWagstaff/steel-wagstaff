@@ -23,7 +23,7 @@ https://twitter.com/drewmagary/status/755506490392403968
 
 ### On Cargo Shorts Generally
 
-- From the [WSJ](https://www.wsj.com/articles/nice-cargo-shorts-youre-sleeping-on-the-sofa-1470082856) and the story's [aftermath]https:s://www.wsj.com/articles/what-happened-after-i-wrote-that-cargo-shorts-story-1470402723).
+- From the [WSJ](https://www.wsj.com/articles/nice-cargo-shorts-youre-sleeping-on-the-sofa-1470082856) and the story's [aftermath](https://www.wsj.com/articles/what-happened-after-i-wrote-that-cargo-shorts-story-1470402723).
 
 ### On Khizr Khan
 

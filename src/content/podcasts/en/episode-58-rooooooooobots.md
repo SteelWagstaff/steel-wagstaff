@@ -26,4 +26,4 @@ https://open.spotify.com/user/steelwagstaff/playlist/4EuABievUgPi6DTtki8BKz
 
 This week Steel shared [David Kirby](https://www.davidkirby.com/)'s beautiful poem "[more than this](https://www.rattle.com/more-than-this-by-david-kirby/)."
 
-Featured image by [PinkMoose](https://www.flickr.com/photos/82072056@N00/4507289792) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [PinkMoose](https://www.flickr.com/photos/82072056@N00/4507289792) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

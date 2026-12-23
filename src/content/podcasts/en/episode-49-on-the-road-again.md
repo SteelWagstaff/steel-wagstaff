@@ -32,4 +32,4 @@ https://open.spotify.com/user/steelwagstaff/playlist/2pTKdz6lQ7j1WfTrTMSpBD
 
 This week's segment of book wisdom was section 5 of George Oppen's poem "[Route](https://books.google.com/books?id=E4lYwVCSPmcC&lpg=PP3&dq=george%20oppen%20collected&pg=PA194#v=onepage&q=route&f=false)" from his 1968 collection _Of Being Numerous_.
 
-Featured image by [Gilbert-Noël Sfeir Mont-Liban](https://www.flickr.com/photos/54084906@N04/16372230729) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [Gilbert-Noël Sfeir Mont-Liban](https://www.flickr.com/photos/54084906@N04/16372230729) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

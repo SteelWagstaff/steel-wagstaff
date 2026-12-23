@@ -57,4 +57,4 @@ I read a lot more journalism this month (slipping back into old habits) in place
 -   Amanda Petrusich's [extended reflections on Tokyo's love affair with blues music](https://www.oxfordamerican.org/magazine/item/1066-sweet-bitter-blues) in _Oxford American_.
 -   An [excerpt from Michel Pastoureau's latest book on color](https://www.theparisreview.org/blog/2017/02/14/the-red-of-painters/) (RED!!!) in _The Paris Review_
 
-Featured image by [Rob Hurson](https://www.flickr.com/photos/65378423@N08/14153958438) [![](https://steelwagstaff.info/wordpress/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by-sa/2.0/ "Attribution-ShareAlike License")
+Featured image by [Rob Hurson](https://www.flickr.com/photos/65378423@N08/14153958438) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))

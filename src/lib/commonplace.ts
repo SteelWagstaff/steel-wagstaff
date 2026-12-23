@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { buildCommonplaceText } from '@/lib/commonplace-preview';
 
 export const COMMONPLACE_PAGE_SIZE = 25;
 
@@ -194,6 +195,29 @@ function plainText(value: string): string {
 /** A `title`, reduced to plain text for use in a heading, meta tag or feed. */
 export function commonplaceTitle(title: string | undefined): string {
   return plainText(title ?? '').trim();
+}
+
+/** Shortest title taken for the cut-off start of a post, rather than a title of its own. */
+const MIN_CUT_TITLE_LENGTH = 40;
+
+const lettersOnly = (value: string): string =>
+  value
+    .normalize('NFKD')
+    .replace(/[^\p{L}\p{N}]/gu, '')
+    .toLowerCase();
+
+/**
+ * Whether a title is worth showing. Most imported posts never had one, so the
+ * import used "Untitled" or the start of the text, which then appeared twice.
+ */
+export function hasOwnTitle({ data, body }: CommonplaceEntry): boolean {
+  const title = commonplaceTitle(data.title);
+  const key = lettersOnly(title);
+  if (!key || key === 'untitled') return false;
+
+  const text = lettersOnly(buildCommonplaceText(data.content || body || '', Infinity));
+  if (text === key) return false;
+  return title.length < MIN_CUT_TITLE_LENGTH || !text.startsWith(key);
 }
 
 const anchorHref = (openTag: string): string => {

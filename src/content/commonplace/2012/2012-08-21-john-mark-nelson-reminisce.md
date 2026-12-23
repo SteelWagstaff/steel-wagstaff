@@ -6,7 +6,7 @@ tags: []
 draft: false
 slug: "29898226649"
 locale: en
-audioUrl: https://johnmarknelson.bandcamp.com/track/reminisce-2
+audioEmbedUrl: "https://open.spotify.com/embed/track/2Oifty7PCQctNpkFUzDB4O"
 ---
 
 John Mark Nelson, “Reminisce”

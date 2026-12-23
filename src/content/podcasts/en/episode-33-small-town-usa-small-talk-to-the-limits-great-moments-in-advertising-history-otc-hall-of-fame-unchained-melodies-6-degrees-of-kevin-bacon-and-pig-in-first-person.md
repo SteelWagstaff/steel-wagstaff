@@ -1,11 +1,11 @@
 ﻿---
-title: "Episode 33: Small Town USA, Small Talk, To the Limits, Great Moments in Advertising History, OTC Hall of Fame, Unchained Melodies: 6 Degrees of Kevin Bacon, and &quot;Pig in First Person&quot;"
+title: "Episode 33: Small Town USA, Small Talk, To the Limits, Great Moments in Advertising History, OTC Hall of Fame, Unchained Melodies: 6 Degrees of Kevin Bacon, and \"Pig in First Person\""
 publishedAt: 2015-09-18
 author: steel
 podcast: "Off the Chain"
 episode: 33
 audioUrl: "https://media.steelwagstaff.info/episode_033.mp3"
-imageAlt: "Episode 33: Small Town USA, Small Talk, To the Limits, Great Moments in Advertising History, OTC Hall of Fame, Unchained Melodies: 6 Degrees of Kevin Bacon, and &quot;Pig in First Person&quot;"
+imageAlt: "Episode 33: Small Town USA, Small Talk, To the Limits, Great Moments in Advertising History, OTC Hall of Fame, Unchained Melodies: 6 Degrees of Kevin Bacon, and \"Pig in First Person\""
 tags: []
 draft: false
 locale: en
