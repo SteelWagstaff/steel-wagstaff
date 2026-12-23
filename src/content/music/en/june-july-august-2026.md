@@ -6,7 +6,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/porcupine.jpg"
+image: "/music-media/porcupine.jpg"
 imageAlt: "Porcupine at Milwaukee Art Museum"
 spotifyEmbedId: "2n17VTEGjENpOaaPeHEo2x"
 ---

@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import PageLayout from '@/layouts/PageLayout.astro';
 import DateMeta from '@/components/ui/data-display/DateMeta.astro';
 import MediaCard from '@/components/radio/MediaCard.astro';
-import { resolveMusicImage } from '@/lib/music-image-resolver';
+import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 import heroImage from '@/assets/blog/IMG_1842.jpg';
 
 const music = await getCollection('music', ({ data }) => {
@@ -202,26 +202,17 @@ const getSlug = (id: string) => id.replace('en/', '');
         </p>
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {offTheChain.map((item) => {
-            const resolvedImage = resolveMusicImage(item.data.image);
             return <a
               href={`/podcasts/${getSlug(item.id)}`}
               class="group border-border hover:border-primary block overflow-hidden rounded-lg border transition-all hover:shadow-lg"
             >
-              {resolvedImage && <div class="bg-muted aspect-[3/2] overflow-hidden">
-                {typeof resolvedImage === 'string' ? (
-                  <img
-                    src={resolvedImage}
-                    alt={item.data.imageAlt || item.data.title}
-                    class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <Image
-                    src={resolvedImage}
-                    alt={item.data.imageAlt || item.data.title}
-                    class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                  />
-                )}
+              {item.data.image && <div class="bg-muted aspect-[3/2] overflow-hidden">
+                <OptimizedImage
+                  src={item.data.image}
+                  alt={item.data.imageAlt || item.data.title}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                  class="h-full w-full object-cover transition-transform group-hover:scale-105"
+                />
               </div>}
               <div class="p-4">
                 <h3 class="group-hover:text-primary line-clamp-2 font-semibold transition-colors">
@@ -265,26 +256,17 @@ const getSlug = (id: string) => id.replace('en/', '');
         </p>
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {themeSongs.map((item) => {
-            const resolvedImage = resolveMusicImage(item.data.image);
             return <a
               href={`/podcasts/${getSlug(item.id)}`}
               class="group border-border hover:border-primary block overflow-hidden rounded-lg border transition-all hover:shadow-lg"
             >
-              {resolvedImage && <div class="bg-muted aspect-[3/2] overflow-hidden">
-                {typeof resolvedImage === 'string' ? (
-                  <img
-                    src={resolvedImage}
-                    alt={item.data.imageAlt || item.data.title}
-                    class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                    loading="lazy"
-                  />
-                ) : (
-                  <Image
-                    src={resolvedImage}
-                    alt={item.data.imageAlt || item.data.title}
-                    class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                  />
-                )}
+              {item.data.image && <div class="bg-muted aspect-[3/2] overflow-hidden">
+                <OptimizedImage
+                  src={item.data.image}
+                  alt={item.data.imageAlt || item.data.title}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                  class="h-full w-full object-cover transition-transform group-hover:scale-105"
+                />
               </div>}
               <div class="p-4">
                 <h3 class="group-hover:text-primary line-clamp-2 font-semibold transition-colors">

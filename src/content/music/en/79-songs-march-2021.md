@@ -8,7 +8,7 @@ spotifyEmbedId: "6fAVTvTjiKtmGKlI2YfbIG"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/79-songs-march-2021.jpg"
+image: "/music-media/79-songs-march-2021.jpg"
 imageAlt: ""
 ---
 

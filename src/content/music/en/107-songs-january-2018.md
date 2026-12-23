@@ -8,7 +8,7 @@ spotifyEmbedId: "2DEUKPciWR3Hej6iAbOhLa"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/107-songs-january-2018.jpg"
+image: "/music-media/107-songs-january-2018.jpg"
 imageAlt: ""
 ---
 

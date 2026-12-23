@@ -7,7 +7,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/30-tracks-best-novemberdecember-2014.jpg"
+image: "/music-media/30-tracks-best-novemberdecember-2014.jpg"
 imageAlt: ""
 spotifyEmbedId: "2V81BLJubVKrk1Iouk19j5"
 ---

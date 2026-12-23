@@ -17,7 +17,7 @@ const mediaUrl = (process.env.PUBLIC_MEDIA_URL ?? 'https://media.steelwagstaff.i
   /\/+$/,
   ''
 );
-const folders = ['commonplace-media', 'blog-media'];
+const folders = ['commonplace-media', 'blog-media', 'music-media', 'podcast-media'];
 const dryRun = process.argv.includes('--dry-run');
 const concurrency = 6;
 

@@ -7,7 +7,7 @@ spotifyEmbedId: "3jISE2sncCKpk3bwMNScIn"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/55-songs-february-2018.jpg"
+image: "/music-media/55-songs-february-2018.jpg"
 imageAlt: ""
 ---
 

@@ -7,7 +7,7 @@ spotifyEmbedId: "5wY1RmJx3JiFniqWYSXXLA"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/another-75-songs-february-2023.jpg"
+image: "/music-media/another-75-songs-february-2023.jpg"
 imageAlt: ""
 ---
 

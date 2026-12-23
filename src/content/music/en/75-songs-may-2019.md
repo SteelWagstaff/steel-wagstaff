@@ -7,7 +7,7 @@ spotifyEmbedId: "4FxhAkNTNCQNvhXxWi5BNZ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-songs-may-2019.jpg"
+image: "/music-media/75-songs-may-2019.jpg"
 imageAlt: ""
 ---
 

@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 20
 audioUrl: "https://media.steelwagstaff.info/episode_020.mp3"
-image: "../../../assets/podcasts/jon.gif"
+image: "/podcast-media/jon.gif"
 imageAlt: "Episode 20: The Tennant, OTC Time Travel, Ask OTC, Brother vs. Brother, Unchained Melodies, and Richard Feynman"
 tags: []
 draft: false

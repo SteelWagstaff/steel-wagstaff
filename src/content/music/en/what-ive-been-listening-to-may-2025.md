@@ -8,7 +8,7 @@ spotifyEmbedId: "4aNVFWxUWrVNmtrM6xlviZ"
 tags: ["What I've Been Listening To"]
 draft: false
 locale: en
-image: ../../../assets/music/may_2025.jpg
+image: /music-media/may_2025.jpg
 imageAlt: ""
 ---
 

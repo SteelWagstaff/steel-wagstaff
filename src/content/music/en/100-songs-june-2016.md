@@ -7,7 +7,7 @@ spotifyEmbedId: "6BLHa6uiWcWc7m059djWeo"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/100-songs-june-2016.jpg"
+image: "/music-media/100-songs-june-2016.jpg"
 imageAlt: ""
 ---
 

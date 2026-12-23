@@ -7,7 +7,7 @@ spotifyEmbedId: "3GZxoCEXsmkRTZ1o4HUAd0"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/90-songs-february-2022.jpg"
+image: "/music-media/90-songs-february-2022.jpg"
 imageAlt: ""
 ---
 

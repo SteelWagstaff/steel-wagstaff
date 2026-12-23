@@ -8,7 +8,7 @@ episode: 16
 tags: []
 draft: false
 locale: en
-image: "../../../assets/music/show-16.jpg"
+image: "/music-media/show-16.jpg"
 spotifyEmbedId: "32XpByajeDKs5QnglAgWv1"
 ---
 

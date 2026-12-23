@@ -7,7 +7,7 @@ spotifyEmbedId: "0JifB1SsiVqbbFVJZDFCmQ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/57-songs-june-2018.jpg"
+image: "/music-media/57-songs-june-2018.jpg"
 imageAlt: ""
 ---
 

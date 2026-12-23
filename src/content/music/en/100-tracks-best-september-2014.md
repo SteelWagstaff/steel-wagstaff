@@ -6,7 +6,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/100-tracks-best-september-2014.jpg"
+image: "/music-media/100-tracks-best-september-2014.jpg"
 imageAlt: ""
 ---
 

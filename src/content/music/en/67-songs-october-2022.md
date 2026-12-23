@@ -8,7 +8,7 @@ spotifyEmbedId: "7g6eU40Kw7gXMIYsZHzLTV"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/67-songs-october-2022.jpg"
+image: "/music-media/67-songs-october-2022.jpg"
 imageAlt: ""
 ---
 

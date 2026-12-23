@@ -7,7 +7,7 @@ spotifyEmbedId: "46680Bl8KA3qndabGTfvuD"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/109-songs-january-2022.jpg"
+image: "/music-media/109-songs-january-2022.jpg"
 imageAlt: ""
 ---
 

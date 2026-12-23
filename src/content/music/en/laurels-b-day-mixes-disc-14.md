@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/laurels-b-day-mixes-disc-14.jpg"
+image: "/music-media/laurels-b-day-mixes-disc-14.jpg"
 imageAlt: ""
 ---
 

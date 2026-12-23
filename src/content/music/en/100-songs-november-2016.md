@@ -7,7 +7,7 @@ spotifyEmbedId: "1N4BF667RhgKaCU2pYmTVM"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/100-songs-november-2016.jpg"
+image: "/music-media/100-songs-november-2016.jpg"
 imageAlt: ""
 ---
 

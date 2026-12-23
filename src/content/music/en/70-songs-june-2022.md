@@ -8,7 +8,7 @@ spotifyEmbedId: "0x0nyPC1RNEu1UPDcdJvhv"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/70-songs-june-2022.jpg"
+image: "/music-media/70-songs-june-2022.jpg"
 imageAlt: ""
 ---
 

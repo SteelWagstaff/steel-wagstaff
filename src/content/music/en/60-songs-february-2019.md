@@ -8,7 +8,7 @@ spotifyEmbedId: "2CMbDvgNMLel2cLLtbN9UE"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/60-songs-february-2019.jpg"
+image: "/music-media/60-songs-february-2019.jpg"
 imageAlt: ""
 ---
 

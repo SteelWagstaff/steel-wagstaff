@@ -8,7 +8,7 @@ spotifyEmbedId: "0o5JtRKRkqXrlrv3m6r2Nk"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/63-songs-february-2020.jpg"
+image: "/music-media/63-songs-february-2020.jpg"
 imageAlt: ""
 ---
 

@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 15
 audioUrl: "https://media.steelwagstaff.info/ts_015.mp3"
-image: "../../../assets/podcasts/ezgif.com-video-to-gif.gif"
+image: "/podcast-media/ezgif.com-video-to-gif.gif"
 imageAlt: "Theme Songs, Episode 15: Hair"
 tags: []
 draft: false

@@ -7,7 +7,7 @@ spotifyEmbedId: "6XTTT4sFNMZYl81B9vQieu"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/40-songs-december-2017.jpg"
+image: "/music-media/40-songs-december-2017.jpg"
 imageAlt: ""
 ---
 

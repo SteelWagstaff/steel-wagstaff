@@ -8,7 +8,7 @@ spotifyEmbedId: "55Wi1jrHLsLbi0uN5MZR3G"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/seventy-five-songs-august-2015.jpg"
+image: "/music-media/seventy-five-songs-august-2015.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "3zJvk3ypjR9pjNlW6zpYn2"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/79-songs-january-2020.jpg"
+image: "/music-media/79-songs-january-2020.jpg"
 imageAlt: ""
 ---
 

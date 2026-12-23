@@ -7,7 +7,7 @@ spotifyEmbedId: "4WwNpsDII2Pny7ZhO8FWzE"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/29-songs-for-29-days-february-2016.jpg"
+image: "/music-media/29-songs-for-29-days-february-2016.jpg"
 imageAlt: ""
 ---
 

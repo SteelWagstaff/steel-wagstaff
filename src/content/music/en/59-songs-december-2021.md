@@ -7,7 +7,7 @@ spotifyEmbedId: "2X5QJXmx1gJbFkJKphNLBi"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/59-songs-december-2021.jpg"
+image: "/music-media/59-songs-december-2021.jpg"
 imageAlt: ""
 ---
 

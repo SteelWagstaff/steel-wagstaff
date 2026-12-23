@@ -7,7 +7,7 @@ spotifyEmbedId: "2ewwQavC4tg8364G9pbv66"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/100-songs-september-2017.jpg"
+image: "/music-media/100-songs-september-2017.jpg"
 imageAlt: ""
 ---
 

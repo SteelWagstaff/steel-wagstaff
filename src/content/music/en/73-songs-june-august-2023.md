@@ -8,7 +8,7 @@ spotifyEmbedId: "3RNywco3SKhiSi5pN2ZvBD"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/73-songs-june-august-2023.jpg"
+image: "/music-media/73-songs-june-august-2023.jpg"
 imageAlt: ""
 ---
 

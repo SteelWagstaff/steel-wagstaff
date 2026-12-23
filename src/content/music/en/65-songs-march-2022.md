@@ -8,7 +8,7 @@ spotifyEmbedId: "7DdB0pQEFYMvzfddqyJxpd"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/65-songs-march-2022.jpg"
+image: "/music-media/65-songs-march-2022.jpg"
 imageAlt: ""
 ---
 

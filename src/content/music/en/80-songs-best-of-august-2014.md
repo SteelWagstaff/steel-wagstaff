@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/80-songs-best-of-august-2014.jpg"
+image: "/music-media/80-songs-best-of-august-2014.jpg"
 imageAlt: ""
 spotifyEmbedId: "1YyRoqdM0MFtpmlcDWvohv"
 ---

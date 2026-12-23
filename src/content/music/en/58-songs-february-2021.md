@@ -7,7 +7,7 @@ spotifyEmbedId: "4Pgy91yZbxMGtzUmXNYl3b"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/58-songs-february-2021.jpg"
+image: "/music-media/58-songs-february-2021.jpg"
 imageAlt: ""
 ---
 

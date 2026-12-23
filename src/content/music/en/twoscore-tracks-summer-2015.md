@@ -7,7 +7,7 @@ spotifyEmbedId: "0olKtmlReDTdKHvL7AhYr6"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/twoscore-tracks-summer-2015.jpg"
+image: "/music-media/twoscore-tracks-summer-2015.jpg"
 imageAlt: ""
 ---
 

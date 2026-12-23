@@ -7,7 +7,7 @@ spotifyEmbedId: "7uEnc6qCAyeKRakfTyVl4m"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/54-songs-august-september-2022.jpg"
+image: "/music-media/54-songs-august-september-2022.jpg"
 imageAlt: ""
 ---
 

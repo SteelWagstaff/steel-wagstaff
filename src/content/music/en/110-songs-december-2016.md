@@ -7,7 +7,7 @@ spotifyEmbedId: "1Rd46ktCQzwlasEss7A38E"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/110-songs-december-2016.jpg"
+image: "/music-media/110-songs-december-2016.jpg"
 imageAlt: ""
 ---
 

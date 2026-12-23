@@ -8,7 +8,7 @@ spotifyEmbedId: "06QKnFV6lTgoiRq4nbRMst"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/another-145-songs-september-2016.jpg"
+image: "/music-media/another-145-songs-september-2016.jpg"
 imageAlt: ""
 ---
 

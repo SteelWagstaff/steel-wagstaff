@@ -8,7 +8,7 @@ spotifyEmbedId: "0I2cd0MpyvMuyeHLrquAPE"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/50-songs-october-2019.jpg"
+image: "/music-media/50-songs-october-2019.jpg"
 imageAlt: ""
 ---
 

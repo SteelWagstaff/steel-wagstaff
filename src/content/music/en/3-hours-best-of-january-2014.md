@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/3-hours-best-of-january-2014.jpg"
+image: "/music-media/3-hours-best-of-january-2014.jpg"
 imageAlt: ""
 spotifyEmbedId: "2RtuqWELBLoh8IJafV6Azz"
 ---

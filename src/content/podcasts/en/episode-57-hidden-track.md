@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 57
 audioUrl: "https://media.steelwagstaff.info/episode_057.mp3"
-image: "../../../assets/podcasts/maradona-hand.jpg"
+image: "/podcast-media/maradona-hand.jpg"
 imageAlt: "Episode 57: [Hidden Track]"
 tags: []
 draft: false

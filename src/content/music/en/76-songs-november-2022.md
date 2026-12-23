@@ -8,7 +8,7 @@ spotifyEmbedId: "3mDmABrOBinmZ0Q8cBrpp2"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/76-songs-november-2022.jpg"
+image: "/music-media/76-songs-november-2022.jpg"
 imageAlt: ""
 ---
 

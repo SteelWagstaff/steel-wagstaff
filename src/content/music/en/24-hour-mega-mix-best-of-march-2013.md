@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/24-hour-mega-mix-best-of-march-2013.jpg"
+image: "/music-media/24-hour-mega-mix-best-of-march-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "1hoQZwomqjAFfHdb0TfNi7"
 ---

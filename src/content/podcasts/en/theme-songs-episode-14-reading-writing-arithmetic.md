@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 14
 audioUrl: "https://media.steelwagstaff.info/ts_014.mp3"
-image: "../../../assets/podcasts/14767251514_f80ef9cd4d_b_reading-writing-arithmetic.jpg"
+image: "/podcast-media/14767251514_f80ef9cd4d_b_reading-writing-arithmetic.jpg"
 imageAlt: "Webster's International Dictionary"
 tags: []
 draft: false

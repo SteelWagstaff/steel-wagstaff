@@ -6,7 +6,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/50-songs-june-2019.jpg"
+image: "/music-media/50-songs-june-2019.jpg"
 imageAlt: ""
 ---
 

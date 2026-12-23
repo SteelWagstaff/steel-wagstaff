@@ -8,7 +8,7 @@ spotifyEmbedId: "75oXbF0nJrFj12k41SMoYF"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/59-songs-may-2023.jpg"
+image: "/music-media/59-songs-may-2023.jpg"
 imageAlt: ""
 ---
 

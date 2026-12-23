@@ -7,7 +7,7 @@ spotifyEmbedId: "5g6PDCFZLXTQbtulrBNwYu"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/59-songs-october-2021.jpg"
+image: "/music-media/59-songs-october-2021.jpg"
 imageAlt: ""
 ---
 

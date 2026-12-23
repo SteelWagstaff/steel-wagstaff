@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/mixtapes-for-camille-1990.jpg"
+image: "/music-media/mixtapes-for-camille-1990.jpg"
 imageAlt: ""
 ---
 

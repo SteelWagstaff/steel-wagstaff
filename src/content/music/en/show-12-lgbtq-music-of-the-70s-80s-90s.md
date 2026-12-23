@@ -9,7 +9,7 @@ tags: ["music"]
 draft: false
 locale: en
 audioUrl: "https://media.steelwagstaff.info/2012.09.27-11.00.00-D.mp3"
-image: "../../../assets/music/show-12.jpg"
+image: "/music-media/show-12.jpg"
 spotifyEmbedId: "7BiUNw40q2rxIlqVxBWihe"
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "3oCzSzAPQGrhyIUwrwnhnW"
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/chant-avec-une-nouvelle-langue-disc-1.jpg"
+image: "/music-media/chant-avec-une-nouvelle-langue-disc-1.jpg"
 imageAlt: ""
 ---
 

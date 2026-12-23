@@ -7,7 +7,7 @@ spotifyEmbedId: "1XBeUhhwZt0vtm89xO1flO"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/50-tracks-may-2016.jpg"
+image: "/music-media/50-tracks-may-2016.jpg"
 imageAlt: ""
 ---
 

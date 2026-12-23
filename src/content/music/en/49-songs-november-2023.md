@@ -7,7 +7,7 @@ spotifyEmbedId: "7al2AoFVZLXqAICsTTzYMR"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/49-songs-november-2023.jpg"
+image: "/music-media/49-songs-november-2023.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "1doX5Bh5wKf1OKBkHTbHVX"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/14-songs-november-december-2024.jpg"
+image: "/music-media/14-songs-november-december-2024.jpg"
 imageAlt: ""
 ---
 

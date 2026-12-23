@@ -8,7 +8,7 @@ spotifyEmbedId: "5Hr2rkUyoQrSbj8Hw2VTSR"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/another-125-songs-november-2019.jpg"
+image: "/music-media/another-125-songs-november-2019.jpg"
 imageAlt: ""
 ---
 

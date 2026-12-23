@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 44
 audioUrl: "https://media.steelwagstaff.info/episode_044.mp3"
-image: "../../../assets/podcasts/2015.jpg"
+image: "/podcast-media/2015.jpg"
 imageAlt: "Episode 44: The Best of 2015: The Year in Review"
 tags: []
 draft: false

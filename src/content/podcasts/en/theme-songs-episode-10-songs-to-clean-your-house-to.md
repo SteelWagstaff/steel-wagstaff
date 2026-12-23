@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 10
 audioUrl: "https://media.steelwagstaff.info/ts_010.mp3"
-image: "../../../assets/podcasts/34398837895_39c50d1196_k.jpg"
+image: "/podcast-media/34398837895_39c50d1196_k.jpg"
 imageAlt: "Theme Songs, Episode 10: Songs to Clean Your House To"
 tags: []
 draft: false

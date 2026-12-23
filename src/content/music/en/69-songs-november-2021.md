@@ -8,7 +8,7 @@ spotifyEmbedId: "2lJjnI6KVt6XdC9oxyNFNJ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/69-songs-november-2021.jpg"
+image: "/music-media/69-songs-november-2021.jpg"
 imageAlt: ""
 ---
 

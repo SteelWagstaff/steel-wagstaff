@@ -7,7 +7,7 @@ spotifyEmbedId: "4OjCtPSDowXLOfTQFB6wyC"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/43-songs-august-2020.jpg"
+image: "/music-media/43-songs-august-2020.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "3uCZGianCi8XiGICaL0sgZ"
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/laurels-b-day-mixes-disc-12.jpg"
+image: "/music-media/laurels-b-day-mixes-disc-12.jpg"
 imageAlt: ""
 ---
 

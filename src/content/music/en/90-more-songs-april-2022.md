@@ -8,7 +8,7 @@ spotifyEmbedId: "3raNbW2lqUkvLEe3rqcb4U"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/90-more-songs-april-2022.jpg"
+image: "/music-media/90-more-songs-april-2022.jpg"
 imageAlt: ""
 ---
 

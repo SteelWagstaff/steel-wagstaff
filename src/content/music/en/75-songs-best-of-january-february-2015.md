@@ -6,7 +6,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-songs-best-of-january-february-2015.jpg"
+image: "/music-media/75-songs-best-of-january-february-2015.jpg"
 imageAlt: ""
 ---
 

@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 17
 audioUrl: "https://media.steelwagstaff.info/ts_017.mp3"
-image: "../../../assets/podcasts/33904220075_49efdaf376_k.jpg"
+image: "/podcast-media/33904220075_49efdaf376_k.jpg"
 imageAlt: "Theme Songs, Episode 17: Irresistible Dance Music"
 tags: []
 draft: false

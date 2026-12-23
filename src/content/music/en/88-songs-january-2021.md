@@ -8,7 +8,7 @@ spotifyEmbedId: "0Ja4CaXs7bWgjeRVd3s42R"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/88-songs-january-2021.jpg"
+image: "/music-media/88-songs-january-2021.jpg"
 imageAlt: ""
 ---
 

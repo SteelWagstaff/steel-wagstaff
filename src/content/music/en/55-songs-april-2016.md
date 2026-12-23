@@ -7,7 +7,7 @@ spotifyEmbedId: "3uEEQ2oarqcy6rT8s3KmAF"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/55-songs-april-2016.jpg"
+image: "/music-media/55-songs-april-2016.jpg"
 imageAlt: ""
 ---
 

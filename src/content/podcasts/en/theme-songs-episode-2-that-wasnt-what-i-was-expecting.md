@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 2
 audioUrl: "https://media.steelwagstaff.info/ts_002.mp3"
-image: "../../../assets/podcasts/yolatengo_wide-20e8d2f57397f5c15fde95da114c0fbaa150bb0f.jpg"
+image: "/podcast-media/yolatengo_wide-20e8d2f57397f5c15fde95da114c0fbaa150bb0f.jpg"
 imageAlt: "Theme Songs, Episode 2: \"That Wasn't What I Was Expecting\""
 tags: []
 draft: false

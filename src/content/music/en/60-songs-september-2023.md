@@ -7,7 +7,7 @@ spotifyEmbedId: "3jgXVs0HFbtS3gQXBe4u7u"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/60-songs-september-2023.jpg"
+image: "/music-media/60-songs-september-2023.jpg"
 imageAlt: ""
 ---
 

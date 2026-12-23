@@ -7,7 +7,7 @@ spotifyEmbedId: "3vxIoKPI6bIr8hSHW9bhUm"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/35-songs-october-2023.jpg"
+image: "/music-media/35-songs-october-2023.jpg"
 imageAlt: ""
 ---
 

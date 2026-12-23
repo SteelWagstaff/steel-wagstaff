@@ -8,7 +8,7 @@ spotifyEmbedId: "0aFlPXbs07mZKho2y1GPxn"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/55-songs-july-2018.jpg"
+image: "/music-media/55-songs-july-2018.jpg"
 imageAlt: ""
 ---
 

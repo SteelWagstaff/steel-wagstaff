@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/found-mixtape-2008.jpg"
+image: "/music-media/found-mixtape-2008.jpg"
 imageAlt: ""
 ---
 

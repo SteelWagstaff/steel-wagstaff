@@ -8,7 +8,7 @@ spotifyEmbedId: "7Hlf7S6zSGtL9IrcMw2UzV"
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/discs-for-laurel-4.jpg"
+image: "/music-media/discs-for-laurel-4.jpg"
 imageAlt: ""
 ---
 

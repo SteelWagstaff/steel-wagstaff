@@ -1,12 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { Hero } from '@/components/hero';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
-import { resolveMusicImage } from '@/lib/music-image-resolver';
+import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 
 // Get all published music playlists
 const allPlaylists = await getCollection('music', ({ data }) => {
@@ -55,16 +54,12 @@ const getPlaylistUrl = (id: string) => {
           <a href={getPlaylistUrl(playlist.id)} class="group block">
             <Card class="hover:border-brand h-full transition-all duration-300 hover:shadow-lg">
               {playlist.data.image && <div class="bg-muted mb-3 aspect-video overflow-hidden">
-                {(() => {
-                  const resolvedImg = resolveMusicImage(playlist.data.image);
-                  return typeof resolvedImg === 'object' && resolvedImg ? (
-                    <Image
-                      src={resolvedImg}
-                      alt={playlist.data.imageAlt || playlist.data.title}
-                      class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                    />
-                  ) : null;
-                })()}
+                <OptimizedImage
+                  src={playlist.data.image}
+                  alt={playlist.data.imageAlt || playlist.data.title}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                  class="h-full w-full object-cover transition-transform group-hover:scale-105"
+                />
               </div>}
               <div class="flex h-full flex-col gap-3">
                 <div class="flex items-start justify-between">

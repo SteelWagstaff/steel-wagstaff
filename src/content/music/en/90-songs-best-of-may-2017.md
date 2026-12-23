@@ -8,7 +8,7 @@ spotifyEmbedId: "1UUBvjUYv98xx2gACLxhL5"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/90-songs-best-of-may-2017.jpg"
+image: "/music-media/90-songs-best-of-may-2017.jpg"
 imageAlt: ""
 ---
 

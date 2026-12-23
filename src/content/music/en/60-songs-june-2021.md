@@ -7,7 +7,7 @@ spotifyEmbedId: "6EMopplx6ZFW5o0WM5cL29"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/60-songs-june-2021.jpg"
+image: "/music-media/60-songs-june-2021.jpg"
 imageAlt: ""
 ---
 
