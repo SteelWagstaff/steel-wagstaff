@@ -130,6 +130,26 @@ tags: ['tag1', 'tag2']
 Your content here...
 ```
 
+### Commonplace Entries
+
+Name files by year, date and a short title, such as
+`src/content/commonplace/2026/2026-09-27-po-campo.md`:
+
+```markdown
+---
+title: 'Three glimpses of Po Campo'
+type: text # text, photo, video or audio
+publishedAt: '2026-09-27'
+tags: []
+---
+
+Your content here...
+```
+
+The part after the date becomes the address: `/commonplace/po-campo`. To rename a published entry
+without changing its address, add a `slug` holding the old one. Entries imported from Tumblr have one
+already (`slug: '100022650277'`); keep the quotes.
+
 ---
 
 ## Deployment
