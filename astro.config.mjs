@@ -14,6 +14,9 @@ const npmFonts = fontProviders.npm({ remote: false });
 
 export default defineConfig({
   output: 'static',
+  // Not the default `_astro`: browsers and Cloudflare may hold year-long cached
+  // 404s for files under that path.
+  build: { assets: '_assets' },
   fonts: [
     {
       provider: npmFonts,
