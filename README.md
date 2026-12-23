@@ -152,14 +152,13 @@ already (`slug: '100022650277'`); keep the quotes.
 
 ### RSS Feeds
 
-New entries appear in the feeds automatically. Each carries its 50 newest items in full, without
-Tumblr reposts:
+New entries appear in the feeds automatically, in full. Tumblr reposts are left out.
 
-- `/rss.xml`: blog, playlists and commonplace
-- `/blog/rss.xml`: blog only
-- `/commonplace/rss.xml`: commonplace only
+- `/rss.xml`: the 200 newest blog posts, playlists and commonplace entries
+- `/blog/rss.xml`: the 50 newest blog posts
+- `/commonplace/rss.xml`: the 250 newest commonplace entries
 
-Feeds are listed in `src/config/rss.config.ts`.
+Change the limits in `src/config/rss.config.ts`.
 
 ---
 
