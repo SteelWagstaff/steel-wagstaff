@@ -1,0 +1,25 @@
+---
+/** Credits the Tumblr blog an entry was reposted from, and the original poster if different. */
+import type { CommonplaceEntry } from '@/lib/commonplace';
+
+type Repost = NonNullable<CommonplaceEntry['data']['repost']>;
+
+interface Props {
+  repost: Repost;
+}
+
+const { repost } = Astro.props;
+const credits = [
+  { label: 'Reposted from', blog: repost.from },
+  ...(repost.original ? [{ label: ', originally by', blog: repost.original }] : []),
+];
+---
+
+<span>{credits.map(({ label, blog }) => <Fragment>
+  {label}{' '}
+  {blog.url ? (
+    <a href={blog.url} class="text-link" rel="noopener noreferrer">{blog.name}</a>
+  ) : (
+    blog.name
+  )}
+</Fragment>)}</span>

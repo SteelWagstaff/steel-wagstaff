@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import PageLayout from '@/layouts/PageLayout.astro';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 import CommonplaceTags from '@/components/commonplace/CommonplaceTags.astro';
+import RepostCredit from '@/components/commonplace/RepostCredit.astro';
 import {
   getCommonplaceEntryHref,
   getCommonplaceSharedTags,
@@ -44,7 +45,7 @@ const { entry, sharedTags, newer, older } = Astro.props;
 const { Content } = await render(entry);
 
 const { title, type, publishedAt, source, link, image, imageAlt, videoUrl, tags } = entry.data;
-const { audioUrl, audioEmbedUrl } = entry.data;
+const { audioUrl, audioEmbedUrl, repost } = entry.data;
 const displayTitle = commonplaceTitle(title) || 'Commonplace';
 const typeLabel = type === 'photo' ? 'Image' : type.charAt(0).toUpperCase() + type.slice(1);
 const imageSrc = image ? `/${image}`.replace(/^\/+/, '/') : undefined;
@@ -73,6 +74,7 @@ const description = source || title || 'From The Commonplace.';
         <time datetime={publishedAt.toISOString()}>
           {formatDate(publishedAt)}
         </time>
+        {repost && <RepostCredit repost={repost} />}
         {source && <span>via <Fragment set:html={renderCommonplaceSource(source)} /></span>}
       </div>
       <h1 class="text-foreground text-3xl leading-tight font-bold sm:text-4xl">{displayTitle}</h1>
