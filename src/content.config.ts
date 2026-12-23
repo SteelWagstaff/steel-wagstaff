@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { commonplaceId } from './lib/commonplace-id';
 
 // Artwork in the given R2 folder. See "Images and Media" in the README.
 const artworkIn = (folder: string) =>
@@ -126,8 +127,13 @@ const tumblrBlog = z.object({ name: z.string(), url: z.url().optional() });
 
 // Commonplace collection — Quotations, photos, videos, and audio from tumblr
 const commonplace = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/commonplace' }),
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/commonplace',
+    generateId: ({ entry, data }) => commonplaceId(entry, data.slug),
+  }),
   schema: z.object({
+    slug: z.string().optional(), // Fixes the URL; without it, the file name decides
     title: z.string().max(300).optional(),
     type: z.enum(['photo', 'video', 'audio', 'text']),
     content: z.string().optional(),
