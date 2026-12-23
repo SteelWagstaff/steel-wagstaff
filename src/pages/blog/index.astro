@@ -1,4 +1,5 @@
 ---
+import { RSS_FEEDS } from '@/config/rss.config';
 import PageLayout from '@/layouts/PageLayout.astro';
 import BlogCard from '@/components/blog/BlogCard.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -50,7 +51,7 @@ const allTags = Object.keys(tagCounts).sort(
 
     <p slot="description">
       Reflections on poetry, culture, technology, reading, education, or other things that capture
-      my attention.
+      my attention. <a href={RSS_FEEDS.blog.href} class="text-link">Follow by RSS</a>.
     </p>
   </Hero>
 

@@ -150,6 +150,17 @@ The part after the date becomes the address: `/commonplace/po-campo`. To rename 
 without changing its address, add a `slug` holding the old one. Entries imported from Tumblr have one
 already (`slug: '100022650277'`); keep the quotes.
 
+### RSS Feeds
+
+New entries appear in the feeds automatically. Each carries its 50 newest items in full, without
+Tumblr reposts:
+
+- `/rss.xml`: blog, playlists and commonplace
+- `/blog/rss.xml`: blog only
+- `/commonplace/rss.xml`: commonplace only
+
+Feeds are listed in `src/config/rss.config.ts`.
+
 ---
 
 ## Deployment
