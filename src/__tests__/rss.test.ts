@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRssItems, MAX_RSS_ITEMS, renderRss } from '@/lib/rss';
+import { buildRssItems, renderRss } from '@/lib/rss';
 import { playerPage, portableHtml } from '@/lib/rss-content';
 
 describe('RSS items', () => {
@@ -122,8 +122,8 @@ describe('RSS items', () => {
     expect(item.description).toBe('A quote.\n\nvia Albert Camus, The Myth of Sisyphus');
   });
 
-  it('keeps only the newest items once the cap is reached', () => {
-    const posts = Array.from({ length: MAX_RSS_ITEMS + 100 }, (_, index) => ({
+  it('keeps only the newest items once the limit is reached', () => {
+    const posts = Array.from({ length: 30 }, (_, index) => ({
       id: `en/post-${index}`,
       data: {
         title: `Post ${index}`,
@@ -136,14 +136,11 @@ describe('RSS items', () => {
       },
     })) as never[];
 
-    const items = buildRssItems(posts, [], [], {
-      url: 'https://example.com',
-      name: 'Steel Wagstaff',
-    });
+    const items = buildRssItems(posts, [], [], { url: 'https://example.com', name: 'S' }, 10);
 
-    expect(items).toHaveLength(MAX_RSS_ITEMS);
-    expect(items[0].title).toBe(`Post ${MAX_RSS_ITEMS + 99}`);
-    expect(items[MAX_RSS_ITEMS - 1].title).toBe('Post 100');
+    expect(items).toHaveLength(10);
+    expect(items[0].title).toBe('Post 29');
+    expect(items[9].title).toBe('Post 20');
   });
 
   it('adds an enclosure for audio entries only', () => {

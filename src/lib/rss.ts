@@ -32,9 +32,6 @@ const MAX_EXCERPT_LENGTH = 400;
 /** Longest attribution we will put in a feed description. */
 const MAX_ATTRIBUTION_LENGTH = 200;
 
-/** Newest items kept in each feed. Readers keep older ones they have already seen. */
-export const MAX_RSS_ITEMS = 50;
-
 /** Longest title made from an untitled entry's text. */
 const MAX_TITLE_LENGTH = 80;
 
@@ -107,7 +104,8 @@ export function buildRssItems(
   posts: CollectionEntry<'blog'>[],
   playlists: CollectionEntry<'music'>[],
   commonplace: CollectionEntry<'commonplace'>[],
-  site: { url: string; name: string }
+  site: { url: string; name: string },
+  limit = Infinity
 ): RssItem[] {
   const siteUrl = site.url;
 
@@ -163,7 +161,7 @@ export function buildRssItems(
 
   return [...blogItems, ...playlistItems, ...commonplaceItems]
     .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
-    .slice(0, MAX_RSS_ITEMS);
+    .slice(0, limit);
 }
 
 export interface RssChannel {

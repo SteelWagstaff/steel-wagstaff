@@ -15,7 +15,13 @@ export async function rssResponse(name: RssFeedName, site: URL | undefined): Pro
     has('commonplace') ? getCollection('commonplace') : [],
   ]);
 
-  const items = buildRssItems(posts, playlists, commonplace, { url, name: siteConfig.name });
+  const items = buildRssItems(
+    posts,
+    playlists,
+    commonplace,
+    { url, name: siteConfig.name },
+    feed.limit
+  );
   const xml = renderRss(items, {
     title: feed.title,
     description: feed.description,

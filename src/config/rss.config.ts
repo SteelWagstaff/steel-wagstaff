@@ -1,6 +1,6 @@
 import siteConfig from './site.config';
 
-/** The RSS feeds, and the collections each one carries. */
+/** The RSS feeds, the collections each one carries, and how many of the newest items it keeps. */
 export const RSS_FEEDS = {
   all: {
     title: siteConfig.name,
@@ -8,6 +8,7 @@ export const RSS_FEEDS = {
     href: '/rss.xml',
     page: '/',
     collections: ['blog', 'music', 'commonplace'],
+    limit: 200,
   },
   blog: {
     title: `${siteConfig.name}: Blog`,
@@ -15,6 +16,7 @@ export const RSS_FEEDS = {
     href: '/blog/rss.xml',
     page: '/blog/',
     collections: ['blog'],
+    limit: 50,
   },
   commonplace: {
     title: `${siteConfig.name}: The Commonplace`,
@@ -22,6 +24,7 @@ export const RSS_FEEDS = {
     href: '/commonplace/rss.xml',
     page: '/commonplace/',
     collections: ['commonplace'],
+    limit: 250,
   },
 } as const;
 
