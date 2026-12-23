@@ -1,20 +1,19 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { entrySlug, isPublished } from '@/lib/entries';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import SpotifyEmbed from '@/components/ui/content/SpotifyEmbed/SpotifyEmbed.astro';
 import { extractSpotifyId, detectSpotifyType } from '@/lib/spotify';
-import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import { getRadioGrouping, slugifyTaxonomyLabel } from '@/lib/taxonomy';
 import { formatDate } from '@/lib/utils';
 
 export async function getStaticPaths() {
-  const playlists = await getCollection('music', ({ data }) => {
-    return data.locale === 'en' && data.draft !== true;
-  });
+  const playlists = await getCollection('music', isPublished);
 
   return playlists.map((playlist) => ({
-    params: { slug: playlist.id.replace('en/', '') },
+    params: { slug: entrySlug(playlist.id) },
     props: { playlist },
   }));
 }
@@ -22,20 +21,8 @@ export async function getStaticPaths() {
 const { playlist } = Astro.props;
 const { Content } = await render(playlist);
 
-// Determine the back link based on content type
-let backLink: string;
-let backText: string;
-
-if (playlist.id.includes('show-')) {
-  backLink = '/steels-magnolias';
-  backText = "Steel's Magnolias";
-} else if (playlist.data.tags?.includes('mixtape')) {
-  backLink = '/music/mixtapes';
-  backText = 'Mixtapes';
-} else {
-  backLink = '/music/playlists';
-  backText = 'Playlists';
-}
+// The listing this entry belongs to
+const backLink = getRadioGrouping(playlist) ?? { href: '/music/', label: 'Music' };
 ---
 
 <PageLayout
@@ -52,10 +39,10 @@ if (playlist.id.includes('show-')) {
     <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">
         <a
-          href={backLink}
+          href={backLink.href}
           class="text-foreground-muted hover:text-foreground text-sm transition-colors"
         >
-          ← Back to {backText}
+          ← Back to {backLink.label}
         </a>
 
         <h1 class="font-display text-foreground text-4xl font-bold md:text-5xl">

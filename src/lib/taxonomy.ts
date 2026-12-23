@@ -21,42 +21,54 @@ interface RadioTaxonomyDescriptor extends TaxonomyDescriptor {
   kind: TaxonomyKind;
 }
 
+/** The groups on the Radio + Podcasts page. `href` is the full listing for each. */
 const RADIO_GROUPINGS = [
   {
     slug: 'playlists',
     label: 'Playlists',
     description: 'Curated playlists of favorite tracks.',
-    matches: (entry: TaxonomyEntry) =>
-      !entry.id.includes('show-') &&
-      !entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
+    href: '/music/playlists',
   },
   {
     slug: 'mixtapes',
     label: 'Mixtapes',
     description: 'Mixtapes made as gifts for family and friends.',
-    matches: (entry: TaxonomyEntry) =>
-      !entry.id.includes('show-') &&
-      entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape'),
+    href: '/music/mixtapes',
   },
   {
     slug: 'steels-magnolias',
     label: "Steel's Magnolias",
     description: "Episodes from Steel Wagstaff's former WSUM radio show.",
-    matches: (entry: TaxonomyEntry) => entry.id.includes('show-'),
+    href: '/steels-magnolias',
   },
   {
     slug: 'off-the-chain',
     label: 'Off the Chain',
     description: 'Episodes from the Off the Chain podcast.',
-    matches: (entry: TaxonomyEntry) => entry.data.podcast === 'Off the Chain',
+    href: '/off-the-chain',
   },
   {
     slug: 'theme-songs',
     label: 'Theme Songs',
     description: 'Episodes from the Theme Songs podcast.',
-    matches: (entry: TaxonomyEntry) => entry.data.podcast === 'Theme Songs',
+    href: '/theme-songs',
   },
 ] as const;
+
+export type RadioGrouping = (typeof RADIO_GROUPINGS)[number];
+
+function groupingSlug(entry: TaxonomyEntry): string {
+  if (entry.id.includes('show-')) return 'steels-magnolias';
+  if (entry.data.podcast) return slugifyTaxonomyLabel(entry.data.podcast);
+  const isMixtape = entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === 'mixtape');
+  return isMixtape ? 'mixtapes' : 'playlists';
+}
+
+/** The one group an entry belongs to, or undefined for an unknown podcast. */
+export function getRadioGrouping(entry: TaxonomyEntry): RadioGrouping | undefined {
+  const slug = groupingSlug(entry);
+  return RADIO_GROUPINGS.find((grouping) => grouping.slug === slug);
+}
 
 export function slugifyTaxonomyLabel(label: string): string {
   return label
@@ -90,7 +102,7 @@ export function getRadioTaxonomies(
   }
 
   for (const grouping of RADIO_GROUPINGS) {
-    if ([...music, ...podcasts].some(grouping.matches)) {
+    if ([...music, ...podcasts].some((entry) => getRadioGrouping(entry) === grouping)) {
       descriptors.set(grouping.slug, {
         slug: grouping.slug,
         label: grouping.label,
@@ -109,6 +121,5 @@ export function matchesRadioTaxonomy(entry: TaxonomyEntry, taxonomy: TaxonomyDes
     return entry.data.tags.some((tag) => slugifyTaxonomyLabel(tag) === taxonomy.slug);
   }
 
-  const grouping = RADIO_GROUPINGS.find((candidate) => candidate.slug === taxonomy.slug);
-  return grouping ? grouping.matches(entry) : false;
+  return getRadioGrouping(entry)?.slug === taxonomy.slug;
 }

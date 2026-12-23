@@ -1,43 +1,26 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import DateMeta from '@/components/ui/data-display/DateMeta.astro';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
-import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import { entryUrl } from '@/lib/entries';
+import { getRadioGrouping, slugifyTaxonomyLabel } from '@/lib/taxonomy';
 
 interface Props {
+  entry: CollectionEntry<'music'> | CollectionEntry<'podcasts'>;
   /** Heading level for the title: h3 under a section heading, h2 directly under the page title. */
   headingLevel?: 'h2' | 'h3';
-  title: string;
-  href: string;
-  publishedAt: Date;
-  description?: string;
-  image?: string;
-  imageAlt?: string;
-  tags?: string[];
-  groupLabel?: string;
-  groupSlug?: string;
-  episode?: number;
 }
 
-const {
-  title,
-  href,
-  publishedAt,
-  description,
-  image,
-  imageAlt,
-  tags = [],
-  groupLabel,
-  groupSlug,
-  episode,
-  headingLevel = 'h3',
-} = Astro.props;
-const Heading = headingLevel;
+const { entry, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, description, publishedAt, image, imageAlt, tags } = entry.data;
+const episode = entry.collection === 'podcasts' ? entry.data.episode : undefined;
+const grouping = getRadioGrouping(entry);
 ---
 
 <article
   class="group border-border hover:border-primary block overflow-hidden rounded-lg border transition-all hover:shadow-lg"
 >
-  <a href={href} class="block">
+  <a href={entryUrl(entry)} class="block">
     {image && <div class="bg-muted aspect-[3/2] overflow-hidden">
       <OptimizedImage
         src={image}
@@ -60,12 +43,12 @@ const Heading = headingLevel;
       <DateMeta date={publishedAt} />
     </div>
 
-    {((groupLabel && groupSlug) || tags.length > 0) && <div class="mt-3 flex flex-wrap gap-2">
-      {groupLabel && groupSlug && <a
-        href={`/radio-podcasts/topics/${groupSlug}`}
+    {(grouping || tags.length > 0) && <div class="mt-3 flex flex-wrap gap-2">
+      {grouping && <a
+        href={`/radio-podcasts/topics/${grouping.slug}`}
         class="bg-background-secondary text-foreground-muted ring-border hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200 dark:hover:bg-brand-900/20 dark:hover:text-brand-400 dark:hover:ring-brand-800 inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 transition-colors ring-inset"
       >
-        {groupLabel}
+        {grouping.label}
       </a>}
       {tags.map((tag) => <a
         href={`/radio-podcasts/topics/${slugifyTaxonomyLabel(tag)}`}

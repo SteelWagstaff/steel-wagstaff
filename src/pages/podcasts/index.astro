@@ -5,25 +5,13 @@ import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
+import { entryUrl, isPublished, newestFirst } from '@/lib/entries';
 import { formatDate } from '@/lib/utils';
 
-// Get all published podcast episodes
-const allEpisodes = await getCollection('podcasts', ({ data }) => {
-  return data.draft !== true;
-});
-
-// Filter by English locale and sort by date descending
-const episodes = allEpisodes
-  .filter((e) => e.data.locale === 'en')
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const episodes = (await getCollection('podcasts', isPublished)).sort(newestFirst);
 
 // Get unique podcasts for filtering
 const podcasts = [...new Set(episodes.map((e) => e.data.podcast))];
-
-const getEpisodeUrl = (id: string) => {
-  const slug = id.replace('en/', '');
-  return `/podcasts/${slug}`;
-};
 ---
 
 <PageLayout
@@ -72,7 +60,7 @@ const getEpisodeUrl = (id: string) => {
           class="episode-card"
           data-podcast={episode.data.podcast}
         >
-          <a href={getEpisodeUrl(episode.id)} class="group block">
+          <a href={entryUrl(episode)} class="group block">
             <Card class="hover:border-brand transition-all duration-300 hover:shadow-lg">
               <div class="flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-4">

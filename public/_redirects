@@ -1,0 +1,5 @@
+# Redirects for Cloudflare Workers static assets.
+# https://developers.cloudflare.com/workers/static-assets/redirects/
+
+/music/shows /steels-magnolias/ 301
+/music/shows/ /steels-magnolias/ 301

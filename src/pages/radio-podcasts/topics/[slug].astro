@@ -2,55 +2,25 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '@/layouts/PageLayout.astro';
 import MediaCard from '@/components/radio/MediaCard.astro';
+import { isPublished, newestFirst } from '@/lib/entries';
 import { getRadioTaxonomies, matchesRadioTaxonomy } from '@/lib/taxonomy';
 
 export async function getStaticPaths() {
-  const music = await getCollection(
-    'music',
-    ({ data }) => data.locale === 'en' && data.draft !== true
-  );
-  const podcasts = await getCollection(
-    'podcasts',
-    ({ data }) => data.locale === 'en' && data.draft !== true
-  );
-  const taxonomies = getRadioTaxonomies(music, podcasts);
-  const entries = [
-    ...music.map((entry) => ({ entry, source: 'music' as const })),
-    ...podcasts.map((entry) => ({ entry, source: 'podcasts' as const })),
-  ];
+  const music = await getCollection('music', isPublished);
+  const podcasts = await getCollection('podcasts', isPublished);
 
-  return taxonomies.map((taxonomy) => ({
+  return getRadioTaxonomies(music, podcasts).map((taxonomy) => ({
     params: { slug: taxonomy.slug },
     props: {
       taxonomy,
-      entries: entries
-        .filter(({ entry }) => matchesRadioTaxonomy(entry, taxonomy))
-        .sort((a, b) => b.entry.data.publishedAt.valueOf() - a.entry.data.publishedAt.valueOf()),
+      entries: [...music, ...podcasts]
+        .filter((entry) => matchesRadioTaxonomy(entry, taxonomy))
+        .sort(newestFirst),
     },
   }));
 }
 
 const { taxonomy, entries } = Astro.props;
-const getSlug = (id: string) => id.replace('en/', '');
-
-type MediaEntry =
-  | { entry: { id: string; data: { tags: string[]; podcast?: string } }; source: 'music' }
-  | { entry: { id: string; data: { tags: string[]; podcast?: string } }; source: 'podcasts' };
-
-const getGrouping = (entry: MediaEntry) => {
-  if (entry.source === 'podcasts') {
-    return {
-      label: entry.entry.data.podcast,
-      slug: entry.entry.data.podcast
-        ? entry.entry.data.podcast.toLowerCase().replace(/\s+/g, '-')
-        : undefined,
-    };
-  }
-  if (entry.entry.id.includes('show-'))
-    return { label: "Steel's Magnolias", slug: 'steels-magnolias' };
-  if (entry.entry.data.tags.includes('mixtape')) return { label: 'Mixtapes', slug: 'mixtapes' };
-  return { label: 'Playlists', slug: 'playlists' };
-};
 ---
 
 <PageLayout title={`${taxonomy.label} | Radio + Podcasts`} description={taxonomy.description}>
@@ -66,22 +36,7 @@ const getGrouping = (entry: MediaEntry) => {
     </header>
 
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {entries.map(({ entry, source }) => {
-        const grouping = getGrouping({ entry, source });
-        return <MediaCard
-          headingLevel="h2"
-          title={entry.data.title}
-          href={`/${source}/${getSlug(entry.id)}`}
-          publishedAt={entry.data.publishedAt}
-          description={entry.data.description}
-          image={entry.data.image}
-          imageAlt={entry.data.imageAlt}
-          tags={entry.data.tags}
-          groupLabel={grouping.label}
-          groupSlug={grouping.slug}
-          episode={source === 'podcasts' ? entry.data.episode : undefined}
-        />;
-      })}
+      {entries.map((entry) => <MediaCard headingLevel="h2" entry={entry} />)}
     </div>
   </div>
 </PageLayout>
