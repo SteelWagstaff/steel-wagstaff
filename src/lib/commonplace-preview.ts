@@ -12,6 +12,8 @@ const HTML_LINE_BREAK = /<br\s*\/?>[ \t]*\n?/gi;
 const HTML_BLOCK_END = /<\/(?:p|div|blockquote|li|h[1-6])\s*>[ \t]*\n?/gi;
 const HTML_TAG = /<[^>]*>/g;
 const MARKDOWN_IMAGE = /!\[[^\]]*\]\([^)]*\)/g;
+/** Previews sit inside a card with its own link, so links are reduced to their label. */
+const MARKDOWN_LINK = /\[([^\]]+)\]\(https?:[^)\s]*\)/g;
 /** Heading, blockquote and code-span markers carry no meaning in a flat preview. */
 const STRIPPED_MARKS = /[#>`]/g;
 
@@ -229,6 +231,7 @@ export function buildCommonplacePreview(source: string): CommonplacePreviewBlock
     .replace(HTML_BLOCK_END, '\n')
     .replace(HTML_TAG, '')
     .replace(MARKDOWN_IMAGE, '')
+    .replace(MARKDOWN_LINK, '$1')
     .replace(STRIPPED_MARKS, '')
     .split('\n');
 

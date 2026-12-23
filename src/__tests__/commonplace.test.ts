@@ -14,6 +14,7 @@ import {
   getCommonplaceTagLabels,
   renderCommonplaceSource,
   type CommonplaceEntry,
+  linkHost,
 } from '@/lib/commonplace';
 
 const entry = (id: string, tags: string[]) =>
@@ -75,6 +76,12 @@ describe('Commonplace shared tags', () => {
     ];
 
     expect(getCommonplaceTagLabels(entries).get('great-musics')).toBe('great musics');
+  });
+});
+
+describe('linkHost', () => {
+  it('shows the site without www', () => {
+    expect(linkHost('https://www.nytimes.com/2012/07/03/a.html')).toBe('nytimes.com');
   });
 });
 

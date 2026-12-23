@@ -12,6 +12,12 @@ export function remarkSpotifyEmbed() {
       // Visit all nodes to find Spotify URLs
       visit(tree, 'paragraph', (node, index, parent) => {
         try {
+          // Only a URL on its own becomes a player; a link inside a sentence stays a link.
+          const content = node.children.filter(
+            (child) => child.type !== 'text' || child.value.trim() !== ''
+          );
+          if (content.length !== 1) return;
+
           // Check each child of the paragraph
           for (const child of node.children) {
             let spotifyUrl: string | null = null;

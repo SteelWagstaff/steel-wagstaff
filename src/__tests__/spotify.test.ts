@@ -54,6 +54,24 @@ describe('remarkSpotifyEmbed', () => {
     });
   });
 
+  it('keeps a sentence that contains a Spotify link', () => {
+    const url = `https://open.spotify.com/album/${ID}`;
+    const tree: Root = {
+      type: 'root',
+      children: [
+        {
+          type: 'paragraph',
+          children: [
+            { type: 'text', value: 'From ' },
+            { type: 'link', url, children: [{ type: 'text', value: 'this album' }] },
+          ],
+        },
+      ],
+    };
+    remarkSpotifyEmbed()(tree);
+    expect(tree.children[0].type).toBe('paragraph');
+  });
+
   it('leaves other paragraphs alone', () => {
     expect(run('I found this on Spotify.').type).toBe('paragraph');
     expect(run('https://example.com/playlist/abc').type).toBe('paragraph');

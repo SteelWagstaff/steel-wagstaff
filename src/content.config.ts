@@ -131,7 +131,9 @@ const commonplace = defineCollection({
     source: z.string().optional(),
     image: z.string().optional(), // For photos - URL string, not asset import
     imageAlt: z.string().optional(),
-    audioUrl: z.string().optional(), // For audio
+    link: z.url().optional(), // Page the entry is about, or where its image came from
+    audioUrl: z.string().optional(), // For audio files
+    audioEmbedUrl: z.url().optional(), // For Spotify and SoundCloud players
     videoUrl: z.string().optional(), // For videos
     publishedAt: z.coerce.date(),
     tags: z.array(z.string()).default([]),
