@@ -6,6 +6,7 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
+import { formatDate } from '@/lib/utils';
 
 // Get all published music with mixtape tag
 const allMusic = await getCollection('music', ({ data }) => {
@@ -79,11 +80,7 @@ const getMixtapeUrl = (id: string) => {
 
                 <div class="border-border flex items-center justify-between border-t pt-2">
                   <time class="text-foreground-muted text-xs">
-                    {new Intl.DateTimeFormat('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    }).format(mixtape.data.publishedAt)}
+                    {formatDate(mixtape.data.publishedAt, 'short')}
                   </time>
                   {mixtape.data.tags?.length > 0 && <div class="flex gap-1">
                     {mixtape.data.tags.slice(0, 2).map((tag) => <Badge variant="subtle" size="sm">

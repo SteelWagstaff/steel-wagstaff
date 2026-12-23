@@ -77,6 +77,9 @@ pnpm preview    # Preview production build
 pnpm check      # Run type checker
 pnpm lint       # Run ESLint
 pnpm format     # Format code with oxfmt
+pnpm test       # Run unit and content tests
+pnpm check:links  # Find broken internal links in dist/ (run after a build)
+pnpm check:media  # Check that every image and file used in content exists in R2
 pnpm images:upload  # Upload new media in public/*-media/ to R2 (--dry-run to preview)
 ```
 

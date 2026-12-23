@@ -37,6 +37,8 @@
     "format:check": "oxfmt --check",
     "validate": "pnpm lint && pnpm check && pnpm build",
     "test": "vitest",
+    "check:links": "node scripts/check-links.mjs",
+    "check:media": "node scripts/check-media.mjs",
     "images:upload": "node scripts/upload-media.mjs"
   },
   "dependencies": {

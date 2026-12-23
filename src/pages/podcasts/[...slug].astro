@@ -5,6 +5,7 @@ import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import { formatDate } from '@/lib/utils';
 
 export async function getStaticPaths() {
   const episodes = await getCollection('podcasts', ({ data }) => {
@@ -74,11 +75,7 @@ if (episode.data.podcast === 'Off the Chain') {
 
         <div class="flex flex-wrap items-center gap-4 pt-4">
           <time class="text-foreground-muted text-sm">
-            {new Intl.DateTimeFormat('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            }).format(episode.data.publishedAt)}
+            {formatDate(episode.data.publishedAt)}
           </time>
 
           {episode.data.duration && <span

@@ -5,6 +5,7 @@ import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
+import { formatDate } from '@/lib/utils';
 
 // Get all published podcast episodes
 const allEpisodes = await getCollection('podcasts', ({ data }) => {
@@ -103,11 +104,7 @@ const getEpisodeUrl = (id: string) => {
 
                 <div class="border-border flex items-center justify-between border-t pt-2">
                   <time class="text-foreground-muted text-xs">
-                    {new Intl.DateTimeFormat('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    }).format(episode.data.publishedAt)}
+                    {formatDate(episode.data.publishedAt, 'short')}
                   </time>
                   {episode.data.duration && <span class="text-foreground-muted text-xs">
                     {episode.data.duration}

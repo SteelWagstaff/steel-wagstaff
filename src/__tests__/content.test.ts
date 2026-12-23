@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
+import { describe, expect, it } from 'vitest';
+
+const root = path.resolve(__dirname, '../content/music');
+const posts = fs
+  .readdirSync(root, { recursive: true, encoding: 'utf8' })
+  .filter((file) => /\.mdx?$/.test(file))
+  .map((file) => ({
+    file,
+    data: parseFrontmatter(fs.readFileSync(path.join(root, file), 'utf8')).frontmatter,
+  }));
+
+/** Groups of files that share the same value for a frontmatter field. */
+function duplicates(field: string): string[][] {
+  const files = new Map<string, string[]>();
+  for (const { file, data } of posts) {
+    const value = data[field];
+    if (value) files.set(String(value), [...(files.get(String(value)) ?? []), file]);
+  }
+  return [...files.values()].filter((group) => group.length > 1);
+}
+
+describe('music posts', () => {
+  it('are found', () => {
+    expect(posts.length).toBeGreaterThan(200);
+  });
+
+  // A post copied as a starting point is easy to publish half-edited.
+  it('have unique titles', () => {
+    expect(duplicates('title')).toEqual([]);
+  });
+
+  it('embed different Spotify playlists', () => {
+    expect(duplicates('spotifyEmbedId')).toEqual([]);
+  });
+});

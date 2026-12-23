@@ -11,6 +11,7 @@ import {
   sortCommonplaceEntries,
   type CommonplaceEntry,
 } from '@/lib/commonplace';
+import { formatDate } from '@/lib/utils';
 
 interface Props {
   entry: CommonplaceEntry;
@@ -68,11 +69,7 @@ const description = source || title || 'From The Commonplace.';
           typeLabel
         }</span>
         <time datetime={publishedAt.toISOString()}>
-          {publishedAt.toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
+          {formatDate(publishedAt)}
         </time>
         {source && <span>via <Fragment set:html={renderCommonplaceSource(source)} /></span>}
       </div>

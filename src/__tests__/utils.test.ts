@@ -1,5 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { getReadingTime, resolveSocialLinks } from '@/lib/utils';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { formatDate, getReadingTime, resolveSocialLinks } from '@/lib/utils';
+
+describe('formatDate', () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it.each(['America/Los_Angeles', 'UTC', 'Pacific/Auckland'])(
+    'shows the frontmatter date when built in %s',
+    (timeZone) => {
+      vi.stubEnv('TZ', timeZone);
+      expect(formatDate(new Date('2026-10-01'))).toBe('October 1, 2026');
+      expect(formatDate(new Date('2026-10-01'), 'short')).toBe('Oct 1, 2026');
+    }
+  );
+});
 
 describe('getReadingTime', () => {
   it('calculates minutes from the content word count', () => {

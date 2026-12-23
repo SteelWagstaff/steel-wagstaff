@@ -10,6 +10,7 @@ import {
 import { buildCommonplacePreview } from '@/lib/commonplace-preview';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
 import CommonplaceTags from '@/components/commonplace/CommonplaceTags.astro';
+import { formatDate } from '@/lib/utils';
 
 interface Props {
   items: CollectionEntry<'commonplace'>[];
@@ -230,11 +231,7 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
                   {getTypeLabel(item.data.type)}
                 </span>
                 <time datetime={item.data.publishedAt.toISOString()}>
-                  {item.data.publishedAt.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
+                  {formatDate(item.data.publishedAt, 'short')}
                 </time>
                 {item.data.source && <span
                   >via <Fragment set:html={renderCommonplaceSource(item.data.source)}

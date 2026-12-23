@@ -2,6 +2,12 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+// Artwork in the given R2 folder. See "Images and Media" in the README.
+const artworkIn = (folder: string) =>
+  z.string().regex(new RegExp(`^/${folder}/.+\\.(jpe?g|png|webp|avif|gif)$`, 'i'), {
+    message: `Use an image path like /${folder}/photo.jpg`,
+  });
+
 // Blog collection with Content Layer API
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
@@ -86,7 +92,7 @@ const music = defineCollection({
     audioUrls: z.array(z.union([z.url(), z.string().startsWith('/')])).optional(),
     podcast: z.string().optional(),
     episode: z.number().optional(),
-    image: z.string().optional(),
+    image: artworkIn('music-media').optional(),
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
@@ -107,7 +113,7 @@ const podcasts = defineCollection({
     episode: z.number().optional(),
     audioUrl: z.union([z.url(), z.string().startsWith('/')]).optional(),
     duration: z.string().optional(),
-    image: z.string().optional(),
+    image: artworkIn('podcast-media').optional(),
     imageAlt: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
