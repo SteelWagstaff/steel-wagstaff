@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { getRadioTaxonomies, matchesRadioTaxonomy, slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import {
+  getRadioGrouping,
+  getRadioTaxonomies,
+  matchesRadioTaxonomy,
+  slugifyTaxonomyLabel,
+} from '@/lib/taxonomy';
 
 type Entry = {
   id: string;
@@ -70,5 +75,29 @@ describe('radio taxonomies', () => {
     expect(offTheChain && matchesRadioTaxonomy(entries.podcasts[0], offTheChain)).toBe(true);
     expect(offTheChain && matchesRadioTaxonomy(entries.podcasts[1], offTheChain)).toBe(false);
     expect(themeSongs && matchesRadioTaxonomy(entries.podcasts[1], themeSongs)).toBe(true);
+  });
+});
+
+describe('getRadioGrouping', () => {
+  it.each([
+    ['a playlist', music('en/october-2026', ['monthly playlist']), 'playlists'],
+    ['a mixtape', music('en/for-camille', ['Mixtape']), 'mixtapes'],
+    ['a radio show', podcast('en/show-20-thanksgiving', "Steel's Magnolias"), 'steels-magnolias'],
+    ['an Off the Chain episode', podcast('en/episode-7', 'Off the Chain'), 'off-the-chain'],
+    ['a Theme Songs episode', podcast('en/episode-1', 'Theme Songs'), 'theme-songs'],
+  ])('puts %s in one group', (_, entry, slug) => {
+    expect(getRadioGrouping(entry)?.slug).toBe(slug);
+  });
+
+  it('does not count podcast episodes as playlists', () => {
+    const episode = podcast('en/episode-7', 'Off the Chain');
+    const playlists = getRadioTaxonomies([music('en/one', [])], [episode]).find(
+      (taxonomy) => taxonomy.slug === 'playlists'
+    );
+    expect(playlists && matchesRadioTaxonomy(episode, playlists)).toBe(false);
+  });
+
+  it('leaves an unknown podcast ungrouped', () => {
+    expect(getRadioGrouping(podcast('en/pilot', 'Something New'))).toBeUndefined();
   });
 });

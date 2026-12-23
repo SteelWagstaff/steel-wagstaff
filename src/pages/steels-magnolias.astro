@@ -1,123 +1,31 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
-import { Hero } from '@/components/hero';
-import Badge from '@/components/ui/data-display/Badge/Badge.astro';
-import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
-import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
-import { formatDate } from '@/lib/utils';
+import MediaListingLayout from '@/layouts/MediaListingLayout.astro';
+import { isPublished, newestFirst } from '@/lib/entries';
+import { getRadioGrouping } from '@/lib/taxonomy';
 
-// Get all published music shows (Steel's Magnolias)
-const allMusic = await getCollection('music', ({ data }) => {
-  return data.draft !== true;
-});
-
-// Filter to only shows (identified by 'show-' in id)
-const shows = allMusic
-  .filter((m) => m.data.locale === 'en' && m.id.includes('show-'))
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
-
-const getShowUrl = (id: string) => {
-  const slug = id.replace('en/', '');
-  return `/music/${slug}`;
-};
+const entries = (await getCollection('music', isPublished))
+  .filter((entry) => getRadioGrouping(entry)?.slug === 'steels-magnolias')
+  .sort(newestFirst);
 ---
 
-<PageLayout
-  title="Steel's Magnolias — Steel Wagstaff"
+<MediaListingLayout
+  title="Steel's Magnolias"
   description="Steel's Magnolias radio show episodes."
-  showScrollProgress
-  eagerReveal
+  heading="Steel's Magnolias"
+  tagline="A weekly music show on WSUM (91.7FM in Madison), featuring hours of curated music organized around shared themes."
+  badge="Radio Show"
+  icon="radio"
+  entries={entries}
 >
-  <Hero layout="centered" size="sm">
-    <Badge slot="badge" variant="brand" pill>
-      <Icon name="radio" size="sm" />
-      Radio Show
-    </Badge>
-
-    <h1 slot="title">Steel's Magnolias</h1>
-
-    <p slot="description">
-      A weekly music show on WSUM (91.7FM in Madison), featuring hours of curated music organized
-      around shared themes.
-    </p>
-  </Hero>
-
-  <!-- Shows Info Section -->
-  <section class="bg-background border-border border-t py-[var(--space-section-md)]">
-    <div class="mx-auto max-w-3xl px-6">
-      <div class="text-foreground-muted space-y-6">
-        <p>
-          For several months in 2012, I hosted Steel's Magnolias, a weekly music show on
-          <a href="https://wsum.org/" class="text-link">WSUM</a> (91.7FM in Madison), the University
-          of Wisconsin-Madison's student radio station. On each episode I'd play an hour or two of
-          music organized around a single shared theme.
-        </p>
-        <p>
-          Sadly, I had to stop making the show when I started a full-time job at the university. You
-          can listen to old episodes below:
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Shows Grid -->
-  <section class="bg-background py-[var(--space-section-md)]">
-    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {shows.map((show, idx) => <div data-reveal data-reveal-delay={idx % 3} class="h-full">
-          <a href={getShowUrl(show.id)} class="group block">
-            <Card
-              class="hover:border-brand h-full overflow-hidden transition-all duration-300 hover:shadow-lg"
-            >
-              {show.data.image && <div class="bg-muted mb-3 aspect-video overflow-hidden">
-                <OptimizedImage
-                  src={show.data.image}
-                  alt={show.data.imageAlt || show.data.title}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-                  class="h-full w-full object-cover transition-transform group-hover:scale-105"
-                />
-              </div>}
-              <div class="flex h-full flex-col gap-3 px-4 pb-4">
-                <div class="flex items-start justify-between">
-                  <h2
-                    class="font-display text-foreground group-hover:text-brand text-lg font-bold transition-colors"
-                  >
-                    {show.data.title}
-                  </h2>
-                  <Icon
-                    name="external-link"
-                    size="sm"
-                    class="text-foreground-muted group-hover:text-brand"
-                  />
-                </div>
-
-                {show.data.description && <p
-                  class="text-foreground-muted line-clamp-2 flex-grow text-sm"
-                >
-                  {show.data.description}
-                </p>}
-
-                <div class="border-border flex items-center justify-between border-t pt-2">
-                  <time class="text-foreground-muted text-xs">
-                    {formatDate(show.data.publishedAt, 'short')}
-                  </time>
-                  {show.data.tags?.length > 0 && <div class="flex gap-1">
-                    {show.data.tags.slice(0, 2).map((tag) => <Badge variant="default" size="sm">
-                      {tag}
-                    </Badge>)}
-                  </div>}
-                </div>
-              </div>
-            </Card>
-          </a>
-        </div>)}
-      </div>
-
-      {shows.length === 0 && <div class="py-12 text-center">
-        <p class="text-foreground-muted">No shows found.</p>
-      </div>}
-    </div>
-  </section>
-</PageLayout>
+  <p>
+    For several months in 2012, I hosted Steel's Magnolias, a weekly music show on
+    <a href="https://wsum.org/" class="text-link">WSUM</a> (91.7FM in Madison), the University of
+    Wisconsin-Madison's student radio station. On each episode I'd play an hour or two of music
+    organized around a single shared theme.
+  </p>
+  <p>
+    Sadly, I had to stop making the show when I started a full-time job at the university. You can
+    listen to old episodes below:
+  </p>
+</MediaListingLayout>

@@ -6,18 +6,11 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import ConnectWithMe from '@/components/patterns/ConnectWithMe.astro';
 import { Hero } from '@/components/hero';
 import { getCollection } from 'astro:content';
+import { entryUrl, isPublished, newestFirst } from '@/lib/entries';
 import { getReadingTime } from '@/lib/utils';
 import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
 
-// Get all published posts (exclude drafts)
-const allPosts = await getCollection('blog', ({ data }) => {
-  return data.draft !== true;
-});
-
-// Filter by English locale and sort by date
-const posts = allPosts
-  .filter((post) => post.data.locale === 'en')
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const posts = (await getCollection('blog', isPublished)).sort(newestFirst);
 
 // Separate featured posts (shown in hero section)
 const featuredPosts = posts.filter((post) => post.data.featured);
@@ -39,12 +32,6 @@ posts.forEach((post) => {
 const allTags = Object.keys(tagCounts).sort(
   (a, b) => tagCounts[b] - tagCounts[a] || tagLabels[a].localeCompare(tagLabels[b])
 );
-
-const getPostUrl = (postId: string) => {
-  // Remove locale prefix from id (e.g., "en/welcome-to-velocity" -> "welcome-to-velocity")
-  const slug = postId.replace('en/', '');
-  return `/blog/${slug}`;
-};
 ---
 
 <PageLayout
@@ -86,7 +73,7 @@ const getPostUrl = (postId: string) => {
             title={post.data.title}
             description={post.data.description}
             readingTime={getReadingTime(post.body ?? '')}
-            href={getPostUrl(post.id)}
+            href={entryUrl(post)}
             publishedAt={post.data.publishedAt}
             tags={post.data.tags}
             image={post.data.image}
@@ -162,7 +149,7 @@ const getPostUrl = (postId: string) => {
               title={post.data.title}
               description={post.data.description}
               readingTime={getReadingTime(post.body ?? '')}
-              href={getPostUrl(post.id)}
+              href={entryUrl(post)}
               publishedAt={post.data.publishedAt}
               tags={post.data.tags}
               author={post.data.author}

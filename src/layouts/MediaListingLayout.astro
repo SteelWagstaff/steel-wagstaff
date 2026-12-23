@@ -1,0 +1,61 @@
+---
+/** A page listing music or podcast entries. Put an introduction, if any, in the default slot. */
+import type { ComponentProps } from 'astro/types';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { Hero } from '@/components/hero';
+import MediaGrid from '@/components/radio/MediaGrid.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  /** Browser title, without the site name. */
+  title: string;
+  /** Description for search engines. */
+  description: string;
+  heading: string;
+  tagline: string;
+  badge: string;
+  icon: ComponentProps<typeof Icon>['name'];
+  entries: ComponentProps<typeof MediaGrid>['entries'];
+}
+
+const { title, description, heading, tagline, badge, icon, entries } = Astro.props;
+const hasIntro = Astro.slots.has('default');
+---
+
+<PageLayout
+  title={`${title} — Steel Wagstaff`}
+  description={description}
+  showScrollProgress
+  eagerReveal
+>
+  <Hero layout="centered" size="sm">
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name={icon} size="sm" />
+      {badge}
+    </Badge>
+
+    <h1 slot="title">{heading}</h1>
+
+    <p slot="description">{tagline}</p>
+  </Hero>
+
+  {hasIntro && <section class="bg-background border-border border-t py-[var(--space-section-md)]">
+    <div class="mx-auto max-w-3xl px-6">
+      <div class="text-foreground-muted space-y-6">
+        <slot />
+      </div>
+    </div>
+  </section>}
+
+  <section
+    class:list={[
+      'bg-background py-[var(--space-section-md)]',
+      !hasIntro && 'border-border border-t',
+    ]}
+  >
+    <div class="mx-auto flex max-w-6xl flex-col gap-8 px-6">
+      <MediaGrid entries={entries} />
+    </div>
+  </section>
+</PageLayout>

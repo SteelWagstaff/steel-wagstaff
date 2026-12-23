@@ -1,19 +1,18 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import { getCollection, render } from 'astro:content';
+import { entrySlug, isPublished } from '@/lib/entries';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import { getRadioGrouping, slugifyTaxonomyLabel } from '@/lib/taxonomy';
 import { formatDate } from '@/lib/utils';
 
 export async function getStaticPaths() {
-  const episodes = await getCollection('podcasts', ({ data }) => {
-    return data.locale === 'en' && data.draft !== true;
-  });
+  const episodes = await getCollection('podcasts', isPublished);
 
   return episodes.map((episode) => ({
-    params: { slug: episode.id.replace('en/', '') },
+    params: { slug: entrySlug(episode.id) },
     props: { episode },
   }));
 }
@@ -21,17 +20,8 @@ export async function getStaticPaths() {
 const { episode } = Astro.props;
 const { Content } = await render(episode);
 
-// Determine the back link based on podcast name
-let backLink = '/podcasts/';
-let backText = 'Podcasts';
-
-if (episode.data.podcast === 'Off the Chain') {
-  backLink = '/off-the-chain';
-  backText = 'Off the Chain';
-} else if (episode.data.podcast === 'Theme Songs') {
-  backLink = '/theme-songs';
-  backText = 'Theme Songs';
-}
+// The listing this entry belongs to
+const backLink = getRadioGrouping(episode) ?? { href: '/podcasts/', label: 'Podcasts' };
 ---
 
 <PageLayout
@@ -48,10 +38,10 @@ if (episode.data.podcast === 'Off the Chain') {
     <header class="border-border mb-12 border-b pb-8">
       <div class="flex flex-col gap-4">
         <a
-          href={backLink}
+          href={backLink.href}
           class="text-foreground-muted hover:text-foreground text-sm transition-colors"
         >
-          ← Back to {backText}
+          ← Back to {backLink.label}
         </a>
 
         <div class="flex items-center gap-2">

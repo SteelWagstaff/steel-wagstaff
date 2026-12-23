@@ -1,0 +1,38 @@
+---
+/** A preview of one group of entries on the Radio + Podcasts page. The slot is its introduction. */
+import type { CollectionEntry } from 'astro:content';
+import MediaCard from './MediaCard.astro';
+
+interface Props {
+  title: string;
+  /** Topic page the title links to. */
+  topic: string;
+  /** Every entry in the group, newest first. The first six are shown. */
+  entries: Array<CollectionEntry<'music'> | CollectionEntry<'podcasts'>>;
+  seeAllHref: string;
+  seeAllLabel: string;
+}
+
+const { title, topic, entries, seeAllHref, seeAllLabel } = Astro.props;
+const PREVIEW_SIZE = 6;
+---
+
+{entries.length > 0 && <section>
+  <h2 class="mb-2 text-3xl font-bold">
+    <a href={`/radio-podcasts/topics/${topic}`} class="hover:text-primary transition-colors">{
+      title
+    }</a>
+  </h2>
+  <p class="text-muted-foreground mb-6"><slot /></p>
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {entries.slice(0, PREVIEW_SIZE).map((entry) => <MediaCard entry={entry} />)}
+  </div>
+  {entries.length > PREVIEW_SIZE && <div class="mt-6">
+    <a
+      href={seeAllHref}
+      class="border-brand-500 text-brand-500 dark:text-brand-400 hover:bg-brand-500 inline-flex items-center justify-center rounded-lg border px-6 py-2 font-medium transition-colors hover:text-white"
+    >
+      {seeAllLabel}
+    </a>
+  </div>}
+</section>}
