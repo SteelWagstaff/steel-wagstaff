@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "61594245468"
 locale: en
-audioUrl: https://grooveshark.com/s/The+Soft+Beating/54mbli?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/6JVWFoBthIVnpGndLLUoHO"
 ---
 
-Efterklang, “The Soft Beating" *Magic Chairs. *Really enjoying this song while I’m working today.
+Efterklang, “The Soft Beating" *Magic Chairs.* Really enjoying this song while I’m working today.

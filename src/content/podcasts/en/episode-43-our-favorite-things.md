@@ -51,7 +51,7 @@ We're going to be taking next week off, so enjoy this one for the next little wh
 #### Animal
 
 - Dave - Giraffe
-- Steel - Otter or capybara \[embed\]https://www.facebook.com/photo.php?fbid=10208508797377064&l=64aba3b14e\[/embed\]
+- Steel - Otter or [capybara](https://www.facebook.com/photo.php?fbid=10208508797377064&l=64aba3b14e)
     
     #### Month
     

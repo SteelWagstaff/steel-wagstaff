@@ -11,4 +11,4 @@ locale: en
 videoUrl: https://www.youtube.com/embed/CMyRfIpNvPs
 ---
 
-I’m pretty excited for Moses’ *Aromanticism *record to drop later this month.
+I’m pretty excited for Moses’ *Aromanticism* record to drop later this month.

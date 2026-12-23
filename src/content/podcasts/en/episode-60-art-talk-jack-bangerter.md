@@ -18,8 +18,8 @@ This week Dave and Steel are joined by the artist Jack Bangerter, who many liste
 
 ### OTC Social Change
 
-- [Effective Altruism](https://www.effectivealtruism.org/) and [Give Well]https:s://givewell.org) \[Steel\]
-- [Vote Allies](https://voteallies.org/) \[[Jack]https:s://ww2.kqed.org/news/2016/04/06/project-aims-to-pair-u-s-citizens-with-immigrants-to-vote-together)\]
+- [Effective Altruism](https://www.effectivealtruism.org/) and [Give Well](https://givewell.org) \[Steel\]
+- [Vote Allies](https://voteallies.org/) \[[Jack](https://ww2.kqed.org/news/2016/04/06/project-aims-to-pair-u-s-citizens-with-immigrants-to-vote-together)\]
 - [Charity Water](https://donate.charitywater.org/donate/home) \[Dave\]
 - [Radical Monarchs](https://www.facebook.com/Radical-Monarchs-875969742435827/) \[Jack\]
 
@@ -27,7 +27,7 @@ This week Dave and Steel are joined by the artist Jack Bangerter, who many liste
 
 - [Jack Bangerter's art page](https://jackbangerter.net/).
 - [World Cup Hair](https://worldcuphair.tumblr.com/)
-- [World Leaders Eating Bananas](https://worldleaderseatingbananas.tumblr.com/) \[w/ [Knut Benjaminsen]https:s://knutbenjaminsen.blogspot.com/)\]
+- [World Leaders Eating Bananas](https://worldleaderseatingbananas.tumblr.com/) \[w/ [Knut Benjaminsen](https://knutbenjaminsen.blogspot.com/)\]
 
 ### Unchained Melodies: Music to Make Art To
 

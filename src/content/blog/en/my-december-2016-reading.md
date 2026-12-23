@@ -57,4 +57,4 @@ I read a lot of longform journalism on my iPad through the Pocket app. Here are
 6.  A short James Hunt article from 2015 on Mental Floss about [the hidden technological pedagogical purpose](https://mentalfloss.com/uk/technology/32106/the-true-purpose-of-solitaire-minesweeper-hearts-and-freecell) of some ubiquitous early Microsoft Windows games.
 7.  M. Allen Cunningham's Literary Hub [article about Thoreau's humor](https://lithub.com/thoreau-was-actually-funny-as-hell/) (ostensibly a book review of a new book meant to portray Thoreau as much funnier than his current public image).
 
-Featured image by [vpickering](https://www.flickr.com/photos/16688857@N03/14470842436) [![](https://steelwagstaff.info/wordpress/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by-nc-nd/2.0/ "Attribution-NonCommercial-NoDerivs License")
+Featured image by [vpickering](https://www.flickr.com/photos/16688857@N03/14470842436) ([CC BY-NC-ND 2.0](https://creativecommons.org/licenses/by-nc-nd/2.0/))

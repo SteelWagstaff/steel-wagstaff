@@ -36,3 +36,16 @@ describe('music posts', () => {
     expect(duplicates('spotifyEmbedId')).toEqual([]);
   });
 });
+
+describe('all content', () => {
+  it('has no garbled links such as https:s://', () => {
+    const content = path.resolve(__dirname, '../content');
+    const garbled = fs
+      .readdirSync(content, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.mdx?$/.test(file))
+      .filter((file) =>
+        /https?:[a-z]*:+[a-z:]*\/\//.test(fs.readFileSync(path.join(content, file), 'utf8'))
+      );
+    expect(garbled).toEqual([]);
+  });
+});

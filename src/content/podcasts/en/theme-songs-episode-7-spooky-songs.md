@@ -16,4 +16,4 @@ Ooooooooooh! This week Dave and Steel were joined by their old friend Jordan Fau
 
 https://open.spotify.com/user/steelwagstaff/playlist/0U4xnxeZdFXyp9o8n8vWdH
 
-Featured image by [NASA Goddard Photo and Video](https://www.flickr.com/photos/24662369@N07/15498245665) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [NASA Goddard Photo and Video](https://www.flickr.com/photos/24662369@N07/15498245665) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

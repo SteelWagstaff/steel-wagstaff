@@ -9,7 +9,7 @@ tags:
 draft: false
 slug: "98913471887"
 locale: en
-audioUrl: https://archive.org/download/IsleyBrothers-ItsYourThing1969/IsleyBrothers-ItsYourThing1969.mp3
+audioEmbedUrl: "https://open.spotify.com/embed/track/3ZxfehzRtB3oJcBuxWXFZQ"
 ---
 
 The Isley Brothers’ ‘It’s Your Thing" is the soundtrack to my afternoon. Couldn’t be funkier!

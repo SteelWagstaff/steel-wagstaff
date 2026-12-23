@@ -36,4 +36,4 @@ granite      basalt       pebble      stone
 the rock is held unaltered in the mind  
 as rock in earth remains itself
 
-–from *Poems and Transpositions *(1980)
+–from *Poems and Transpositions* (1980)

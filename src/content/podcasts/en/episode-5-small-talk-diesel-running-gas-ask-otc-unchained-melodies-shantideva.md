@@ -19,7 +19,7 @@ This week Dave and Steel are joined by their old friend Jordan, a Las Vegas-base
 ### Small Talk
 
 - Wired Magazine's [profile of Matt Malone](https://www.wired.com/2015/02/high-end-dumpster-diving-matt-malone/ "Wired profile of Matt Malone"), professional dumpster diver in Austin, Texas.
-- Story on [the unidentified mummified Buddhist monk](https://www.bbc.com/news/world-asia-31125338 "BBC story on mummified Buddhist monk") in Mongolia from the BBC. A more in-depth [feature]https:s://siberiantimes.com/other/others/news/n0105-mummified-monk-is-not-dead-and-in-rare-meditative-state-says-expert/) appeared in the Siberian Times.
+- Story on [the unidentified mummified Buddhist monk](https://www.bbc.com/news/world-asia-31125338 "BBC story on mummified Buddhist monk") in Mongolia from the BBC. A more in-depth [feature](https://siberiantimes.com/other/others/news/n0105-mummified-monk-is-not-dead-and-in-rare-meditative-state-says-expert/) appeared in the Siberian Times.
 - Jimmy DiResta's [YouTube channel](https://www.youtube.com/user/jimmydiresta "Jimmy DiResta's YouTube channel"). Jordan recommends starting with these two classics: Making an Aluminum Hatchet Handle: https://www.youtube.com/watch?v=DFpIIM3b3TY Making an AK47-shaped guitar for Wyclef Jean: https://www.youtube.com/watch?v=eLmKrXjTwIo
 
 ### Diesel: Running on Gas
@@ -30,9 +30,9 @@ Dave & Jordan discuss the 2013 film _Riddick_, the third in the [Chronicles of R
 
 Here are a couple of images Dave and Jordan have drawn in class to help them pass the time.
 
-<figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2015/02/geometric-patterns.jpg" alt="Geometric Patterns" width="850" /><figcaption>Geometric Pattern sketch made by Jordan during a law school course.</figcaption></figure>
+<figure class="align-none"><img src="/podcast-media/geometric-patterns.jpg" alt="Geometric Patterns" width="850" /><figcaption>Geometric Pattern sketch made by Jordan during a law school course.</figcaption></figure>
 
-<figure class="align-none"><img src="https://otc.steelwagstaff.info/wp-content/uploads/sites/8/2015/02/gentlemail.jpg" alt="Gentle Bear checks his mail. " width="850" /><figcaption>In this drawing by Dave, Gentle Bear checks his mail.</figcaption></figure> Dave has published a whole book of Gentle Bear cartoons, called _Gentle Bear: Gentle Honey_ which you can buy in [eBook form]https:s://www.amazon.com/Gentle-Bear-Honey-Dave-Jenson-ebook/dp/B009NUKBJI/ "Gentle Bear: Gentle Honey").
+<figure class="align-none"><img src="/podcast-media/gentlemail.jpg" alt="Gentle Bear checks his mail. " width="850" /><figcaption>In this drawing by Dave, Gentle Bear checks his mail.</figcaption></figure> Dave has published a whole book of Gentle Bear cartoons, called _Gentle Bear: Gentle Honey_ which you can buy in [eBook form](https://www.amazon.com/Gentle-Bear-Honey-Dave-Jenson-ebook/dp/B009NUKBJI/ "Gentle Bear: Gentle Honey").
 
 ### Unchained Melodies
 

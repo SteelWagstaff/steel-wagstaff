@@ -10,4 +10,4 @@ slug: "54342818096"
 locale: en
 ---
 
-Phosphorescent, “Song for Zula” from the *Muchacho *record. Great sound: it’s like Vic Chesnutt mixed with Bruce Springsteen if Daniel Lanois produced the sound. Haunting. Video’s not my favorite, but the sound is great.
+Phosphorescent, “Song for Zula” from the *Muchacho* record. Great sound: it’s like Vic Chesnutt mixed with Bruce Springsteen if Daniel Lanois produced the sound. Haunting. Video’s not my favorite, but the sound is great.

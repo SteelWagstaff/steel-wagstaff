@@ -50,4 +50,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW0OLchiH3fFyEsrQvEiFltt
 
 This week Steel shared passages from Henry David Thoreau's classic essay urging nonviolent resistance to unjust governments, "[Resistance to Civil Government](https://www.panarchy.org/thoreau/disobedience.1848.html)."
 
-Featured image by [DonkeyHotey](https://www.flickr.com/photos/47422005@N04/24379693695) [![]https:s://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)https:ps://creativecommons.org/licenses/by-sa/2.0/ "Attribution-ShareAlike License")
+Featured image by [DonkeyHotey](https://www.flickr.com/photos/47422005@N04/24379693695) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))

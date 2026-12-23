@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 45: Everybody&#039;s A Critic"
+title: "Episode 45: Everybody's A Critic"
 publishedAt: 2016-01-08
 author: steel
 podcast: "Off the Chain"
 episode: 45
 audioUrl: "https://media.steelwagstaff.info/episode_045.mp3"
 image: "/podcast-media/17158111309_78cfa2d74a_b_movie-theater-seats.jpg"
-imageAlt: "Episode 45: Everybody&#039;s A Critic"
+imageAlt: "Episode 45: Everybody's A Critic"
 tags: []
 draft: false
 locale: en
@@ -71,4 +71,4 @@ This week's book wisdom came from legendary film critic's Roger Ebert's memoir 
 
  
 
-Featured image by [blondinrikard](https://www.flickr.com/photos/44093058@N06/17158111309) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [blondinrikard](https://www.flickr.com/photos/44093058@N06/17158111309) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

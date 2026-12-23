@@ -6,7 +6,7 @@ tags: []
 draft: false
 slug: "22556013613"
 locale: en
-audioUrl: https://downloads.pitchforkmedia.com/xx%20-%20VCR%20%28Matthew%20Dear%20Remix%29.mp3
+audioEmbedUrl: "https://open.spotify.com/embed/track/0kpirPvzVdDag4NnoRX7eE"
 ---
 
 The XX, “VCR (Matthew Dear remix)”

@@ -11,7 +11,7 @@ tags:
 draft: false
 slug: "82413978639"
 locale: en
-audioUrl: https://stream14.mixcloud.com/c/m4a/64/0/a/d/5/58bc-5d9d-4b18-95fb-4ec51d0c1f56.m4a
+audioEmbedUrl: "https://www.mixcloud.com/widget/iframe/?feed=%2Fmadisonstorytellers%2Ftistou-of-the-green-thumbs%2F"
 ---
 
 Laurel and I told stories at a storytelling night at the Madison Public Library a few months ago. This is her story, about the children’s book [Tistou of the Green Thumbs](http://www.amazon.com/Tistou-Green-Thumbs-Maurice-Druon/dp/B0006AVLQQ/ref=sr_1_2?s=books&ie=UTF8&qid=1397249804&sr=1-2&keywords=tistou+green+thumbs+druon).

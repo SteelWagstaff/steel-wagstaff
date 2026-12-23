@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 46: New Year&#039;s Predictions"
+title: "Episode 46: New Year's Predictions"
 publishedAt: 2016-01-15
 author: steel
 podcast: "Off the Chain"
 episode: 46
 audioUrl: "https://media.steelwagstaff.info/episode_046.mp3"
 image: "/podcast-media/3248483447_95d2e9957a_b_crystal-ball.jpg"
-imageAlt: "Episode 46: New Year&#039;s Predictions"
+imageAlt: "Episode 46: New Year's Predictions"
 tags: []
 draft: false
 locale: en
@@ -18,34 +18,34 @@ This week Dave and Steel are rejoined by their friend Aaron to discuss their New
 
 ### Presidential Hair
 
-Big prediction for the coming year: presidential hair will become a [major issu](https://nypost.com/2016/01/03/hairdressers-reveal-the-secrets-of-donald-trumps-hair/)e in 2016. With that in mind, here's our list of the top 5 presidential hairstyles of all time.
+Big prediction for the coming year: presidential hair will become a [major issue](https://nypost.com/2016/01/03/hairdressers-reveal-the-secrets-of-donald-trumps-hair/) in 2016. With that in mind, here's our list of the top 5 presidential hairstyles of all time.
 
 1. **John Adams: the Nohawk.**
     
-    <figure><img src="https://www.wikipedy.com/images_a/new_a/john_adams_facts.jpg" alt="John Adams" width="564" /><figcaption>John Adams modeling the Nohwak</figcaption></figure>
+    <figure><img src="/podcast-media/john_adams.jpg" alt="John Adams" width="564" /><figcaption>John Adams modeling the Nohwak</figcaption></figure>
     
     Adams' celebrity doppelgänger: Paula Dean.
 2. **James K Polk: the original mullet.**
     
-    <figure class="align-none"><img src="https://img.sizcene.com/james_k_polk_57232.jpg" alt="James K. Polk" width="750" /><figcaption>James K. Polk, 11th president of the United States and inventor of the mullet.</figcaption></figure>
+    <figure class="align-none"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/JKP.jpg/960px-JKP.jpg" alt="James K. Polk" width="750" /><figcaption>James K. Polk, 11th president of the United States and inventor of the mullet.</figcaption></figure>
     
     Polk's celebrity doppelgänger: Mel Gibson
 3. **Franklin Pierce: the curly elevator.**
     
-    <figure class="align-none"><img src="https://i2.findthebest.com/sites/default/files/625/media/images/Franklin_Pierce_48556.jpg" alt="Franklin Pierce" width="370" /><figcaption>Franklin Pierce, sporting the 'Curly Elevator'</figcaption></figure>
+    <figure class="align-none"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Mathew_Brady_-_Franklin_Pierce_-_alternate_crop.jpg/500px-Mathew_Brady_-_Franklin_Pierce_-_alternate_crop.jpg" alt="Franklin Pierce" width="370" /><figcaption>Franklin Pierce, sporting the 'Curly Elevator'</figcaption></figure>
     
     Pierce's celebrity doppelganger: Lyle Lovett
 4. **Andrew Johnson: the man bob**
     
-    <figure class="align-none"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/President_Andrew_Johnson.jpg/220px-President_Andrew_Johnson.jpg" alt="Andrew Johnson" width="220" /><figcaption>Andrew Johnson proudly sporting the 'man bob'</figcaption></figure>
+    <figure class="align-none"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/President_Andrew_Johnson.jpg/250px-President_Andrew_Johnson.jpg" alt="Andrew Johnson" width="220" /><figcaption>Andrew Johnson proudly sporting the 'man bob'</figcaption></figure>
     
     Johnson's celebrity doppelgänger: Tommy Lee Jones
 5. **John F. Kennedy: the handsome man**
     
-    <figure class="align-none"><img src="https://www.jfklibrary.org/~/media/assets/Audiovisual/Still%20Photographs/Ernest%20Hemingway%20Photograph%20Collection/JFK%20Official.jpg" alt="John F. Kennedy" width="2217" /><figcaption>John F. Kennedy, owner of the 'handsome man' since he was a child.</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/john_f_kennedy.jpg" alt="John F. Kennedy" width="2217" /><figcaption>John F. Kennedy, owner of the 'handsome man' since he was a child.</figcaption></figure>
 6. HONORABLE MENTION: **William Howard Taft: the wounded walrus.**
     
-    <figure class="align-none"><img src="https://kuhistory.com/wp-content/uploads/2013/04/taft-2.jpg" alt="Willam H. Taft" width="1273" /><figcaption>Taft relaxes, secure in the knowledge that no one can do the wounded walrus quite the way that he can.</figcaption></figure>
+    <figure class="align-none"><img src="/podcast-media/william_h_taft.jpg" alt="Willam H. Taft" width="1273" /><figcaption>Taft relaxes, secure in the knowledge that no one can do the wounded walrus quite the way that he can.</figcaption></figure>
     
     Celebrity doppelgänger: Richard Riehle
 
@@ -63,4 +63,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW3RzOtXpqU6QHfRlcInc9rp
 
 This week Steel shared three New Year's themed poems: "[Burning the Old Year](https://www.poetryfoundation.org/poem/178317)" by Naomi Shihab Nye; "[\[untitled\]" (Celia's birthday poem)](https://epc.buffalo.edu/authors/niedecker/essay1.html) by Louis Zukofsky; and "[To the New Year](https://www.poetryfoundation.org/poem/241068)" by W.S. Merwin.
 
-Featured image by [seanmcgrath](https://www.flickr.com/photos/52798669@N00/3248483447) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [seanmcgrath](https://www.flickr.com/photos/52798669@N00/3248483447) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

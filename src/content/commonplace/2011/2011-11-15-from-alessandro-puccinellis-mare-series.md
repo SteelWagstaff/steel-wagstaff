@@ -9,4 +9,4 @@ locale: en
 image: commonplace-media/12841264237.jpg
 ---
 
-From [Alessandro Puccinelli](http://www.alessandropuccinelli.com/)’s *Mare *series
+From [Alessandro Puccinelli](http://www.alessandropuccinelli.com/)’s *Mare* series

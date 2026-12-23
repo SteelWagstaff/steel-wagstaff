@@ -25,4 +25,4 @@ O blackest and most barren! At last I saw you dead,
 Unappeasable lightning bolt strung out on the void,  
 Window now put out, and of a dark house.
 
-**– **from *Du mouvement et de l’immobilité de Douve, *translated by Galway Kinnell and Richard Pevear
+**– **from *Du mouvement et de l’immobilité de Douve,* translated by Galway Kinnell and Richard Pevear

@@ -12,6 +12,7 @@ import {
   commonplaceTitle,
   getCommonplaceTagHref,
   getCommonplaceTagLabels,
+  hasOwnTitle,
   renderCommonplaceSource,
   type CommonplaceEntry,
   linkHost,
@@ -206,5 +207,26 @@ describe('Commonplace title rendering', () => {
   it('handles a missing title', () => {
     expect(commonplaceTitle(undefined)).toBe('');
     expect(commonplaceTitle('')).toBe('');
+  });
+});
+
+describe('hasOwnTitle', () => {
+  const post = (title: string, body: string) =>
+    hasOwnTitle({ id: 'a', data: { title }, body } as unknown as CommonplaceEntry);
+
+  it('is false for a title that only repeats the text', () => {
+    expect(post('Low, "Silent Night"', '[Low](https://example.com), “Silent Night”')).toBe(false);
+    expect(
+      post(
+        'Scotsman pictured at Peebles voting station just after casting his vote on the',
+        'Scotsman pictured at Peebles voting station just after casting his vote on the referendum.'
+      )
+    ).toBe(false);
+    expect(post('Untitled', 'Anything')).toBe(false);
+  });
+
+  it('is true for a title of its own, even when the text opens with it', () => {
+    expect(post('Thatch House', 'Our thatch house perched where land ends')).toBe(true);
+    expect(post('The Grass', 'The Grass on the Mountain')).toBe(true);
   });
 });

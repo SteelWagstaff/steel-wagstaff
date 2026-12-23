@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "41245541992"
 locale: en
-audioUrl: https://grooveshark.com/s/If+I+Knew+You+Were+Coming/368lSZ?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/5qhM3qBHEIFvXL8xRe3dhb"
 ---
 
 Eileen Barton, “If I Knew You Were Coming, I’d Have Baked A Cake”

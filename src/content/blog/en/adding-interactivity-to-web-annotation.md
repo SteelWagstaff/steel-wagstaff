@@ -68,4 +68,4 @@ The most important thing for us would be to help turn Rob's working prototype in
 
 We know that there are few sticky security and implementation issues, but we have confidence in the Hypothesis dev team, and are really excited to add this functionality for all Hypothesis users and begin to reap some of the many teaching & learning benefits of having additional interactivity in a website's annotation layer. 
 
-Featured image by [Provenance Online Project](https://www.flickr.com/photos/58558794@N07/9707006091) [![](https://steelwagstaff.info/wordpress/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [Provenance Online Project](https://www.flickr.com/photos/58558794@N07/9707006091) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

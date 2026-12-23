@@ -19,7 +19,7 @@ This week Dave and Steel are joined by Dave's friend Rosie. Together the trio de
 ### OTC Vistas
 
 - Rosie: [The Spiral Jetty](https://www.diaart.org/sites/main/spiraljetty) \[an earthwork by Robert Smithson\] in the Great Salt Lake, Utah
-- Steel: [Gandria](https://en.wikipedia.org/wiki/Gandria)/[Lugan](https://en.wikipedia.org/wiki/Lugano)o, Ticino, Switzerland
+- Steel: [Gandria](https://en.wikipedia.org/wiki/Gandria)/[Lugano](https://en.wikipedia.org/wiki/Lugano), Ticino, Switzerland
 - Dave: [Marion Lake](https://en.wikipedia.org/wiki/Marion_Lake_%28Teton_County,_Wyoming%29), Wyoming
 
 ### Small Talk

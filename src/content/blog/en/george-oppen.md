@@ -31,7 +31,7 @@ The reason I'm writing this post though is that I felt immensely moved as I came
 
 > Phil: not sure whether I replied to your letter -- nothing I regard as pathology, but I note with a certain dizzy feeling that I become markedly elderly in my ways -- I no longer seem to keep track of mail --- or know where anything _is_ \- - - - Well. A very odd thing to happen to a child.
 
-<figure><img title="Harvey Shapiro by David Shankbone" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Harvey_Shapiro_by_David_Shankbone.jpg/300px-Harvey_Shapiro_by_David_Shankbone.jpg" alt="Harvey Shapiro by David Shankbone" width="300" height="225"><figcaption>Harvey Shapiro by David Shankbone (Photo credit: Wikipedia)</figcaption></figure>
+<figure><img title="Harvey Shapiro by David Shankbone" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Harvey_Shapiro_by_David_Shankbone.jpg/330px-Harvey_Shapiro_by_David_Shankbone.jpg" alt="Harvey Shapiro by David Shankbone" width="300" height="225"><figcaption>Harvey Shapiro by David Shankbone (Photo credit: Wikipedia)</figcaption></figure>
 
 This could be an early confession of encroaching dementia, but I think it more likely an apology for being so late in replying to correspondence. The first clear description of actual mental deterioration occurs in a Fall 1975 letter to [Harvey Shapiro](https://www.smartishpace.com/interviews/harvey_shapiro/), a New York poet and longtime friend, where he includes this handwritten insert along with his typed letter:
 

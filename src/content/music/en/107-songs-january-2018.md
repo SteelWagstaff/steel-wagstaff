@@ -12,5 +12,5 @@ image: "/music-media/107-songs-january-2018.jpg"
 imageAlt: ""
 ---
 
-Here's a playlist of 7 hours of music I listened to and enjoyed in January 2018. Happy New Year and all that. Records I spent a bit of time with were Villagers' _Darling Arithmetic_, Monster Rally's _Flowering Jungle _and Liam Hayes' _Slurrup_, but it was a good month all around, and fairly eclectic. Hope you enjoy!
+Here's a playlist of 7 hours of music I listened to and enjoyed in January 2018. Happy New Year and all that. Records I spent a bit of time with were Villagers' _Darling Arithmetic_, Monster Rally's _Flowering Jungle_ and Liam Hayes' _Slurrup_, but it was a good month all around, and fairly eclectic. Hope you enjoy!
 

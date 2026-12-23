@@ -102,4 +102,4 @@ I read _so much_ longform over the summer on Pocket (reverting back to bad habit
 -   Julia Dauer writing about [names and St. Jude](https://entropymag.org/name-tags-6-patron-saints/) for _Entropy._
 -   Tom Schaub with [the best story about Thomas Pynchon](https://thomaspynchon.com/playing-bridge-with-thomas-pynchon/) I've ever heard.
 
-Featured image by [Steve Halama](https://unsplash.com/photos/KyFm-uhCAZI) [![](https://steelwagstaff.info/wordpress/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by-nc-sa/2.0/ "Attribution-NonCommercial-ShareAlike License")
+Featured image by [Steve Halama](https://unsplash.com/photos/KyFm-uhCAZI) ([CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/))

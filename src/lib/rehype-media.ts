@@ -3,7 +3,7 @@
  * with Cloudflare-resized versions for images.
  *
  * Content refers to media by site paths (`/commonplace-media/…`,
- * `/blog-media/…`). Images written as Markdown arrive here as elements; images
+ * `/podcast-media/…`). Images written as Markdown arrive here as elements; images
  * written as inline HTML arrive as raw strings, because Astro parses raw HTML
  * only after user plugins run, so both forms are handled.
  */
@@ -12,7 +12,7 @@ import type { Element, Root } from 'hast';
 import { imageAttributes, mediaUrl } from './media';
 
 const CONTENT_SIZES = '(max-width: 768px) 100vw, 768px';
-const MEDIA_PATH = /^\.?\/?(commonplace|blog)-media\//;
+const MEDIA_PATH = /^\.?\/?(commonplace|blog|music|podcast)-media\//;
 
 const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 

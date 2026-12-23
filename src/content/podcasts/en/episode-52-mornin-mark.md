@@ -1,5 +1,5 @@
 ﻿---
-title: "Episode 52: Mornin&#039; Mark"
+title: "Episode 52: Mornin' Mark"
 publishedAt: 2016-03-04
 author: steel
 podcast: "Off the Chain"

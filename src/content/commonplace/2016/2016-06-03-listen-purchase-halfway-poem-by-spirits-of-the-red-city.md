@@ -6,7 +6,7 @@ tags: []
 draft: false
 slug: "145367443542"
 locale: en
-audioUrl: https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=1942068499&ts=1778359226&t=78c59bb4aaefa5795bcd8b4608c87af3f91a4a4b
+audioEmbedUrl: "https://bandcamp.com/EmbeddedPlayer/size=large/tracklist=false/artwork=small/track=1942068499/"
 ---
 
 Listen/purchase: [Halfway Poem by Spirits of the Red City](http://spiritsoftheredcity.bandcamp.com/track/halfway-poem-2)

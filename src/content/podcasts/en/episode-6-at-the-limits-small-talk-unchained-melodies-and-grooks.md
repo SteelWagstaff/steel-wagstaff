@@ -23,7 +23,7 @@ Dave recommends checking out these two books about Ernest Shackleton, both calle
 - [Alfred Lansing's book](https://www.amazon.com/Endurance-Shackletons-Incredible-Alfred-Lansing/dp/078670621X/ref=sr_1_1?ie=UTF8&qid=1425410122&sr=8-1), a non-fiction account written by a professional historian.
 - [Frank Arthur Worsley's book](https://www.amazon.com/Endurance-Frank-Arthur-Worsley/dp/0393319946/ref=sr_1_5?ie=UTF8&qid=1425410122&sr=8-5), a first-person memoir written by the Endurance's commander and Shackleton's colleague Frank Worsley.
 
-Steel recommends this [fascinating 2006 profile](https://www.runnersworld.com/trail-runner-profiles/trail-yiannis-kouros?page=single) of Greek-Australian ultramarathoner Yiannos Kouros from _Runner's World_. Kouros also maintains his [own website]https:s://www.yianniskouros.gr/index.php/en/ "Yiannis Kouros"), with more biographical information for the curious.
+Steel recommends this [fascinating 2006 profile](https://www.runnersworld.com/trail-runner-profiles/trail-yiannis-kouros?page=single) of Greek-Australian ultramarathoner Yiannos Kouros from _Runner's World_. Kouros also maintains his [own website](https://www.yianniskouros.gr/index.php/en/ "Yiannis Kouros"), with more biographical information for the curious.
 
 ### Small Talk
 
@@ -43,4 +43,4 @@ Mina Tindle: L'Astrakan
 
 ### Book Wisdom
 
-The poems Steel read in this episode come from Danish scientist [Piet Hein](https://www.piethein.com/piet_hein-en.html)'s book _[Grooks]https:s://www.amazon.com/Grooks-Piet-Hein/dp/0385041403)_.
+The poems Steel read in this episode come from Danish scientist [Piet Hein](https://www.piethein.com/piet_hein-en.html)'s book _[Grooks](https://www.amazon.com/Grooks-Piet-Hein/dp/0385041403)_.

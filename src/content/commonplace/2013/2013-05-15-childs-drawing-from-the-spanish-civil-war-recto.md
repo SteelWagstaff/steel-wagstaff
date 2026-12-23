@@ -16,6 +16,6 @@ repost:
 
 > **Child’s drawing from the Spanish Civil War**
 > 
-> Recto:  [Bombardment of the population of Madrid by the fascist airforce]. Verso:  *Rafael Cerrillo Dobal, Colonia Escolar German Araudo, Alcañiz Teruel Edad 13 años *[Rafael Cerrillo Dobal, Student Camp German Araudo, Alcañiz Teruel Age 13 years].
+> Recto:  [Bombardment of the population of Madrid by the fascist airforce]. Verso:  *Rafael Cerrillo Dobal, Colonia Escolar German Araudo, Alcañiz Teruel Edad 13 años* [Rafael Cerrillo Dobal, Student Camp German Araudo, Alcañiz Teruel Age 13 years].
 > 
 > From our online exhibit: [They Still Draw Pictures](http://libraries.ucsd.edu/speccoll/tsdp/)

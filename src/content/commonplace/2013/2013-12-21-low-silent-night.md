@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "70662007538"
 locale: en
-audioUrl: https://grooveshark.com/s/Silent+Night/57veXm?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/48K5yi5cwcaSJ6W8C5l3lX"
 ---
 
 Low, "Silent Night"

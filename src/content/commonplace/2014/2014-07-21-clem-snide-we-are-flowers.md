@@ -9,7 +9,7 @@ tags:
 draft: false
 slug: "92388164137"
 locale: en
-audioUrl: https://bandcamp.com/stream_redirect?enc=mp3-128&track_id=709271262&ts=1778955080&t=64e0b879b4a14b08e1716a66853d36cec082e77a
+audioEmbedUrl: "https://bandcamp.com/EmbeddedPlayer/size=large/tracklist=false/artwork=small/track=709271262/"
 ---
 
 Clem Snide, We Are Flowers.

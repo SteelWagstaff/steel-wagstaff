@@ -10,7 +10,7 @@ tags:
 draft: false
 slug: "70811476876"
 locale: en
-audioUrl: https://grooveshark.com/s/Christmas+In+Prison/3qQRNG?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/5XzCXx3M5q9K3EPD6poLRd"
 ---
 
 Joshua James, “Christmas in Prison”

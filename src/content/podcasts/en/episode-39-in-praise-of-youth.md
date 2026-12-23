@@ -34,4 +34,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW2gDp7lE6LHDcsUd6YmyEJf
 
 This week Dave shared a passage from Cormac McCarthy's post-apocalyptic novel _[The Road](https://www.amazon.com/The-Road-Cormac-McCarthy/dp/0307387895)_.
 
-Featured image by [Rosino](https://www.flickr.com/photos/84301190@N00/43746379) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by-sa/2.0/ "Attribution-ShareAlike License")
+Featured image by [Rosino](https://www.flickr.com/photos/84301190@N00/43746379) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))

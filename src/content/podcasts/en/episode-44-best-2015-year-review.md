@@ -14,7 +14,7 @@ locale: en
 
 This week Dave and Steel reflect on the year that was 2015. We discuss news you might have missed in science, technology, and medicine, and give our 2015: The Year in Review summary, covering highlights from the year in sports, and share our list of bests from 2015 (new bands, food, day trips, films, children's books, podcasts, films, magazines, humans, and social issues), say goodbye to some prominent people who died this last year, share great music from Leon Bridges, Anna B. Savage, Nathaniel Rateliff & the Night Sweats, The Tallest Man on Earth, The Handsome Family, and Dom La Nena & Rosemary Standley, before closing the episode out with some timeless wisdom from Abraham Lincoln's second inaugural address.
 
-![2015!](https://appskyworld.com/wp-content/uploads/2014/12/2015.jpg)
+![2015!](/podcast-media/sparkler_2015.jpg)
 
 ## Links
 

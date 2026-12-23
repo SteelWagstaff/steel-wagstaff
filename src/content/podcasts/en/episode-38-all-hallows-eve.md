@@ -1,12 +1,12 @@
 ﻿---
-title: "Episode 38: All Hallows&#039; Eve!"
+title: "Episode 38: All Hallows' Eve!"
 publishedAt: 2015-10-30
 author: steel
 podcast: "Off the Chain"
 episode: 38
 audioUrl: "https://media.steelwagstaff.info/episode_038.mp3"
 image: "/podcast-media/10601198054_0a503594d2_b_ghost.jpg"
-imageAlt: "Episode 38: All Hallows&#039; Eve!"
+imageAlt: "Episode 38: All Hallows' Eve!"
 tags: []
 draft: false
 locale: en
@@ -29,4 +29,4 @@ https://www.youtube.com/playlist?list=PLcPWWK79NBW3bgI4Rx9pailYPX5Cn\_YHP
 
 Jordan read "The White Wolf" from _Scary Stories to Tell in the Dark_, a book which features haunting tales collected and retold by Alvin Schwartz and very memorable illustrations by Stephen Gammell.
 
-Featured image by [vandalog](https://www.flickr.com/photos/25814320@N02/10601198054) [![]https:s://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)https:ps://creativecommons.org/licenses/by-sa/2.0/ "Attribution-ShareAlike License")
+Featured image by [vandalog](https://www.flickr.com/photos/25814320@N02/10601198054) ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/))

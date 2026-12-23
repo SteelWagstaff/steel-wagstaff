@@ -10,7 +10,7 @@ tags:
 draft: false
 slug: "71758938373"
 locale: en
-audioUrl: https://grooveshark.com/s/My+Indian+Red/4qYRU7?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/1VVcNmW450cKwe7HPR6XyZ"
 ---
 
 Danny Barker and Baby Dodd’s Trio, “My Indian Red”

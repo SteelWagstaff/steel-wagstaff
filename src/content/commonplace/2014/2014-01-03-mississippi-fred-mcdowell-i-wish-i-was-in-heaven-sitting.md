@@ -9,7 +9,7 @@ tags:
 draft: false
 slug: "72038471956"
 locale: en
-audioUrl: https://grooveshark.com/s/I+Wish+I+Was+In+Heaven+Sitting+Down/2vi1hT?src=5
+audioEmbedUrl: "https://open.spotify.com/embed/track/3yIFBN3LmPnpYpnbd9NBor"
 ---
 
 Mississippi Fred McDowell, “I Wish I Was in Heaven Sitting Down”

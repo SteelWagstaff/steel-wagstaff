@@ -8,7 +8,7 @@ tags:
 draft: false
 slug: "69729300918"
 locale: en
-audioUrl: https://grooveshark.com/#!/s/Oh+The+Vampyre/4vCzhg
+audioEmbedUrl: "https://open.spotify.com/embed/track/1kVldzaapI8eVkOM6Tpse8"
 ---
 
 “Oh the Vampyre”, A.A. Bondy, *When the Devil’s Loose*

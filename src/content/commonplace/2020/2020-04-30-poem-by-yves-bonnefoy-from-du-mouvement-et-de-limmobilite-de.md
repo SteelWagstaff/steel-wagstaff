@@ -39,4 +39,4 @@ Ta conscience ensevelie,*
 *Parole jetée matérielle  
 Sur l’origine et la nuit?*
 
-– from *Du mouvement et de l’immobilité de Douve, *translated by Galway Kinnell and Richard Pevear
+– from *Du mouvement et de l’immobilité de Douve,* translated by Galway Kinnell and Richard Pevear

@@ -18,7 +18,7 @@ This week Dave and Steel are joined once again by their friend Spencer to discus
 
 ### Ringworld
 
-Ringworld is [a series of 5 books](https://en.wikipedia.org/wiki/Ringworld_series) written by [Larry Niven]https:s://www.larryniven.net/) between 1970 and 2002, with four prequels, cowritten with Edward Lerner and published between 2007 and 2010. Read more about the Ringworld at [its wikihttps:ps://larryniven.wikia.com/wiki/Ringworld).
+Ringworld is [a series of 5 books](https://en.wikipedia.org/wiki/Ringworld_series) written by [Larry Niven](https://www.larryniven.net/) between 1970 and 2002, with four prequels, cowritten with Edward Lerner and published between 2007 and 2010. Read more about the Ringworld at [its wiki](https://larryniven.wikia.com/wiki/Ringworld).
 
 ### Sci-Fi Stack Exchange
 

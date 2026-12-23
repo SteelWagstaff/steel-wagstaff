@@ -19,7 +19,7 @@ In 1934, when George Oppen was 26 years old, he published _Discrete Series_, a 
 
 It would be roughly 25 years before George Oppen would return to writing poems, and almost 30 before he published another book of poems, his _The Materials_, published in 1962 by New Directions Press (with the support of his sister [June Degnan Oppen](https://socialarchive.iath.virginia.edu/xtf/view?docId=degnan-june-oppen-cr.xml), who was then the publisher of the _San Francisco Review_).
 
-<figure><img alt="Ezra Pound United States Passport photograph." src="https://commons.wikimedia.org/wiki/File:Ezra_Pound_passport_photograph_undated.jpg" width="300" height="422"><figcaption>Black-and-white United States passport photograph of American writer Ezra Pound.</figcaption></figure>
+<figure><img alt="Ezra Pound United States Passport photograph." src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Ezra_Pound_passport_photograph_undated.jpg" width="300" height="422"><figcaption>Black-and-white United States passport photograph of American writer Ezra Pound.</figcaption></figure>
 
 That same year, Oppen sent a copy of _The Materials_ along with this letter to Ezra Pound, who was then living in Italy and suffering from fairly severe depression after the failure of European fascism, his own arrest for treason and subsequent 12-year incarceration in St. Elizabeth's Hospital, a federally run psychiatric facility in Washington, D.C.:
 

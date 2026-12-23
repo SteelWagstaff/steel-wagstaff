@@ -41,4 +41,4 @@ Our love and concern to all those who have suffered sexual violence or harassmen
 
 https://open.spotify.com/user/steelwagstaff/playlist/6kfAfVbeSeVuGjaeLrtVnD
 
-Featured image by [soozed](https://www.flickr.com/photos/45309287@N02/11238409384) [![](https://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)](https://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [soozed](https://www.flickr.com/photos/45309287@N02/11238409384) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))

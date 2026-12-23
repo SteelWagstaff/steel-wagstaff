@@ -71,4 +71,4 @@ https://open.spotify.com/user/steelwagstaff/playlist/1CMTq5UEtyFPI9S5vKtawv
 
 This week Dave read a passage from John Steinbeck's Dust Bowl classic _[The Grapes of Wrath](https://www.amazon.com/The-Grapes-Wrath-John-Steinbeck/dp/0143039431)_.
 
-Featured image by [takomabibelot](https://www.flickr.com/photos/38782010@N00/2807438258) [![]https:s://otc.awesomecity.org/wp-content/plugins/wp-inject/images/cc.png)https:ps://creativecommons.org/licenses/by/2.0/ "Attribution License")
+Featured image by [takomabibelot](https://www.flickr.com/photos/38782010@N00/2807438258) ([CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))
