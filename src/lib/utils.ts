@@ -1,11 +1,13 @@
 /**
- * Format a date for display
+ * Format a date for display. Dates in frontmatter are UTC, so format them in UTC
+ * too: otherwise the day shown depends on the time zone of the building machine.
  */
-export function formatDate(date: Date, locale = 'en-US'): string {
-  return new Intl.DateTimeFormat(locale, {
+export function formatDate(date: Date, month: 'long' | 'short' = 'long'): string {
+  return new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
-    month: 'long',
+    month,
     day: 'numeric',
+    timeZone: 'UTC',
   }).format(date);
 }
 

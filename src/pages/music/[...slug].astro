@@ -6,6 +6,7 @@ import Card from '@/components/ui/data-display/Card/Card.astro';
 import SpotifyEmbed from '@/components/ui/content/SpotifyEmbed/SpotifyEmbed.astro';
 import { extractSpotifyId, detectSpotifyType } from '@/lib/spotify';
 import { slugifyTaxonomyLabel } from '@/lib/taxonomy';
+import { formatDate } from '@/lib/utils';
 
 export async function getStaticPaths() {
   const playlists = await getCollection('music', ({ data }) => {
@@ -67,11 +68,7 @@ if (playlist.id.includes('show-')) {
 
         <div class="flex flex-wrap items-center gap-4 pt-4">
           <time class="text-foreground-muted text-sm">
-            {new Intl.DateTimeFormat('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            }).format(playlist.data.publishedAt)}
+            {formatDate(playlist.data.publishedAt)}
           </time>
 
           {playlist.data.tags?.length > 0 && <div class="flex flex-wrap gap-2">

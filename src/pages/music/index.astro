@@ -6,6 +6,7 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import { getCollection } from 'astro:content';
 import OptimizedImage from '@/components/ui/content/OptimizedImage.astro';
+import { formatDate } from '@/lib/utils';
 
 // Get all published music playlists
 const allPlaylists = await getCollection('music', ({ data }) => {
@@ -83,11 +84,7 @@ const getPlaylistUrl = (id: string) => {
 
                 <div class="border-border flex items-center justify-between border-t pt-2">
                   <time class="text-foreground-muted text-xs">
-                    {new Intl.DateTimeFormat('en-US', {
-                      year: 'numeric',
-                      month: 'short',
-                      day: 'numeric',
-                    }).format(playlist.data.publishedAt)}
+                    {formatDate(playlist.data.publishedAt, 'short')}
                   </time>
                   {playlist.data.tags?.length > 0 && <div class="flex gap-1">
                     {playlist.data.tags.slice(0, 2).map((tag) => <Badge variant="subtle" size="sm">
