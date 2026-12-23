@@ -3,7 +3,7 @@ import { remarkCommonplaceBreaks } from '@/lib/remark-commonplace-breaks';
 import type { Paragraph, PhrasingContent, Root } from 'mdast';
 
 const COMMONPLACE = {
-  path: '/repo/src/content/commonplace/tu-fu-thatch-house.md',
+  path: '/repo/src/content/commonplace/2026/2026-09-28-tu-fu-thatch-house.md',
   history: [],
 };
 
