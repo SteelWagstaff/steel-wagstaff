@@ -3,6 +3,7 @@ import { buildCommonplaceText } from '@/lib/commonplace-preview';
 import { commonplaceTitle } from '@/lib/commonplace';
 import { entrySlug, isPublished } from '@/lib/entries';
 import { mediaUrl } from '@/lib/media';
+import { absoluteUrl, blogContent, commonplaceContent, playlistContent } from '@/lib/rss-content';
 
 export interface RssEnclosure {
   url: string;
@@ -12,7 +13,12 @@ export interface RssEnclosure {
 export interface RssItem {
   title: string;
   link: string;
+  /** Stays the same for good: a reader shows an item again if this changes. */
+  guid: string;
+  /** Plain-text summary. */
   description: string;
+  /** The whole entry, as HTML. */
+  content: string;
   publishedAt: Date;
   author: string;
   tags: string[];
@@ -26,18 +32,11 @@ const MAX_EXCERPT_LENGTH = 400;
 /** Longest attribution we will put in a feed description. */
 const MAX_ATTRIBUTION_LENGTH = 200;
 
-/**
- * Newest items kept in the feed. The archive holds far more entries than a feed
- * should carry, and anything past this point is years old.
- */
-export const MAX_RSS_ITEMS = 500;
+/** Newest items kept in each feed. Readers keep older ones they have already seen. */
+export const MAX_RSS_ITEMS = 50;
 
-/**
- * Newest commonplace entries kept, so a burst of quotes cannot crowd out
- * everything else. Applied before the overall cap, which is what keeps the
- * total at {@link MAX_RSS_ITEMS} rather than leaving a gap.
- */
-export const MAX_RSS_COMMONPLACE_ITEMS = 350;
+/** Longest title made from an untitled entry's text. */
+const MAX_TITLE_LENGTH = 80;
 
 const AUDIO_MIME_TYPES: Record<string, string> = {
   mp3: 'audio/mpeg',
@@ -50,9 +49,6 @@ const AUDIO_MIME_TYPES: Record<string, string> = {
   wav: 'audio/wav',
   flac: 'audio/flac',
 };
-
-const absoluteUrl = (url: string, siteUrl: string) =>
-  /^https?:\/\//i.test(url) ? url : `${siteUrl}/${url.replace(/^\/+/, '')}`;
 
 const truncate = (value: string, limit: number) =>
   value.length <= limit ? value : `${value.slice(0, limit).replace(/\s+\S*$/, '')}…`;
@@ -90,9 +86,21 @@ function commonplaceDescription(entry: CollectionEntry<'commonplace'>, siteUrl: 
   const attribution = source ? plainSource(source) : '';
   if (attribution) parts.push(`via ${truncate(attribution, MAX_ATTRIBUTION_LENGTH)}`);
 
-  if (type === 'photo' && image) parts.push(absoluteUrl(mediaUrl(image), siteUrl));
+  // The image itself is in the item's content, so its URL only stands in for a missing summary.
+  if (parts.length === 0 && type === 'photo' && image) {
+    parts.push(absoluteUrl(mediaUrl(image), siteUrl));
+  }
 
   return parts.join('\n\n');
+}
+
+/** The entry's title, or the start of its text when it was never given one. */
+function commonplaceItemTitle(entry: CollectionEntry<'commonplace'>): string {
+  const title = commonplaceTitle(entry.data.title);
+  if (title && title.toLowerCase() !== 'untitled') return title;
+
+  const firstLine = buildCommonplaceText(entry.data.content || entry.body || '', 1).split('\n')[0];
+  return truncate(firstLine, MAX_TITLE_LENGTH) || `Untitled ${entry.data.type}`;
 }
 
 export function buildRssItems(
@@ -103,53 +111,116 @@ export function buildRssItems(
 ): RssItem[] {
   const siteUrl = site.url;
 
-  const blogItems: RssItem[] = posts.filter(isPublished).map((post) => ({
-    title: post.data.title,
-    link: `${siteUrl}/blog/${entrySlug(post.id)}/`,
-    description: post.data.description,
-    publishedAt: post.data.publishedAt,
-    author: post.data.author,
-    tags: post.data.tags,
-    category: 'Blog',
-  }));
+  const blogItems = posts.filter(isPublished).map((post): RssItem => {
+    const link = `${siteUrl}/blog/${entrySlug(post.id)}/`;
+    return {
+      title: post.data.title,
+      link,
+      guid: link,
+      description: post.data.description,
+      content: blogContent(post, link, siteUrl),
+      publishedAt: post.data.publishedAt,
+      author: site.name,
+      tags: post.data.tags,
+      category: 'Blog',
+    };
+  });
 
-  const playlistItems: RssItem[] = playlists.filter(isPublished).map((playlist) => ({
-    title: playlist.data.title,
-    link: `${siteUrl}/music/${entrySlug(playlist.id)}`,
-    description: playlist.data.description ?? '',
-    publishedAt: playlist.data.publishedAt,
-    author: playlist.data.author,
-    tags: playlist.data.tags,
-    category: 'Playlist',
-  }));
+  const playlistItems = playlists.filter(isPublished).map((playlist): RssItem => {
+    const guid = `${siteUrl}/music/${entrySlug(playlist.id)}`;
+    const link = `${guid}/`;
+    return {
+      title: playlist.data.title,
+      link,
+      guid,
+      description: playlist.data.description ?? '',
+      content: playlistContent(playlist, link, siteUrl),
+      publishedAt: playlist.data.publishedAt,
+      author: site.name,
+      tags: playlist.data.tags,
+      category: 'Playlist',
+    };
+  });
 
-  const commonplaceItems: RssItem[] = commonplace.filter(isPublished).map((entry) => ({
-    title: commonplaceTitle(entry.data.title) || 'Commonplace',
-    link: `${siteUrl}/commonplace/${entry.id}/`,
-    description: commonplaceDescription(entry, siteUrl),
-    publishedAt: entry.data.publishedAt,
-    author: site.name,
-    tags: entry.data.tags,
-    category: 'Commonplace',
-    enclosure: audioEnclosure(entry.data.audioUrl),
-  }));
+  // Reposts are other people's posts, so they stay on the site and out of the feeds.
+  const commonplaceItems = commonplace
+    .filter((entry) => isPublished(entry) && !entry.data.repost)
+    .map((entry): RssItem => {
+      const link = `${siteUrl}/commonplace/${entry.id}/`;
+      return {
+        title: commonplaceItemTitle(entry),
+        link,
+        guid: link,
+        description: commonplaceDescription(entry, siteUrl),
+        content: commonplaceContent(entry, link, siteUrl),
+        publishedAt: entry.data.publishedAt,
+        author: site.name,
+        tags: entry.data.tags,
+        category: 'Commonplace',
+        enclosure: audioEnclosure(entry.data.audioUrl),
+      };
+    });
 
-  const sorted = [...blogItems, ...playlistItems, ...commonplaceItems].sort(
-    (a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()
-  );
+  return [...blogItems, ...playlistItems, ...commonplaceItems]
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
+    .slice(0, MAX_RSS_ITEMS);
+}
 
-  let commonplaceCount = 0;
-  const kept: RssItem[] = [];
+export interface RssChannel {
+  title: string;
+  description: string;
+  link: string;
+  /** The feed's own address. */
+  self: string;
+}
 
-  for (const item of sorted) {
-    if (item.category === 'Commonplace') {
-      commonplaceCount += 1;
-      if (commonplaceCount > MAX_RSS_COMMONPLACE_ITEMS) continue;
-    }
+/** Escapes text for XML, dropping the control characters XML can't hold. */
+const escapeXml = (text: string): string =>
+  text
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 
-    kept.push(item);
-    if (kept.length >= MAX_RSS_ITEMS) break;
-  }
+function renderItem(item: RssItem): string {
+  const lines = [
+    `<title>${escapeXml(item.title)}</title>`,
+    `<link>${escapeXml(item.link)}</link>`,
+    `<guid>${escapeXml(item.guid)}</guid>`,
+    item.description && `<description>${escapeXml(item.description)}</description>`,
+    item.content && `<content:encoded>${escapeXml(item.content)}</content:encoded>`,
+    `<pubDate>${item.publishedAt.toUTCString()}</pubDate>`,
+    `<dc:creator>${escapeXml(item.author)}</dc:creator>`,
+    item.enclosure &&
+      `<enclosure url="${escapeXml(item.enclosure.url)}" type="${item.enclosure.type}" length="0" />`,
+    ...[item.category, ...item.tags].map((tag) => `<category>${escapeXml(tag)}</category>`),
+  ];
+  return `    <item>\n${lines
+    .filter(Boolean)
+    .map((line) => `      ${line}`)
+    .join('\n')}\n    </item>`;
+}
 
-  return kept;
+export function renderRss(items: RssItem[], channel: RssChannel): string {
+  // The newest item's date, not today's, so a deploy that changes nothing here
+  // leaves the feed identical and readers don't download it again.
+  const updated =
+    items[0] && `<lastBuildDate>${items[0].publishedAt.toUTCString()}</lastBuildDate>`;
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>${escapeXml(channel.title)}</title>
+    <description>${escapeXml(channel.description)}</description>
+    <link>${escapeXml(channel.link)}</link>
+    <atom:link href="${escapeXml(channel.self)}" rel="self" type="application/rss+xml"/>
+    <language>en-us</language>
+    ${updated ?? ''}
+${items.map(renderItem).join('\n')}
+  </channel>
+</rss>
+`;
 }

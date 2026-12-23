@@ -1,4 +1,5 @@
 ---
+import { RSS_FEEDS } from '@/config/rss.config';
 import type { CollectionEntry } from 'astro:content';
 import type { CommonplaceCounts, CommonplaceType } from '@/lib/commonplace';
 import {
@@ -83,7 +84,8 @@ const firstPhotoIndex = firstPhoto > -1 && firstPhoto < 2 ? firstPhoto : -1;
       ) : (
         <>
           Text, images, songs, and videos migrated from{' '}
-          <a href="https://steelwagstaff.tumblr.com/" class="text-link">Tumblr</a>.
+          <a href="https://steelwagstaff.tumblr.com/" class="text-link">Tumblr</a>.{' '}
+          <a href={RSS_FEEDS.commonplace.href} class="text-link">Follow by RSS</a>.
         </>
       )}
     </p>

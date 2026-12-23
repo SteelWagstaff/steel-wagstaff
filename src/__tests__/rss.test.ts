@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildRssItems, MAX_RSS_COMMONPLACE_ITEMS, MAX_RSS_ITEMS } from '@/lib/rss';
+import { buildRssItems, MAX_RSS_ITEMS, renderRss } from '@/lib/rss';
+import { playerPage, portableHtml } from '@/lib/rss-content';
 
 describe('RSS items', () => {
   it('includes published English playlists alongside blog posts in date order', () => {
@@ -37,7 +38,7 @@ describe('RSS items', () => {
     );
 
     expect(items.map((item) => [item.title, item.link])).toEqual([
-      ['New playlist', 'https://example.com/music/new-playlist'],
+      ['New playlist', 'https://example.com/music/new-playlist/'],
       ['Blog post', 'https://example.com/blog/blog-post/'],
     ]);
   });
@@ -145,44 +146,6 @@ describe('RSS items', () => {
     expect(items[MAX_RSS_ITEMS - 1].title).toBe('Post 100');
   });
 
-  it('caps commonplace entries separately from the overall total', () => {
-    const commonplace = Array.from({ length: 400 }, (_, index) => ({
-      id: `quote-${index}`,
-      data: {
-        title: `Quote ${index}`,
-        type: 'text',
-        publishedAt: new Date(2026, 0, 1 + index),
-        tags: [],
-        draft: false,
-        locale: 'en',
-      },
-      body: 'Words.',
-    })) as never[];
-
-    const posts = Array.from({ length: 200 }, (_, index) => ({
-      id: `en/post-${index}`,
-      data: {
-        title: `Post ${index}`,
-        description: '',
-        publishedAt: new Date(2026, 0, 1 + index),
-        author: 'Writer',
-        tags: [],
-        locale: 'en',
-        draft: false,
-      },
-    })) as never[];
-
-    const items = buildRssItems(posts, [], commonplace, {
-      url: 'https://example.com',
-      name: 'Steel Wagstaff',
-    });
-    const count = (category: string) => items.filter((item) => item.category === category).length;
-
-    expect(items).toHaveLength(MAX_RSS_ITEMS);
-    expect(count('Commonplace')).toBe(MAX_RSS_COMMONPLACE_ITEMS);
-    expect(count('Blog')).toBe(MAX_RSS_ITEMS - MAX_RSS_COMMONPLACE_ITEMS);
-  });
-
   it('adds an enclosure for audio entries only', () => {
     const items = buildRssItems(
       [],
@@ -222,5 +185,104 @@ describe('RSS items', () => {
       type: 'audio/mpeg',
     });
     expect(items[1].enclosure).toBeUndefined();
+  });
+
+  const site = { url: 'https://example.com', name: 'Steel Wagstaff' };
+  const commonplace = (data: object, rest: object = {}) =>
+    buildRssItems(
+      [],
+      [],
+      [
+        {
+          id: 'entry',
+          data: {
+            type: 'text',
+            publishedAt: new Date('2026-03-01'),
+            tags: [],
+            draft: false,
+            locale: 'en',
+            ...data,
+          },
+          body: '',
+          ...rest,
+        },
+      ] as never[],
+      site
+    );
+
+  it('leaves reposts out', () => {
+    expect(commonplace({ title: 'Mine' })).toHaveLength(1);
+    expect(commonplace({ title: 'Theirs', repost: { from: { name: 'blog' } } })).toEqual([]);
+  });
+
+  it('names untitled entries after their first line', () => {
+    expect(commonplace({ title: 'Untitled' }, { body: 'First line\nsecond' })[0].title).toBe(
+      'First line'
+    );
+    expect(commonplace({ title: 'Untitled', type: 'photo' })[0].title).toBe('Untitled photo');
+  });
+
+  it('gives an entry that is only a video something to open', () => {
+    const [item] = commonplace({
+      title: 'Song',
+      type: 'video',
+      videoUrl: 'https://www.youtube.com/embed/xZ1wFgyI-vs',
+    });
+    expect(item.content).toContain('href="https://www.youtube.com/watch?v=xZ1wFgyI-vs"');
+  });
+});
+
+describe('RSS content', () => {
+  it('links to the page behind a player', () => {
+    expect(playerPage('//www.youtube-nocookie.com/embed/abc-1?rel=0')).toBe(
+      'https://www.youtube.com/watch?v=abc-1'
+    );
+    expect(playerPage('https://player.vimeo.com/video/27246366')).toBe(
+      'https://vimeo.com/27246366'
+    );
+    expect(playerPage('https://open.spotify.com/embed/track/2Sj2o7?x=1')).toBe(
+      'https://open.spotify.com/track/2Sj2o7'
+    );
+  });
+
+  it('makes URLs absolute and replaces players with links', () => {
+    const html = portableHtml(
+      '<a href="/blog">b</a><a href="//a.org/x">a</a><a href="#n">n</a><img src="/a.jpg" srcset="/b.jpg 2w"><iframe src="https://player.vimeo.com/video/1"></iframe>',
+      'https://example.com/p/',
+      'https://example.com'
+    );
+    expect(html).toBe(
+      '<a href="https://example.com/blog">b</a><a href="https://a.org/x">a</a><a href="https://example.com/p/#n">n</a><img src="https://example.com/a.jpg"><a href="https://vimeo.com/1">Open player (vimeo.com)</a>'
+    );
+  });
+});
+
+describe('renderRss', () => {
+  it('escapes text, drops control characters and dates the feed by its newest item', () => {
+    const xml = renderRss(
+      [
+        {
+          title: 'Q & A\u0008',
+          link: 'https://example.com/a/',
+          guid: 'https://example.com/a',
+          description: '',
+          content: '<p>Hi</p>',
+          publishedAt: new Date('2026-03-01'),
+          author: 'Steel Wagstaff',
+          tags: [],
+          category: 'Blog',
+        },
+      ],
+      {
+        title: 'T',
+        description: 'D',
+        link: 'https://example.com/',
+        self: 'https://example.com/rss.xml',
+      }
+    );
+    expect(xml).toContain('<title>Q &amp; A</title>');
+    expect(xml).toContain('<content:encoded>&lt;p&gt;Hi&lt;/p&gt;</content:encoded>');
+    expect(xml).toContain('<lastBuildDate>Sun, 01 Mar 2026 00:00:00 GMT</lastBuildDate>');
+    expect(xml).not.toContain('<description></description>');
   });
 });
