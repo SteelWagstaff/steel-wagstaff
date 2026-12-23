@@ -102,6 +102,13 @@ describe('commonplace preview legacy unwrapping', () => {
     expect(text('<div class="x">body</div>')).toBe('body');
   });
 
+  it('reduces links to their label', () => {
+    const [block] = buildCommonplacePreview(
+      'See [this essay](https://example.com/a_b_%28c%29) now.'
+    );
+    expect(block).toEqual({ type: 'text', html: 'See this essay now.' });
+  });
+
   it('drops markdown images and heading marks', () => {
     expect(text('![alt](/img.jpg)caption')).toBe('caption');
     expect(text('## Heading')).toBe('Heading');

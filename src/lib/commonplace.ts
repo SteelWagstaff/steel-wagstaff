@@ -120,6 +120,11 @@ export function getCommonplaceEntryHref(entry: CommonplaceEntry): string {
   return `/commonplace/${entry.id}`;
 }
 
+/** The site a link points to, for display: `https://www.nytimes.com/…` becomes `nytimes.com`. */
+export function linkHost(link: string): string {
+  return new URL(link).hostname.replace(/^www\./, '');
+}
+
 export function getCommonplaceTagHref(tagSlug: string, page = 1): string {
   return `/commonplace/tag/${tagSlug}/${page}`;
 }

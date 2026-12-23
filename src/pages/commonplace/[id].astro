@@ -7,6 +7,7 @@ import {
   getCommonplaceEntryHref,
   getCommonplaceSharedTags,
   commonplaceTitle,
+  linkHost,
   renderCommonplaceSource,
   sortCommonplaceEntries,
   type CommonplaceEntry,
@@ -42,7 +43,8 @@ export async function getStaticPaths() {
 const { entry, sharedTags, newer, older } = Astro.props;
 const { Content } = await render(entry);
 
-const { title, type, publishedAt, source, image, imageAlt, audioUrl, videoUrl, tags } = entry.data;
+const { title, type, publishedAt, source, link, image, imageAlt, videoUrl, tags } = entry.data;
+const { audioUrl, audioEmbedUrl } = entry.data;
 const displayTitle = commonplaceTitle(title) || 'Commonplace';
 const typeLabel = type === 'photo' ? 'Image' : type.charAt(0).toUpperCase() + type.slice(1);
 const imageSrc = image ? `/${image}`.replace(/^\/+/, '/') : undefined;
@@ -117,9 +119,23 @@ const description = source || title || 'From The Commonplace.';
       src={audioUrl.startsWith('http') ? audioUrl : `/${audioUrl}`.replace(/^\/+/, '/')}
     />}
 
+    {type === 'audio' && audioEmbedUrl && <iframe
+      src={audioEmbedUrl}
+      title={displayTitle}
+      class="mb-8 h-40 w-full rounded-lg"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media"
+    />}
+
     <div class="prose prose-lg dark:prose-invert max-w-none">
       <Content />
     </div>
+
+    {link && <p class="mt-6">
+      <a href={link} class="text-link" rel="noopener noreferrer">
+        {type === 'photo' ? 'Image source' : 'Read more'}: {linkHost(link)}
+      </a>
+    </p>}
 
     <nav
       class="border-border mt-12 grid gap-4 border-t pt-6 sm:grid-cols-2"
