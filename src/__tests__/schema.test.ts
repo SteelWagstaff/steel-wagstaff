@@ -1,9 +1,32 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createBlogPostSchema, createBreadcrumbSchema, createFAQSchema } from '@/lib/schema';
+import {
+  createBlogPostSchema,
+  createBreadcrumbSchema,
+  createFAQSchema,
+  createPersonSchema,
+} from '@/lib/schema';
 
 vi.mock('@/config/site.config', () => ({
-  default: { name: 'Test Site', url: 'https://example.com', branding: { logo: {} } },
+  default: {
+    name: 'Test Site',
+    author: 'Test Author',
+    authorImage: '/me.jpg',
+    url: 'https://example.com',
+    branding: { logo: {} },
+  },
 }));
+
+describe('createPersonSchema', () => {
+  it('describes the author from the site config', () => {
+    expect(createPersonSchema()).toMatchObject({
+      '@type': 'Person',
+      name: 'Test Author',
+      jobTitle: 'Web Developer',
+      image: 'https://example.com/me.jpg',
+      address: { addressLocality: 'Eugene', addressRegion: 'OR', addressCountry: 'US' },
+    });
+  });
+});
 
 describe('createBlogPostSchema', () => {
   const post = {
