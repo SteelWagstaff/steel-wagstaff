@@ -7,7 +7,7 @@ spotifyEmbedId: "5SeA1oHHefnWaV16eXQ1jI"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/36-songs-march-2023.jpg"
+image: "/music-media/36-songs-march-2023.jpg"
 imageAlt: ""
 ---
 

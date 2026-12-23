@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 38
 audioUrl: "https://media.steelwagstaff.info/episode_038.mp3"
-image: "../../../assets/podcasts/10601198054_0a503594d2_b_ghost.jpg"
+image: "/podcast-media/10601198054_0a503594d2_b_ghost.jpg"
 imageAlt: "Episode 38: All Hallows&#039; Eve!"
 tags: []
 draft: false

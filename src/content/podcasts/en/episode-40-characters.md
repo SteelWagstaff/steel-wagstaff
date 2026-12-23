@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 40
 audioUrl: "https://media.steelwagstaff.info/episode_040.mp3"
-image: "../../../assets/podcasts/serpentfoot.jpg"
+image: "/podcast-media/serpentfoot.jpg"
 imageAlt: "Episode 40: Characters"
 tags: []
 draft: false

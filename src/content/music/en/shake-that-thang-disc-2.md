@@ -8,7 +8,7 @@ spotifyEmbedId: "13LDujtY1VZd8CzyGc8pdL"
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/shake-that-thang-disc-2.jpg"
+image: "/music-media/shake-that-thang-disc-2.jpg"
 imageAlt: ""
 ---
 

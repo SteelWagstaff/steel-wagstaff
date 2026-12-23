@@ -7,7 +7,7 @@ spotifyEmbedId: "5CwP4PH5PTkyOmu23XGJP2"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/62-songs-september-2021.jpg"
+image: "/music-media/62-songs-september-2021.jpg"
 imageAlt: ""
 ---
 

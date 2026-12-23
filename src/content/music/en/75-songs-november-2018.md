@@ -8,7 +8,7 @@ spotifyEmbedId: "6MsOnZZuiA3idYhxB2A0V1"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-songs-november-2018.jpg"
+image: "/music-media/75-songs-november-2018.jpg"
 imageAlt: ""
 ---
 

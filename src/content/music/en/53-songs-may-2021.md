@@ -7,7 +7,7 @@ spotifyEmbedId: "202uMKtNgV6NSS13jZYreR"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/53-songs-may-2021.jpg"
+image: "/music-media/53-songs-may-2021.jpg"
 imageAlt: ""
 ---
 

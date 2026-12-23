@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-tracks-best-of-july-2013.jpg"
+image: "/music-media/75-tracks-best-of-july-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "394S2tXaRuAy51xNz7XASr"
 ---

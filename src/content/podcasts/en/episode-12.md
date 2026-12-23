@@ -6,7 +6,7 @@ podcast: "Off the Chain"
 episode: 12
 tags: ["book-wisdom", "otc-sports", "small-talk", "unchained-melodies"]
 audioUrl: "https://media.steelwagstaff.info/episode_012.mp3"
-image: "../../../assets/podcasts/hillman.jpg"
+image: "/podcast-media/hillman.jpg"
 imageAlt: "Darnell Hillman dunking"
 draft: false
 locale: en

@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/200-track-supermix-best-of-october-2013.jpg"
+image: "/music-media/200-track-supermix-best-of-october-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "1c2jQLxIAYm"
 ---

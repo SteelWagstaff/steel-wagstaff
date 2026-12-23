@@ -12,7 +12,7 @@ spotifyEmbedId: "0JB2MVtnJRl77cPeBV5KkT"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/70-songs-march-2017.jpg"
+image: "/music-media/70-songs-march-2017.jpg"
 imageAlt: ""
 ---
 

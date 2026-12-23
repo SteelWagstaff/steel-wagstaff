@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/big-thief.jpg"
+image: "/music-media/big-thief.jpg"
 imageAlt: "Big Thief band"
 ---
 

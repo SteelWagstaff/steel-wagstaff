@@ -8,7 +8,7 @@ spotifyEmbedId: "7xLSurGp5oDpMB2upbnjXr"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/80-songs-january-2019.jpg"
+image: "/music-media/80-songs-january-2019.jpg"
 imageAlt: ""
 ---
 

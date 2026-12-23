@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 1
 audioUrl: "https://media.steelwagstaff.info/ts_001.mp3"
-image: "../../../assets/podcasts/Bill_Haley_and_the_Comets1956.jpg"
+image: "/podcast-media/Bill_Haley_and_the_Comets1956.jpg"
 imageAlt: "Theme Songs, Episode 1: Firsts!"
 tags: []
 draft: false

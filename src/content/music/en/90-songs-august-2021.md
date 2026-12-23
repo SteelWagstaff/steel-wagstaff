@@ -8,7 +8,7 @@ spotifyEmbedId: "5WRwh0pNKQzceCBdS2Gnh7"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/90-songs-august-2021.jpg"
+image: "/music-media/90-songs-august-2021.jpg"
 imageAlt: ""
 ---
 

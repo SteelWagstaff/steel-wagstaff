@@ -8,7 +8,7 @@ spotifyEmbedId: "0ACWmlfa6QtP2dy9sRFZuA"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/45-songs-march-2018.jpg"
+image: "/music-media/45-songs-march-2018.jpg"
 imageAlt: ""
 ---
 

@@ -7,7 +7,7 @@ spotifyEmbedId: "7HHAbbK9OqPd28VvBhDMsv"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-songs-august-2017.jpg"
+image: "/music-media/75-songs-august-2017.jpg"
 imageAlt: ""
 ---
 

@@ -74,3 +74,5 @@ why-i-build-with-astro.png
 # Media staging for `pnpm images:upload` (served from R2, not the repo)
 public/commonplace-media/
 public/blog-media/
+public/music-media/
+public/podcast-media/

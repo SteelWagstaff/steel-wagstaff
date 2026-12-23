@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/50-tracks-best-of-may-2013.jpg"
+image: "/music-media/50-tracks-best-of-may-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "1CZ9GFk5il3rkcIAjuU9Lv"
 ---

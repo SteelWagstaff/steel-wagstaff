@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 47
 audioUrl: "https://media.steelwagstaff.info/episode_047.mp3"
-image: "../../../assets/podcasts/24379693695_264bb7a984_b_malheur-occupation.jpg"
+image: "/podcast-media/24379693695_264bb7a984_b_malheur-occupation.jpg"
 imageAlt: "Episode 47: Occupy OTC"
 tags: []
 draft: false

@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/150-tracks-best-of-june-2013.jpg"
+image: "/music-media/150-tracks-best-of-june-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "4x6q2nPiFkRRbxLAwhn01W"
 ---

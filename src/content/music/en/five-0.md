@@ -8,7 +8,7 @@ spotifyEmbedId: "3Dbz8qTccBpOTBwl29YJyZ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/five-0.jpg"
+image: "/music-media/five-0.jpg"
 imageAlt: ""
 ---
 

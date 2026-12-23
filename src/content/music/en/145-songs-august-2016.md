@@ -8,7 +8,7 @@ spotifyEmbedId: "1Sfw1XoERrciGAF6pUFGwI"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/145-songs-august-2016.jpg"
+image: "/music-media/145-songs-august-2016.jpg"
 imageAlt: ""
 ---
 

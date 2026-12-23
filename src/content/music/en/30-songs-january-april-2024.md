@@ -8,7 +8,7 @@ spotifyEmbedId: "12Ju5v91SSWK8hVRUEBd1Q"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/30-songs-january-april-2024.jpg"
+image: "/music-media/30-songs-january-april-2024.jpg"
 imageAlt: ""
 ---
 

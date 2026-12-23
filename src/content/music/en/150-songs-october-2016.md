@@ -8,7 +8,7 @@ spotifyEmbedId: "2RJqyji2r2jzSZZCXcBGv8"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/150-songs-october-2016.jpg"
+image: "/music-media/150-songs-october-2016.jpg"
 imageAlt: ""
 ---
 

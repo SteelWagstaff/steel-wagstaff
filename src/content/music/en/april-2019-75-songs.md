@@ -8,7 +8,7 @@ spotifyEmbedId: "0LbhghsmUMptY9SP2vJkqn"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/april-2019-75-songs.jpg"
+image: "/music-media/april-2019-75-songs.jpg"
 imageAlt: ""
 ---
 

@@ -1,9 +1,9 @@
 /**
  * Image and media URLs.
  *
- * Commonplace and blog media live in R2, served at MEDIA_ORIGIN under the same
- * paths they once had in public/ (`/commonplace-media/…`, `/blog-media/…`), so
- * content can keep referring to them by those paths. Other images stay in
+ * Commonplace, blog, music and podcast media live in R2, served at MEDIA_ORIGIN.
+ * Content refers to them by site paths (`/commonplace-media/…`, `/blog-media/…`,
+ * `/music-media/…`, `/podcast-media/…`). Other images stay in
  * public/.
  *
  * Responsive sizes come from Cloudflare Image Transformations on the site's
@@ -16,7 +16,7 @@ export const SITE_ORIGIN = 'https://steelwagstaff.info';
 export const MEDIA_ORIGIN = 'https://media.steelwagstaff.info';
 export const IMAGE_WIDTHS = [320, 640, 1280] as const;
 
-const REMOTE_FOLDERS = ['commonplace-media/', 'blog-media/'];
+const REMOTE_FOLDERS = ['commonplace-media/', 'blog-media/', 'music-media/', 'podcast-media/'];
 const RESIZABLE = /\.(jpe?g|png|webp|avif)$/i;
 
 /** Splits a path into its clean form (no leading slash) and any ?query or #hash. */
@@ -45,7 +45,7 @@ function encodePath(path: string): string {
 }
 
 /**
- * The URL a media path is served from: R2 for commonplace and blog media, the
+ * The URL a media path is served from: R2 for the folders above, the
  * path itself for anything else (local files, absolute URLs, data URIs).
  */
 export function mediaUrl(src: string): string {

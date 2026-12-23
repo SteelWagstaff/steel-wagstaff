@@ -8,7 +8,7 @@ spotifyEmbedId: "2AUJlIx9b9UDw75KUjV9MJ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/80-songs-march-2020.jpg"
+image: "/music-media/80-songs-march-2020.jpg"
 imageAlt: ""
 ---
 

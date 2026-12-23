@@ -11,6 +11,11 @@ describe('mediaUrl', () => {
     expect(mediaUrl('/blog-media/a.png')).toBe(`${MEDIA}/blog-media/a.png`);
   });
 
+  it('serves music and podcast artwork from R2', () => {
+    expect(mediaUrl('/music-media/a.jpg')).toBe(`${MEDIA}/music-media/a.jpg`);
+    expect(mediaUrl('/podcast-media/b.png')).toBe(`${MEDIA}/podcast-media/b.png`);
+  });
+
   it('encodes file names once and keeps fragments', () => {
     expect(mediaUrl('/blog-media/my photo.jpg')).toBe(`${MEDIA}/blog-media/my%20photo.jpg`);
     expect(mediaUrl('/blog-media/my%20photo.jpg')).toBe(`${MEDIA}/blog-media/my%20photo.jpg`);

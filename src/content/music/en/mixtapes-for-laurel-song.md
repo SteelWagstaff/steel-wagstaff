@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/mixtapes-for-laurel-song.jpg"
+image: "/music-media/mixtapes-for-laurel-song.jpg"
 imageAlt: ""
 ---
 

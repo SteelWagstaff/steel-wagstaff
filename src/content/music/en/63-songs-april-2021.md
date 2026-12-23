@@ -7,7 +7,7 @@ spotifyEmbedId: "7MSTfhvfcFFX2N5B9Hl37W"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/63-songs-april-2021.jpg"
+image: "/music-media/63-songs-april-2021.jpg"
 imageAlt: ""
 ---
 

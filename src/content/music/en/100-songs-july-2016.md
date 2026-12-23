@@ -7,7 +7,7 @@ spotifyEmbedId: "61wVH1c8dogoGLisUbDeJ2"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/100-songs-july-2016.jpg"
+image: "/music-media/100-songs-july-2016.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "6eUYySBQnZ0eVDcKJ3YlmX"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/49-songs-july-2020.jpg"
+image: "/music-media/49-songs-july-2020.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "1F5bSRdv2MWcGxkWk64ggm"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/55-songs-october-2018.jpg"
+image: "/music-media/55-songs-october-2018.jpg"
 imageAlt: ""
 ---
 

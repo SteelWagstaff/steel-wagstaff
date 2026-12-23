@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 16
 audioUrl: "https://media.steelwagstaff.info/ts_016.mp3"
-image: "../../../assets/podcasts/suot.jpg"
+image: "/podcast-media/suot.jpg"
 imageAlt: "Theme Songs, Episode 16: Songs You've Listened to >1000 Times"
 tags: []
 draft: false

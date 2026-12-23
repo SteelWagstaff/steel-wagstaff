@@ -8,7 +8,7 @@ spotifyEmbedId: "35Q6xt9RheYnzxykh5yRhk"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/71-songs-may-2024.jpg"
+image: "/music-media/71-songs-may-2024.jpg"
 imageAlt: ""
 ---
 

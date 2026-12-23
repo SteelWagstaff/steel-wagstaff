@@ -6,7 +6,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/175-tracks-best-july-2014.jpg"
+image: "/music-media/175-tracks-best-july-2014.jpg"
 imageAlt: ""
 ---
 

@@ -7,7 +7,7 @@ spotifyEmbedId: "0Yn30Apl3sLMhm60OqUcZO"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/47-songs-june-september-2024.jpg"
+image: "/music-media/47-songs-june-september-2024.jpg"
 imageAlt: ""
 ---
 

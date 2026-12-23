@@ -7,7 +7,7 @@ spotifyEmbedId: "4nV415CWIka05c0vT87kjk"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/42-songs-july-2021.jpg"
+image: "/music-media/42-songs-july-2021.jpg"
 imageAlt: ""
 ---
 

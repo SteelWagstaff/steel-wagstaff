@@ -7,7 +7,7 @@ spotifyEmbedId: "6SALeNd99Tau0fS1T4Zain"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/152-songs-october-2020.jpg"
+image: "/music-media/152-songs-october-2020.jpg"
 imageAlt: ""
 ---
 

@@ -8,7 +8,7 @@ spotifyEmbedId: "5BpqoiMT8ofrBzuXSvD6j1"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/77-songs-may-2022.jpg"
+image: "/music-media/77-songs-may-2022.jpg"
 imageAlt: ""
 ---
 

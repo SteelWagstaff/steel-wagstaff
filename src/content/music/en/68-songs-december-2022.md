@@ -8,7 +8,7 @@ spotifyEmbedId: "7LlMUK8lTVd8nKrjp0BppB"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/68-songs-december-2022.jpg"
+image: "/music-media/68-songs-december-2022.jpg"
 imageAlt: ""
 ---
 

@@ -11,7 +11,7 @@ locale: en
 audioUrls: 
     - https://media.steelwagstaff.info/12%20LGBTQ%20Music%20(Show%2011%2C%20Part%201_%20Sep.mp3
     - https://media.steelwagstaff.info/2012.09.20-12.00.00-D.mp3
-image: "../../../assets/music/show-11.jpg"
+image: "/music-media/show-11.jpg"
 spotifyEmbedId: "6wUO0OOhNFaXty7E3iAD6m"
 ---
 

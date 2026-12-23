@@ -8,7 +8,7 @@ spotifyEmbedId: "681OpTHTrOoCf2RACSMA9q"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/84-songs-may-2020.jpg"
+image: "/music-media/84-songs-may-2020.jpg"
 imageAlt: ""
 ---
 

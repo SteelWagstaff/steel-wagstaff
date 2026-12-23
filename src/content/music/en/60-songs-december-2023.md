@@ -8,7 +8,7 @@ spotifyEmbedId: "4nDpI6SToW84qAngl84Spv"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/60-songs-december-2023.jpg"
+image: "/music-media/60-songs-december-2023.jpg"
 imageAlt: ""
 ---
 

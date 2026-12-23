@@ -7,7 +7,7 @@ spotifyEmbedId: "2yWgKRI6Ym5Dzyx1LOkzUl"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/53-songs-january-2023.jpg"
+image: "/music-media/53-songs-january-2023.jpg"
 imageAlt: ""
 ---
 

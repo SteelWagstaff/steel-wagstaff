@@ -8,7 +8,7 @@ spotifyEmbedId: "5Cr6QoXUanGIShjceMNcq8"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/90-songs-august-2019.jpg"
+image: "/music-media/90-songs-august-2019.jpg"
 imageAlt: ""
 ---
 

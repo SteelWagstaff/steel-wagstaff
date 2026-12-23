@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/cedar-dance-parties-second-50.jpg"
+image: "/music-media/cedar-dance-parties-second-50.jpg"
 imageAlt: ""
 spotifyEmbedId: "7ds76iDRh2M0CcegsxnpZF"
 ---

@@ -7,7 +7,7 @@ spotifyEmbedId: "7CgaAfXcHl74icaapQjifK"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/35-songs-may-2018.jpg"
+image: "/music-media/35-songs-may-2018.jpg"
 imageAlt: ""
 ---
 

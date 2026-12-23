@@ -7,7 +7,7 @@ spotifyEmbedId: "6VzVVBn86Uuoauy20T2fuF"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/95-songs-october-2017.jpg"
+image: "/music-media/95-songs-october-2017.jpg"
 imageAlt: ""
 ---
 

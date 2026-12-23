@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 4
 audioUrl: "https://media.steelwagstaff.info/episode_004.mp3"
-image: "../../../assets/podcasts/graffiti.jpg"
+image: "/podcast-media/graffiti.jpg"
 imageAlt: "Episode 4: Food Kiosk, Men&#039;s Room Graffiti, Unchained Melodies, and the Brothers Karamazov"
 tags: []
 draft: false

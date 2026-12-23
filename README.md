@@ -34,10 +34,10 @@ A personal website showcasing music, podcasts, writing, and blog content. Built 
 
 ### Images and Media
 
-- **Hosted in R2**: Commonplace and blog media (`/commonplace-media/…`, `/blog-media/…`) live in the R2 bucket served at `https://media.steelwagstaff.info`, not in the repo. Content keeps referring to them by those paths; `src/lib/media.ts` maps them to R2.
+- **Hosted in R2**: Commonplace, blog, music and podcast media (`/commonplace-media/…`, `/blog-media/…`, `/music-media/…`, `/podcast-media/…`) live in the R2 bucket served at `https://media.steelwagstaff.info`, not in the repo. Content keeps referring to them by those paths; `src/lib/media.ts` maps them to R2.
 - **Resized by Cloudflare**: Images are served through Cloudflare Image Transformations (`/cdn-cgi/image/…`) at 640px and 1280px, as AVIF or WebP depending on the browser. Nothing is generated at build time. GIFs are served as-is so animations survive.
 - **Markdown bodies too**: `src/lib/rehype-media.ts` rewrites images and media links in post bodies, including inline HTML.
-- **Adding media**: put new files in `public/commonplace-media/` or `public/blog-media/` (both git-ignored), refer to them as `/commonplace-media/<file>` or `/blog-media/<file>`, then run `pnpm images:upload`. It uploads only files the media domain doesn't already serve, and needs a Wrangler sign-in (`pnpm exec wrangler login`).
+- **Adding media**: put new files in the matching `public/*-media/` folder (git-ignored), refer to them as `/music-media/<file>` and so on, then run `pnpm images:upload` before deploying. To replace an image, give it a new file name: names already published are skipped, and files are cached for a week. It uploads only files the media domain doesn't already serve, and needs a Wrangler sign-in (`pnpm exec wrangler login`).
 
 ---
 

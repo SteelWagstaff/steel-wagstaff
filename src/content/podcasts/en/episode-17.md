@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 17
 audioUrl: "https://media.steelwagstaff.info/episode_017.mp3"
-image: "../../../assets/podcasts/minger.png"
+image: "/podcast-media/minger.png"
 imageAlt: "Mingering Mike collage"
 tags: ["book-wisdom", "otc-authors", "otc-vistas", "small-talk", "unchained-melodies"]
 draft: false

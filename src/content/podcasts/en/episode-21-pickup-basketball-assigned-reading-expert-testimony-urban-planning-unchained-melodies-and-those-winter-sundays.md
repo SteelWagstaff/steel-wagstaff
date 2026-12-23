@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 21
 audioUrl: "https://media.steelwagstaff.info/episode_021.mp3"
-image: "../../../assets/podcasts/StillLifeWithASkull-e1437094351494.jpg"
+image: "/podcast-media/StillLifeWithASkull-e1437094351494.jpg"
 imageAlt: "Episode 21: Pickup Basketball, Assigned Reading, Expert Testimony: Urban Planning, Unchained Melodies, and Those Winter Sundays"
 tags: []
 draft: false

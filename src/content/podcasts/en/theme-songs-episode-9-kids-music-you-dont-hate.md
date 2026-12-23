@@ -5,7 +5,7 @@ author: steel
 podcast: "Theme Songs"
 episode: 9
 audioUrl: "https://media.steelwagstaff.info/ts_009.mp3"
-image: "../../../assets/podcasts/dancing_kid_gif.gif"
+image: "/podcast-media/dancing_kid_gif.gif"
 imageAlt: "Theme Songs, Episode 9: Kids Music You Don't Hate"
 tags: []
 draft: false

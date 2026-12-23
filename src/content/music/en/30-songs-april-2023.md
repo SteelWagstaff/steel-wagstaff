@@ -8,7 +8,7 @@ spotifyEmbedId: "32tcLxxJi29kyRZVXKFXQF"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/30-songs-april-2023.jpg"
+image: "/music-media/30-songs-april-2023.jpg"
 imageAlt: ""
 ---
 

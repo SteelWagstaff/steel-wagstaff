@@ -7,7 +7,7 @@ spotifyEmbedId: "6Q4KpzOP3dgnVb9oOLc05o"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/another-77-songs-october-2024.jpg"
+image: "/music-media/another-77-songs-october-2024.jpg"
 imageAlt: ""
 ---
 

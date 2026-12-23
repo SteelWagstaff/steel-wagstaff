@@ -8,7 +8,7 @@ spotifyEmbedId: "3g19G6v2xtdgvH6omlrRSM"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/125-songs-september-2019.jpg"
+image: "/music-media/125-songs-september-2019.jpg"
 imageAlt: ""
 ---
 

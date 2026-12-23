@@ -8,7 +8,7 @@ spotifyEmbedId: "2SZXbrCA5ep2GN6rMePqeT"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/rowwwr-40-songs-animals.jpg"
+image: "/music-media/rowwwr-40-songs-animals.jpg"
 imageAlt: ""
 ---
 

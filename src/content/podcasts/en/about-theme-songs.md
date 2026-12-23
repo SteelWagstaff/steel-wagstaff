@@ -6,7 +6,7 @@ podcast: "Theme Songs"
 tags: []
 draft: false
 locale: en
-image: "../../../assets/podcasts/theme-songs-logo.jpg"
+image: "/podcast-media/theme-songs-logo.jpg"
 imageAlt: "Theme Songs podcast logo"
 ---
 

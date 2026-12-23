@@ -7,7 +7,7 @@ author: steel
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/75-more-songs-best-of-august-2013.jpg"
+image: "/music-media/75-more-songs-best-of-august-2013.jpg"
 imageAlt: ""
 spotifyEmbedId: "3fFvrjeXE7hM2nbBy0VhaV"
 ---

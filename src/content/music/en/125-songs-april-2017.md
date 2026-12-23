@@ -9,7 +9,7 @@ spotifyEmbedId: "5FdXbIs0Mh2Cvixuq4IMuF"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/125-songs-april-2017.jpg"
+image: "/music-media/125-songs-april-2017.jpg"
 imageAlt: ""
 ---
 

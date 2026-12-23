@@ -7,7 +7,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/mixtapes-camille-1997.jpg"
+image: "/music-media/mixtapes-camille-1997.jpg"
 imageAlt: ""
 spotifyEmbedId: "60t08bDpn40wi5RxGewSiH"
 ---

@@ -8,7 +8,7 @@ spotifyEmbedId: "7sXlm6zLP1i4Ndk26qmiyT"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/34-songs-september-2020.jpg"
+image: "/music-media/34-songs-september-2020.jpg"
 imageAlt: ""
 ---
 

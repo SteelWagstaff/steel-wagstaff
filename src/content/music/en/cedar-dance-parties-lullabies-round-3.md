@@ -6,7 +6,7 @@ author: steel
 tags: ["mixtape"]
 draft: false
 locale: en
-image: "../../../assets/music/cedar-dance-parties-lullabies-round-3.jpg"
+image: "/music-media/cedar-dance-parties-lullabies-round-3.jpg"
 imageAlt: ""
 ---
 

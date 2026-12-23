@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 1
 audioUrl: "https://media.steelwagstaff.info/episode_001.mp3"
-image: "../../../assets/podcasts/jordan_hulk-e1422546382696.jpg"
+image: "/podcast-media/jordan_hulk-e1422546382696.jpg"
 imageAlt: "Episode 1: Planet Hulk, Non-Stop, & Damien Jurado"
 tags: []
 draft: false

@@ -8,7 +8,7 @@ spotifyEmbedId: "2EWrSvxT3ioVdHi5zlWvIP"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/october-2015.jpg"
+image: "/music-media/october-2015.jpg"
 imageAlt: ""
 ---
 

@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 14
 audioUrl: "https://media.steelwagstaff.info/episode_014.mp3"
-image: "../../../assets/podcasts/giphy.gif"
+image: "/podcast-media/giphy.gif"
 imageAlt: "Geena Davis in A League of their Own"
 tags: ["ask-otc", "book-wisdom", "expert-testimony", "poetry", "small-talk", "unchained-melodies"]
 draft: false

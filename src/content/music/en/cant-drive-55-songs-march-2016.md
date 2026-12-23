@@ -8,7 +8,7 @@ spotifyEmbedId: "3L3pjYbPwnL1QX9W5iNkua"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/cant-drive-55-songs-march-2016.jpg"
+image: "/music-media/cant-drive-55-songs-march-2016.jpg"
 imageAlt: ""
 ---
 

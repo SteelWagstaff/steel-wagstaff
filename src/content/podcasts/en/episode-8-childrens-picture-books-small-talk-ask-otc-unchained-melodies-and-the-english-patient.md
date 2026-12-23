@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 8
 audioUrl: "https://media.steelwagstaff.info/episode_008.mp3"
-image: "../../../assets/podcasts/hell-michigan.jpeg"
+image: "/podcast-media/hell-michigan.jpeg"
 imageAlt: "Episode 8: Children&#039;s Picture Books, Small Talk, Ask OTC, Unchained Melodies, and The English Patient"
 tags: []
 draft: false

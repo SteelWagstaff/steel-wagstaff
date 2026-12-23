@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 34
 audioUrl: "https://media.steelwagstaff.info/episode_034.mp3"
-image: "../../../assets/podcasts/359987461_3fc1147bc6_b_trumpet-jazz-e1443631022319.jpg"
+image: "/podcast-media/359987461_3fc1147bc6_b_trumpet-jazz-e1443631022319.jpg"
 imageAlt: "Man playing two trumpets"
 tags: []
 draft: false

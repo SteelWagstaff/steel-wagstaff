@@ -7,7 +7,7 @@ spotifyEmbedId: "2QizkLqeVMZDhNV5DspCkY"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/70-songs-july-2019.jpg"
+image: "/music-media/70-songs-july-2019.jpg"
 imageAlt: ""
 ---
 

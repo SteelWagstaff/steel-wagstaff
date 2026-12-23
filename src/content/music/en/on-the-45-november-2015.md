@@ -7,7 +7,7 @@ spotifyEmbedId: "2YUDdGOKgvRfy5pUJIzz3V"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/on-the-45-november-2015.jpg"
+image: "/music-media/on-the-45-november-2015.jpg"
 imageAlt: ""
 ---
 

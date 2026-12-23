@@ -8,7 +8,7 @@ spotifyEmbedId: "1ZpHv5JOPTLBcU4G4AbdiQ"
 tags: ["monthly playlist"]
 draft: false
 locale: en
-image: "../../../assets/music/january-2016.jpg"
+image: "/music-media/january-2016.jpg"
 imageAlt: ""
 ---
 

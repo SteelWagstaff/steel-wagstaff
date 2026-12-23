@@ -5,7 +5,7 @@ author: steel
 podcast: "Off the Chain"
 episode: 52
 audioUrl: "https://media.steelwagstaff.info/episode_052.mp3"
-image: "../../../assets/podcasts/mark.jpg"
+image: "/podcast-media/mark.jpg"
 imageAlt: "Mark Eliason"
 tags: []
 draft: false
