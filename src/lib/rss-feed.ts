@@ -1,4 +1,4 @@
-/** The site's RSS feeds: one for everything, and one each for the blog and the commonplace. */
+/** The site's RSS feeds: one for everything, and one each for the blog, playlists and the commonplace. */
 import { getCollection } from 'astro:content';
 import siteConfig from '@/config/site.config';
 import { RSS_FEEDS, type RssFeedName } from '@/config/rss.config';

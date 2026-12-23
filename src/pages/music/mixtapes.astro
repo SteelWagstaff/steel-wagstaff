@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { RSS_FEEDS } from '@/config/rss.config';
 import MediaListingLayout from '@/layouts/MediaListingLayout.astro';
 import { isPublished, newestFirst } from '@/lib/entries';
 import { getRadioGrouping } from '@/lib/taxonomy';
@@ -17,4 +18,5 @@ const entries = (await getCollection('music', isPublished))
   badge="Mixtapes"
   icon="music"
   entries={entries}
+  feed={RSS_FEEDS.music.href}
 />

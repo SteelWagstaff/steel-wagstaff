@@ -18,6 +18,14 @@ export const RSS_FEEDS = {
     collections: ['blog'],
     limit: 50,
   },
+  music: {
+    title: `${siteConfig.name}: Playlists`,
+    description: `Playlists and mixtapes by ${siteConfig.name}.`,
+    href: '/music/rss.xml',
+    page: '/music/',
+    collections: ['music'],
+    limit: 100,
+  },
   commonplace: {
     title: `${siteConfig.name}: The Commonplace`,
     description: `Quotations, images, songs and videos collected by ${siteConfig.name}.`,
