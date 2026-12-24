@@ -8,8 +8,7 @@ tags:
 draft: false
 slug: "97671285527"
 locale: en
+audioEmbedUrl: "https://open.spotify.com/embed/track/3bk9eLKblbPKzGAUkjQEwn"
 ---
 
 Really digging this song as a work soundtrack this afternoon!
-
-https://open.spotify.com/track/3bk9eLKblbPKzGAUkjQEwn?si=7e28b813ae574379

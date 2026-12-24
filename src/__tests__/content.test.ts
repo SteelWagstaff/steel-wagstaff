@@ -49,3 +49,20 @@ describe('all content', () => {
     expect(garbled).toEqual([]);
   });
 });
+
+describe('commonplace posts', () => {
+  // Archive previews only show a player for `audioEmbedUrl`; a URL left in the
+  // body appears there as plain text.
+  it('set audioEmbedUrl instead of leaving a bare Spotify URL in the body', () => {
+    const commonplace = path.resolve(__dirname, '../content/commonplace');
+    const bare = fs
+      .readdirSync(commonplace, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.mdx?$/.test(file))
+      .filter((file) =>
+        /^\s*(<?https?:\/\/open\.spotify\.com\/|spotify:)\S+\s*$/m.test(
+          fs.readFileSync(path.join(commonplace, file), 'utf8')
+        )
+      );
+    expect(bare).toEqual([]);
+  });
+});
