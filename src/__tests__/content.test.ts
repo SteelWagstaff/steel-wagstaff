@@ -35,6 +35,14 @@ describe('music posts', () => {
   it('embed different Spotify playlists', () => {
     expect(duplicates('spotifyEmbedId')).toEqual([]);
   });
+
+  it('have complete Spotify playlist IDs', () => {
+    const incomplete = posts
+      .filter(({ data }) => data.spotifyEmbedId)
+      .filter(({ data }) => !/^[a-zA-Z0-9]{22}$/.test(String(data.spotifyEmbedId)))
+      .map(({ file }) => file);
+    expect(incomplete).toEqual([]);
+  });
 });
 
 describe('all content', () => {
