@@ -27,7 +27,9 @@ After that, things got real and the dance floor opened up for everyone.
 I also made a bunch of different wedding mixes for the DJ to draw on/from throughout the evening. I can't remember how everything was used, but here are some of the mixes presented as Spotify playlists (so some songs are obviously missing):
 
 The Wedding Day Megamix
+
 https://open.spotify.com/user/steelwagstaff/playlist/6hombqq4QSfgCmljWvoFeg
 
 Our Wedding Mix
+
 https://open.spotify.com/user/steelwagstaff/playlist/4SfQntplYlJAcC4ZblMhov
